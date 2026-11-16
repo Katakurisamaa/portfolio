@@ -616,12 +616,279 @@
         "Apocalypse chapitre 3, verset 20."
       ],
       context: "Une scène de grâce et d'intimité où le Seigneur sollicite avec douceur la permission de communier avec l'homme."
+    },
+    {
+      id: "gn-1-1",
+      book: "Genèse",
+      chapter: 1,
+      verse: 1,
+      ref: "Genèse 1:1",
+      theme: "Foi & Confiance",
+      text_lsg: "Au commencement, Dieu créa les cieux et la terre.",
+      text_pdv: "Au commencement, Dieu crée le ciel et la terre.",
+      clues: [
+        "Ancien Testament, tout premier livre du Pentateuque.",
+        "La déclaration inaugurale de toute l'Écriture affirmant la souveraineté du Créateur sur le cosmos.",
+        "Genèse chapitre 1, verset 1."
+      ],
+      context: "Le fondement de toute vision biblique du monde : l'univers n'est pas le fruit du hasard, mais d'une Parole créatrice intentionnelle."
+    },
+    {
+      id: "ex-14-14",
+      book: "Exode",
+      chapter: 14,
+      verse: 14,
+      ref: "Exode 14:14",
+      theme: "Paix & Protection",
+      text_lsg: "L'Éternel combattra pour vous; et vous, gardez le silence.",
+      text_pdv: "Le Seigneur combattra pour vous, et vous, vous n'aurez rien à faire.",
+      clues: [
+        "Ancien Testament, récit de la sortie d'Égypte sous la conduite de Moïse.",
+        "Parole prononcée devant la mer Rouge alors que l'armée de Pharaon encerclait le peuple.",
+        "Exode chapitre 14, verset 14."
+      ],
+      context: "Dans les impasses humaines les plus totales, le calme de la foi laisse place à la délivrance souveraine de Dieu."
+    },
+    {
+      id: "dt-6-4-5",
+      book: "Deutéronome",
+      chapter: 6,
+      verse: 4,
+      ref: "Deutéronome 6:4-5",
+      theme: "Amour & Grâce",
+      text_lsg: "Écoute, Israël! l'Éternel, notre Dieu, est le seul Éternel. Tu aimeras l'Éternel, ton Dieu, de tout ton cœur, de toute ton âme et de toute ta force.",
+      text_pdv: "Écoute, Israël! Le Seigneur notre Dieu est l'unique Seigneur. Tu aimeras le Seigneur ton Dieu de tout ton cœur, de tout ton être et de toute ta force.",
+      clues: [
+        "Ancien Testament, cinquième livre de Moïse appelé le 'Shema Israël'.",
+        "Jésus lui-même citera ce texte comme le plus grand et le premier de tous les commandements.",
+        "Deutéronome chapitre 6, versets 4 et 5."
+      ],
+      context: "L'unicité de Dieu appelle en réponse un amour entier, sans partage, engageant le cœur, l'âme et l'énergie vitale."
+    },
+    {
+      id: "jos-1-8",
+      book: "Josué",
+      chapter: 1,
+      verse: 8,
+      ref: "Josué 1:8",
+      theme: "Sagesse & Vérité",
+      text_lsg: "Que ce livre de la loi ne s'éloigne point de ta bouche; médite-le jour et nuit, pour agir fidèlement selon tout ce qui y est écrit; car c'est alors que tu auras du succès dans tes entreprises, c'est alors que tu réussiras.",
+      text_pdv: "Répète sans cesse les enseignements du livre de la loi. Médite-les jour et nuit, afin d'obéir fidèlement à tout ce qui y est écrit. Alors tu mèneras à bien tes projets et tu réussiras.",
+      clues: [
+        "Ancien Testament, instruction divine donnée à Josué au seuil de la Terre promise.",
+        "Le verset-clé de la méditation biblique vocale ('ne s'éloigne point de ta bouche') jour et nuit.",
+        "Josué chapitre 1, verset 8."
+      ],
+      context: "La méditation biblique authentique murmure la Parole jusqu'à ce qu'elle imprègne la pensée et façonne l'action."
+    },
+    {
+      id: "ps-27-1",
+      book: "Psaumes",
+      chapter: 27,
+      verse: 1,
+      ref: "Psaumes 27:1",
+      theme: "Victoire & Force",
+      text_lsg: "L'Éternel est ma lumière et mon salut: de qui aurais-je crainte? L'Éternel est le soutien de ma vie: de qui aurais-je peur?",
+      text_pdv: "Le Seigneur est ma lumière et mon salut, je n'ai peur de personne. Le Seigneur est le protecteur de ma vie, je ne crains rien.",
+      clues: [
+        "Ancien Testament, cantique de David opposant la lumière divine aux ténèbres de la peur.",
+        "Double question rhétorique triomphante : 'de qui aurais-je crainte ? de qui aurais-je peur ?'",
+        "Psaume 27, verset 1."
+      ],
+      context: "Quand Dieu est à la fois clarté, délivrance et rempart, toute terreur terrestre perd son emprise."
+    },
+    {
+      id: "ps-51-12",
+      book: "Psaumes",
+      chapter: 51,
+      verse: 12,
+      ref: "Psaumes 51:12",
+      theme: "Amour & Grâce",
+      text_lsg: "Ô Dieu! crée en moi un cœur pur, renouvelle en moi un esprit bien disposé.",
+      text_pdv: "Ô Dieu, crée en moi un cœur pur, redonne-moi un esprit nouveau et ferme.",
+      clues: [
+        "Ancien Testament, le grand psaume de repentance de David après l'intervention du prophète Nathan.",
+        "Utilise le verbe hébreu 'bara' (créer à partir de rien) pour implorer la pureté intérieure.",
+        "Psaume 51, verset 12."
+      ],
+      context: "Le pardon véritable s'accompagne d'une recréation intérieure que seul l'Esprit de Dieu peut opérer."
+    },
+    {
+      id: "ps-119-11",
+      book: "Psaumes",
+      chapter: 119,
+      verse: 11,
+      ref: "Psaumes 119:11",
+      theme: "Sagesse & Vérité",
+      text_lsg: "Je serre ta parole dans mon cœur, afin de ne pas pécher contre toi.",
+      text_pdv: "Je garde ta parole dans mon cœur pour ne pas pécher contre toi.",
+      clues: [
+        "Ancien Testament, extrait de la section 'Beth' du grand psaume dédié aux Écritures.",
+        "La devise même de la mémorisation biblique : thésauriser la Parole dans son cœur.",
+        "Psaume 119, verset 11."
+      ],
+      context: "Mémoriser l'Écriture, c'est déposer un trésor vivant au fond de sa conscience pour éclairer chaque choix moral."
+    },
+    {
+      id: "es-53-5",
+      book: "Ésaïe",
+      chapter: 53,
+      verse: 5,
+      ref: "Ésaïe 53:5",
+      theme: "Amour & Grâce",
+      text_lsg: "Mais il était blessé pour nos péchés, brisé pour nos iniquités; le châtiment qui nous donne la paix est tombé sur lui, et c'est par ses meurtrissures que nous sommes guéris.",
+      text_pdv: "Pourtant, c'est à cause de nos fautes qu'il a été blessé, c'est à cause de nos péchés qu'il a été écrasé. La punition qui nous donne la paix est tombée sur lui, et c'est par ses blessures que nous sommes guéris.",
+      clues: [
+        "Ancien Testament, quatrième chant du Serviteur souffrant écrit sept siècles avant la Croix.",
+        "Prophétie saisissante de la substitution expiatoire et de la paix acquise par ses blessures.",
+        "Ésaïe chapitre 53, verset 5."
+      ],
+      context: "Le cœur prophétique de l'Ancien Testament annonçant l'œuvre rédemptrice du Messie souffrant."
+    },
+    {
+      id: "mi-6-8",
+      book: "Michée",
+      chapter: 6,
+      verse: 8,
+      ref: "Michée 6:8",
+      theme: "Sagesse & Vérité",
+      text_lsg: "On t'a fait connaître, ô homme, ce qui est bien; et ce que l'Éternel demande de toi, c'est que tu pratiques la justice, que tu aimes la miséricorde, et que tu marches humblement avec ton Dieu.",
+      text_pdv: "On t'a fait connaître, ô homme, ce qui est bien, ce que le Seigneur attend de toi: c'est que tu agisses avec justice, que tu aimes la bonté et que tu marches humblement avec ton Dieu.",
+      clues: [
+        "Ancien Testament, l'un des douze petits prophètes contemporain d'Ésaïe.",
+        "Synthèse admirable de la piété authentique en trois piliers : justice, miséricorde et humilité.",
+        "Michée chapitre 6, verset 8."
+      ],
+      context: "Au-delà du formalisme rituel, Dieu désire une vie droite, compatissante et marchant dans une humble intimité avec Lui."
+    },
+    {
+      id: "lc-19-10",
+      book: "Luc",
+      chapter: 19,
+      verse: 10,
+      ref: "Luc 19:10",
+      theme: "Amour & Grâce",
+      text_lsg: "Car le Fils de l'homme est venu chercher et sauver ce qui était perdu.",
+      text_pdv: "En effet, le Fils de l'homme est venu chercher et sauver ce qui était perdu.",
+      clues: [
+        "Nouveau Testament, troisième Évangile synoptique mettant en lumière la compassion universelle du Christ.",
+        "Parole prononcée par Jésus à Jéricho dans la maison de Zachée, chef des publicains.",
+        "Luc chapitre 19, verset 10."
+      ],
+      context: "La mission terrestre de Jésus résumée en une phrase : une quête active de grâce envers ceux qui s'étaient égarés."
+    },
+    {
+      id: "ac-1-8",
+      book: "Actes",
+      chapter: 1,
+      verse: 8,
+      ref: "Actes 1:8",
+      theme: "Victoire & Force",
+      text_lsg: "Mais vous recevrez une puissance, le Saint-Esprit survenant sur vous, et vous serez mes témoins à Jérusalem, dans toute la Judée, dans la Samarie, et jusqu'aux extrémités de la terre.",
+      text_pdv: "Mais vous allez recevoir une force, celle de l'Esprit Saint qui descendra sur vous. Alors vous serez mes témoins à Jérusalem, dans toute la Judée et la Samarie, et jusqu'au bout du monde.",
+      clues: [
+        "Nouveau Testament, livre historique de Luc retraçant la naissance de l'Église primitive.",
+        "Ultime promesse de Jésus avant son Ascension, traçant le plan géographique de l'évangélisation.",
+        "Actes chapitre 1, verset 8."
+      ],
+      context: "Le témoignage chrétien ne repose pas sur l'éloquence humaine mais sur la dynamique ('dunamis') du Saint-Esprit."
+    },
+    {
+      id: "rm-5-8",
+      book: "Romains",
+      chapter: 5,
+      verse: 8,
+      ref: "Romains 5:8",
+      theme: "Amour & Grâce",
+      text_lsg: "Mais Dieu prouve son amour envers nous, en ce que, lorsque nous étions encore des pécheurs, Christ est mort pour nous.",
+      text_pdv: "Mais voici comment Dieu prouve son amour pour nous: le Christ est mort pour nous alors que nous étions encore pécheurs.",
+      clues: [
+        "Nouveau Testament, épître de Paul aux Romains.",
+        "Démontre le caractère prévenant et inconditionnel de l'amour divin manifesté à la Croix.",
+        "Romains chapitre 5, verset 8."
+      ],
+      context: "Dieu n'a pas attendu que nous soyons dignes pour nous aimer : Il nous a aimés au cœur même de notre éloignement."
+    },
+    {
+      id: "1co-10-13",
+      book: "1 Corinthiens",
+      chapter: 10,
+      verse: 13,
+      ref: "1 Corinthiens 10:13",
+      theme: "Victoire & Force",
+      text_lsg: "Aucune tentation ne vous est survenue qui n'ait été humaine, et Dieu, qui est fidèle, ne permettra pas que vous soyez tentés au delà de vos forces; mais avec la tentation il préparera aussi le moyen d'en sortir, afin que vous puissiez la supporter.",
+      text_pdv: "Les tentations que vous avez connues ont toutes été d'ordre humain. Mais Dieu est fidèle: il ne permettra pas que vous soyez tentés au-delà de vos forces. Avec la tentation, il vous donnera aussi le moyen d'en sortir et la force de la supporter.",
+      clues: [
+        "Nouveau Testament, première épître de Paul aux Corinthiens.",
+        "Promesse fondamentale de la fidélité de Dieu qui ouvre toujours une issue de secours au sein de l'épreuve.",
+        "1 Corinthiens chapitre 10, verset 13."
+      ],
+      context: "Face à l'épreuve ou à la tentation, le croyant n'est jamais pris au piège sans issue : la fidélité divine veille."
+    },
+    {
+      id: "col-3-23",
+      book: "Colossiens",
+      chapter: 3,
+      verse: 23,
+      ref: "Colossiens 3:23",
+      theme: "Sagesse & Vérité",
+      text_lsg: "Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur et non pour des hommes.",
+      text_pdv: "Quel que soit votre travail, faites-le de bon cœur, comme pour le Seigneur et non pour des êtres humains.",
+      clues: [
+        "Nouveau Testament, épître de la captivité adressée aux croyants de Colosses.",
+        "La sanctification du travail quotidien accompli avec excellence sous le regard du Seigneur.",
+        "Colossiens chapitre 3, verset 23."
+      ],
+      context: "Chaque tâche humble ou élevée devient un acte d'adoration lorsqu'elle est offerte de tout cœur au Seigneur."
+    },
+    {
+      id: "he-4-12",
+      book: "Hébreux",
+      chapter: 4,
+      verse: 12,
+      ref: "Hébreux 4:12",
+      theme: "Sagesse & Vérité",
+      text_lsg: "Car la parole de Dieu est vivante et efficace, plus tranchante qu'une épée quelconque à deux tranchants, pénétrante jusqu'à partager âme et esprit, jointures et moelles; elle juge les sentiments et les pensées du cœur.",
+      text_pdv: "En effet, la parole de Dieu est vivante et efficace. Elle est plus tranchante qu'aucune épée à double tranchant. Elle pénètre jusqu'au plus profond de l'être, jusqu'à séparer l'âme et l'esprit, les jointures et la moelle. Elle juge les désirs et les pensées du cœur humain.",
+      clues: [
+        "Nouveau Testament, épître aux Hébreux.",
+        "Compare la Parole de Dieu à un glaive chirurgical à double tranchant sondant les intentions du cœur.",
+        "Hébreux chapitre 4, verset 12."
+      ],
+      context: "L'Écriture n'est pas une lettre morte : elle agit avec une puissance vivante qui sonde, éclaire et guérit l'être intérieur."
+    },
+    {
+      id: "1jn-1-9",
+      book: "1 Jean",
+      chapter: 1,
+      verse: 9,
+      ref: "1 Jean 1:9",
+      theme: "Amour & Grâce",
+      text_lsg: "Si nous confessons nos péchés, il est fidèle et juste pour nous les pardonner, et pour nous purifier de toute iniquité.",
+      text_pdv: "Mais si nous reconnaissons nos péchés, nous pouvons avoir confiance en Dieu, car il est juste: il pardonnera nos péchés et nous purifiera de tout mal.",
+      clues: [
+        "Nouveau Testament, première épître de l'apôtre Jean.",
+        "L'assurance du pardon complet et de la purification fondés sur la fidélité et la justice de Dieu.",
+        "1 Jean chapitre 1, verset 9."
+      ],
+      context: "La confession sincère dans la lumière ouvre immédiatement la voie au pardon restaurateur de Dieu."
     }
   ];
 
   // ==========================================================================
-  // 2. État Global de l'Application
+  // 2. État Global de l'Application & Répétition Espacée (SRS Leitner)
   // ==========================================================================
+  const SRS_LEVELS = [
+    { box: 0, label: 'Nouveau', days: 0 },
+    { box: 1, label: 'Apprentissage', days: 1 },
+    { box: 2, label: 'Ancrage', days: 3 },
+    { box: 3, label: 'Consolidé', days: 7 },
+    { box: 4, label: 'Maîtrisé', days: 14 },
+    { box: 5, label: 'Gravé', days: 30 }
+  ];
+
+  const STEP_ORDER = ['open', 'cloze', 'first-letters', 'blank'];
+
   function readCustomVerses() {
     try {
       const saved = JSON.parse(localStorage.getItem('verbum_custom_verses') || '[]');
@@ -633,12 +900,40 @@
     }
   }
 
+  function readFavorites() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('verbum_favorites') || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavorites(favs) {
+    try {
+      localStorage.setItem('verbum_favorites', JSON.stringify(favs));
+    } catch (e) {
+      // ignore
+    }
+  }
+
   const state = {
     currentVerse: BIBLE_VERSES[0],
     currentVersion: 'lsg',
-    currentAssist: 'open', // 'open' | 'first-letters' | 'cloze' | 'blank'
+    currentAssist: 'open', // 'open' | 'cloze' | 'first-letters' | 'blank'
+    clozeRatio: 0.5,       // 0.3 | 0.5 | 0.75
+    firstLetterMode: 'hint', // 'hint' | 'interactive'
+    segmentMode: false,
+    currentSegmentIndex: -1, // -1 = tout le verset, 0..N = segment
     customVerses: readCustomVerses(),
+    favorites: readFavorites(),
     reviewMode: false,
+    biblioFilter: 'all', // 'all' | 'due' | 'learning' | 'mastered' | 'favorites' | 'custom'
+
+    // Interactive Initial-Letter Trainer State
+    initialCursor: 0,
+    initialTokens: [],
+    initialMistakeIdx: -1,
 
     // Detective Mode State
     detectiveVerse: null,
@@ -653,11 +948,32 @@
     quizSessionPool: [],
     quizAnswerLocked: false,
 
-    // Audio & Theme
+    // Audio, Voice Dictation & Theme
     theme: localStorage.getItem('vb_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     audioPlaying: false,
+    audioLoop: false,
+    audioLoopCount: 0,
+    audioLoopTimer: null,
+    audioRate: 0.95,
+    voiceRecording: false,
+    speechRecognizer: null,
     practiceRecorded: false
   };
+
+  function getAllVerses() {
+    return [...BIBLE_VERSES, ...state.customVerses];
+  }
+
+  function getTodayISO() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function addDaysISO(dateISO, days) {
+    const d = new Date(`${dateISO}T00:00:00`);
+    d.setDate(d.getDate() + days);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
 
   // LocalStorage stats
   function getStats() {
@@ -667,12 +983,14 @@
         practicedVerses: {},
         totalAttempts: 0,
         totalAccuracySum: 0,
+        blankAttempts: 0,
+        blankAccuracySum: 0,
         streak: 0,
         bestStreak: 0,
         lastPracticeDate: null
       };
     } catch (e) {
-      return { practicedVerses: {}, totalAttempts: 0, totalAccuracySum: 0, streak: 0, bestStreak: 0, lastPracticeDate: null };
+      return { practicedVerses: {}, totalAttempts: 0, totalAccuracySum: 0, blankAttempts: 0, blankAccuracySum: 0, streak: 0, bestStreak: 0, lastPracticeDate: null };
     }
   }
 
@@ -682,6 +1000,23 @@
     } catch (e) {
       console.warn("Impossible d'enregistrer les stats dans localStorage", e);
     }
+  }
+
+  function isVerseDue(verseId, statsObj) {
+    const stats = statsObj || getStats();
+    const rec = stats.practicedVerses?.[verseId];
+    if (!rec || !rec.count) return false;
+    const today = getTodayISO();
+    const box = rec.srsBox || 0;
+    if (box === 0) return true; // commencé mais pas encore validé sans aide
+    if (rec.nextReview && rec.nextReview <= today) return true;
+    if ((rec.bestBlankAccuracy ?? rec.bestAccuracy ?? 0) < 90) return true;
+    return false;
+  }
+
+  function getDueVerses(statsObj) {
+    const stats = statsObj || getStats();
+    return getAllVerses().filter(v => isVerseDue(v.id, stats));
   }
 
   // ==========================================================================
@@ -1142,28 +1477,34 @@
 
     if (!bookSelect || !themeSelect) return;
 
-    // Tous les livres du canon, avec le nombre de passages déjà intégrés.
+    const allVerses = getAllVerses();
+    const currentBookVal = bookSelect.value || 'all';
+    const currentThemeVal = themeSelect.value || 'all';
+
+    // Tous les livres du canon, avec le nombre de passages intégrés
     const books = BIBLE_BOOKS;
     bookSelect.innerHTML = '<option value="all">Tous les livres</option>';
     books.forEach(b => {
-      const count = BIBLE_VERSES.filter(v => v.book === b).length;
+      const count = allVerses.filter(v => v.book === b).length;
       const opt = document.createElement('option');
       opt.value = b;
       opt.textContent = `${b} (${count})`;
       bookSelect.appendChild(opt);
     });
+    bookSelect.value = currentBookVal;
 
     if (bookDropdown) {
       bookDropdown.innerHTML = `
-        <div class="vb-custom-option is-selected" role="option" data-value="all" aria-selected="true" tabindex="0">
+        <div class="vb-custom-option ${currentBookVal === 'all' ? 'is-selected' : ''}" role="option" data-value="all" aria-selected="${currentBookVal === 'all'}" tabindex="0">
           <span>Tous les livres</span>
           <span class="vb-opt-check" aria-hidden="true">✓</span>
         </div>
       ` + books.map(b => {
-        const count = BIBLE_VERSES.filter(v => v.book === b).length;
+        const count = allVerses.filter(v => v.book === b).length;
         const availability = count === 0 ? 'Aucun passage intégré' : `${count} passage${count > 1 ? 's' : ''}`;
+        const isSel = currentBookVal === b;
         return `
-        <div class="vb-custom-option" role="option" data-value="${escapeHtml(b)}" aria-selected="false" tabindex="0">
+        <div class="vb-custom-option ${isSel ? 'is-selected' : ''}" role="option" data-value="${escapeHtml(b)}" aria-selected="${isSel}" tabindex="0">
           <span>${escapeHtml(b)}</span>
           <span class="vb-book-availability">${availability}</span>
           <span class="vb-opt-check" aria-hidden="true">✓</span>
@@ -1173,7 +1514,7 @@
     }
 
     // Thèmes uniques
-    const themes = Array.from(new Set(BIBLE_VERSES.map(v => v.theme))).sort();
+    const themes = Array.from(new Set(allVerses.map(v => v.theme))).sort();
     themeSelect.innerHTML = '<option value="all">Toutes les thématiques</option>';
     themes.forEach(t => {
       const opt = document.createElement('option');
@@ -1181,70 +1522,94 @@
       opt.textContent = t;
       themeSelect.appendChild(opt);
     });
+    themeSelect.value = currentThemeVal;
 
     if (themeDropdown) {
       themeDropdown.innerHTML = `
-        <div class="vb-custom-option is-selected" role="option" data-value="all" aria-selected="true" tabindex="0">
+        <div class="vb-custom-option ${currentThemeVal === 'all' ? 'is-selected' : ''}" role="option" data-value="all" aria-selected="${currentThemeVal === 'all'}" tabindex="0">
           <span>Toutes les thématiques</span>
           <span class="vb-opt-check" aria-hidden="true">✓</span>
         </div>
-      ` + themes.map(t => `
-        <div class="vb-custom-option" role="option" data-value="${escapeHtml(t)}" aria-selected="false" tabindex="0">
+      ` + themes.map(t => {
+        const isSel = currentThemeVal === t;
+        return `
+        <div class="vb-custom-option ${isSel ? 'is-selected' : ''}" role="option" data-value="${escapeHtml(t)}" aria-selected="${isSel}" tabindex="0">
           <span>${escapeHtml(t)}</span>
           <span class="vb-opt-check" aria-hidden="true">✓</span>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
-    // Initialisation des sélecteurs sur-mesure
-    setupCustomSelect({
-      wrapperId: 'custom-book-select',
-      triggerId: 'book-select-trigger',
-      valueId: 'book-select-value',
-      dropdownId: 'book-select-dropdown',
-      hiddenSelectId: 'graver-book-select'
-    });
-
-    setupCustomSelect({
-      wrapperId: 'custom-theme-select',
-      triggerId: 'theme-select-trigger',
-      valueId: 'theme-select-value',
-      dropdownId: 'theme-select-dropdown',
-      hiddenSelectId: 'graver-theme-select'
-    });
-
-    setupCustomSelect({
-      wrapperId: 'custom-version-select',
-      triggerId: 'version-select-trigger',
-      valueId: 'version-select-value',
-      dropdownId: 'version-select-dropdown',
-      hiddenSelectId: 'graver-version-select'
-    });
+    // Initialisation unique des sélecteurs sur-mesure
+    const bookWrap = document.getElementById('custom-book-select');
+    if (bookWrap && !bookWrap.dataset.ready) {
+      bookWrap.dataset.ready = '1';
+      setupCustomSelect({
+        wrapperId: 'custom-book-select',
+        triggerId: 'book-select-trigger',
+        valueId: 'book-select-value',
+        dropdownId: 'book-select-dropdown',
+        hiddenSelectId: 'graver-book-select'
+      });
+      setupCustomSelect({
+        wrapperId: 'custom-theme-select',
+        triggerId: 'theme-select-trigger',
+        valueId: 'theme-select-value',
+        dropdownId: 'theme-select-dropdown',
+        hiddenSelectId: 'graver-theme-select'
+      });
+      setupCustomSelect({
+        wrapperId: 'custom-version-select',
+        triggerId: 'version-select-trigger',
+        valueId: 'version-select-value',
+        dropdownId: 'version-select-dropdown',
+        hiddenSelectId: 'graver-version-select'
+      });
+    }
   }
 
   function renderStatsRibbon() {
     const stats = getStats();
     const countEl = document.getElementById('ribbon-count');
     const accEl = document.getElementById('ribbon-accuracy');
+    const dueEl = document.getElementById('ribbon-due');
+    const dueWrap = document.getElementById('ribbon-due-wrap');
+    const dueBtn = document.getElementById('graver-due-btn');
+    const dueBadge = document.getElementById('due-count-badge');
     const streakEl = document.getElementById('ribbon-streak');
 
-    const practicedCount = Object.keys(stats.practicedVerses || {}).length;
+    const practicedEntries = Object.values(stats.practicedVerses || {});
+    const practicedCount = practicedEntries.filter(r => r && r.count > 0).length;
+    const masteredCount = practicedEntries.filter(r => r && (r.srsBox || 0) >= 3).length;
+    const dueVerses = getDueVerses(stats);
+    const dueCount = dueVerses.length;
+
     const avgAcc = stats.totalAttempts > 0
       ? Math.round(stats.totalAccuracySum / stats.totalAttempts)
       : 0;
+    const blankAvgAcc = (stats.blankAttempts || 0) > 0
+      ? Math.round((stats.blankAccuracySum || 0) / stats.blankAttempts)
+      : avgAcc;
 
     if (countEl) countEl.textContent = practicedCount;
     if (accEl) accEl.textContent = `${avgAcc}%`;
+    if (dueEl) dueEl.textContent = dueCount;
+    if (dueWrap) dueWrap.classList.toggle('has-due', dueCount > 0);
+    if (dueBadge) dueBadge.textContent = dueCount;
+    if (dueBtn) dueBtn.classList.toggle('has-due', dueCount > 0);
     if (streakEl) streakEl.textContent = `${stats.streak || 0} j`;
 
     // Met à jour aussi les stats de l'onglet Bibliothèque
     const totalP = document.getElementById('stat-total-practiced');
+    const masteredEl = document.getElementById('stat-mastered-count');
     const avgA = document.getElementById('stat-avg-accuracy');
     const bStreak = document.getElementById('stat-best-streak');
     const mLevel = document.getElementById('stat-mastery-level');
 
     if (totalP) totalP.textContent = practicedCount;
-    if (avgA) avgA.textContent = `${avgAcc}%`;
+    if (masteredEl) masteredEl.textContent = masteredCount;
+    if (avgA) avgA.textContent = `${blankAvgAcc}%`;
     if (bStreak) bStreak.textContent = `${stats.bestStreak || 0} j`;
     if (mLevel) {
       mLevel.textContent = `${stats.quizAttempts || 0}`;
@@ -1252,11 +1617,154 @@
   }
 
   // ==========================================================================
-  // 5. Logique Mode 1 : GRAVER (Dictée & Mémorisation)
+  // 5. Logique Mode 1 : GRAVER (Parcours Progressif 4 Étapes, Segments & SRS)
   // ==========================================================================
+  function getFullVerseText(verse = state.currentVerse) {
+    if (!verse) return '';
+    return state.currentVersion === 'pdv'
+      ? (verse.text_pdv || verse.text_lsg)
+      : verse.text_lsg;
+  }
+
+  /**
+   * Découpe un verset en propositions / respirations logiques pour l'apprentissage par segments
+   */
+  function splitIntoSegments(fullText) {
+    if (!fullText) return [];
+    const rawParts = fullText.split(/([.;:!?]+\s+|\s*,\s+)/);
+    const clauses = [];
+    let current = '';
+
+    for (let i = 0; i < rawParts.length; i++) {
+      const part = rawParts[i];
+      if (!part) continue;
+      current += part;
+      const wordCount = current.trim().split(/\s+/).filter(Boolean).length;
+      const isStrongBreak = /[.;:!?]\s*$/.test(part);
+      const isCommaBreak = /,\s*$/.test(part) && wordCount >= 5;
+      if (isStrongBreak || isCommaBreak) {
+        clauses.push(current.trim());
+        current = '';
+      }
+    }
+    if (current.trim()) {
+      if (clauses.length > 0 && current.trim().split(/\s+/).length < 4) {
+        clauses[clauses.length - 1] += ' ' + current.trim();
+      } else {
+        clauses.push(current.trim());
+      }
+    }
+    return clauses.length > 1 ? clauses : [fullText.trim()];
+  }
+
+  function getCanonicalText() {
+    const fullText = getFullVerseText();
+    if (!state.segmentMode || state.currentSegmentIndex < 0) {
+      return fullText;
+    }
+    const segments = splitIntoSegments(fullText);
+    return segments[state.currentSegmentIndex] || fullText;
+  }
+
+  function getVerseRecord(verseId = state.currentVerse?.id) {
+    const stats = getStats();
+    const rec = stats.practicedVerses?.[verseId] || {};
+    return {
+      count: rec.count || 0,
+      bestAccuracy: rec.bestAccuracy || 0,
+      blankCount: rec.blankCount || 0,
+      bestBlankAccuracy: rec.bestBlankAccuracy || 0,
+      srsBox: rec.srsBox || 0,
+      nextReview: rec.nextReview || null,
+      lastPracticed: rec.lastPracticed || null,
+      stepsDone: Object.assign({ open: false, cloze: false, 'first-letters': false, blank: false }, rec.stepsDone || {})
+    };
+  }
+
+  function updateVerseMetaAndJourneyUI() {
+    const verse = state.currentVerse;
+    if (!verse) return;
+
+    const rec = getVerseRecord(verse.id);
+    const srsInfo = SRS_LEVELS[rec.srsBox] || SRS_LEVELS[0];
+
+    // Badge SRS
+    const srsBadge = document.getElementById('verse-srs-badge');
+    if (srsBadge) {
+      srsBadge.textContent = `SRS ${rec.srsBox}/5 · ${srsInfo.label}`;
+      srsBadge.classList.toggle('srs-high', rec.srsBox >= 3);
+      if (rec.nextReview && rec.srsBox > 0) {
+        srsBadge.title = `Niveau SRS ${rec.srsBox}/5 (${srsInfo.label}) — Prochaine révision : ${rec.nextReview}`;
+      } else {
+        srsBadge.title = 'Validez l’Étape 4 (Restitution libre sans aide) pour faire monter le niveau SRS';
+      }
+    }
+
+    // Bouton Favori
+    const favBtn = document.getElementById('verse-fav-btn');
+    const isFav = state.favorites.includes(verse.id);
+    if (favBtn) {
+      favBtn.setAttribute('aria-pressed', String(isFav));
+      favBtn.classList.toggle('is-active', isFav);
+      favBtn.textContent = isFav ? '★ Favori' : '☆ Favori';
+    }
+
+    // Coches des 4 étapes du parcours
+    STEP_ORDER.forEach(stepKey => {
+      const checkEl = document.getElementById(`step-check-${stepKey}`);
+      const pillEl = document.querySelector(`.vb-pill[data-assist="${stepKey}"]`);
+      const done = Boolean(rec.stepsDone?.[stepKey]);
+      if (checkEl) {
+        checkEl.textContent = done ? '✓' : (stepKey === 'blank' ? '★' : '');
+      }
+      if (pillEl) {
+        pillEl.classList.toggle('step-done', done);
+      }
+    });
+
+    // Bouton et sélecteur de segments
+    const fullText = getFullVerseText(verse);
+    const segments = splitIntoSegments(fullText);
+    const segToggleBtn = document.getElementById('segment-toggle-btn');
+    const segGroup = document.getElementById('segment-selector-group');
+    const segContainer = document.getElementById('segment-pills-container');
+
+    if (segToggleBtn) {
+      segToggleBtn.setAttribute('aria-pressed', String(state.segmentMode));
+      segToggleBtn.classList.toggle('is-active', state.segmentMode);
+    }
+
+    if (segGroup && segContainer) {
+      if (state.segmentMode) {
+        segGroup.hidden = false;
+        if (state.currentSegmentIndex >= segments.length) {
+          state.currentSegmentIndex = 0;
+        }
+        segContainer.innerHTML = segments.map((_, idx) => `
+          <button type="button" class="vb-mini-pill ${state.currentSegmentIndex === idx ? 'active' : ''}" data-seg-idx="${idx}">
+            Segment ${idx + 1}/${segments.length}
+          </button>
+        `).join('') + `
+          <button type="button" class="vb-mini-pill ${state.currentSegmentIndex === -1 ? 'active' : ''}" data-seg-idx="-1">
+            Verset entier
+          </button>
+        `;
+      } else {
+        segGroup.hidden = true;
+      }
+    }
+  }
+
   function loadVerse(verse) {
+    if (!verse) return;
+    stopAudioPlayback();
+    stopVoiceDictation();
+
     state.currentVerse = verse;
     state.practiceRecorded = false;
+    if (state.segmentMode) {
+      state.currentSegmentIndex = 0;
+    }
 
     // Badges
     const refBadge = document.getElementById('verse-ref');
@@ -1273,6 +1781,8 @@
     }
     if (contextEl) contextEl.textContent = verse.context || "Méditez chaque parole avec attention.";
 
+    updateVerseMetaAndJourneyUI();
+
     // Affiche le texte selon le niveau d'assistance
     updatePromptDisplay();
 
@@ -1283,15 +1793,26 @@
       updateCounters();
       if (document.activeElement === textarea) textarea.blur();
     }
+    const blankRefInp = document.getElementById('blank-ref-input');
+    if (blankRefInp) blankRefInp.value = "";
 
     const analysisCard = document.getElementById('analysis-card');
     if (analysisCard) analysisCard.hidden = true;
   }
 
-  function getCanonicalText() {
-    return state.currentVersion === 'pdv'
-      ? state.currentVerse.text_pdv
-      : state.currentVerse.text_lsg;
+  function setAssistMode(assistKey) {
+    if (!STEP_ORDER.includes(assistKey)) return;
+    state.currentAssist = assistKey;
+    state.practiceRecorded = false;
+
+    const pills = document.querySelectorAll('.vb-assistance-levels .vb-pill');
+    pills.forEach(p => {
+      const isAct = p.dataset.assist === assistKey;
+      p.classList.toggle('active', isAct);
+      p.setAttribute('aria-pressed', String(isAct));
+    });
+
+    updatePromptDisplay();
   }
 
   function updatePromptDisplay() {
@@ -1301,31 +1822,168 @@
     const fullText = getCanonicalText();
     container.className = 'vb-prompt-text';
 
+    const ruleNotice = document.getElementById('step-rule-notice');
+    const clozeGroup = document.getElementById('cloze-options-group');
+    const flGroup = document.getElementById('first-letters-options-group');
+    const initialTrainerBar = document.getElementById('initial-trainer-bar');
+    const blankRefWrap = document.getElementById('blank-ref-verify-wrap');
+    const refBadge = document.getElementById('verse-ref');
+
+    if (clozeGroup) clozeGroup.hidden = state.currentAssist !== 'cloze';
+    if (flGroup) flGroup.hidden = state.currentAssist !== 'first-letters';
+    if (initialTrainerBar) {
+      initialTrainerBar.hidden = !(state.currentAssist === 'first-letters' && state.firstLetterMode === 'interactive');
+    }
+    if (blankRefWrap) {
+      blankRefWrap.hidden = state.currentAssist !== 'blank';
+    }
+    if (refBadge) {
+      refBadge.textContent = state.currentVerse.ref;
+    }
+
     if (state.currentAssist === 'open') {
+      if (ruleNotice) {
+        ruleNotice.innerHTML = '<strong>Étape 1/4 · Imprégnation (Préparatoire) :</strong> Lis, écoute en boucle et recopie attentivement le verset pour l’ancrer. <em>(Seule l’étape 4 sans aide fait monter le niveau SRS)</em>';
+      }
       container.textContent = `« ${fullText} »`;
-    } else if (state.currentAssist === 'first-letters') {
-      const tokens = fullText.split(/\s+/);
-      const transformed = tokens.map(tok => {
-        const firstLetter = tok.replace(/[^a-zA-ZÀ-ÿ0-9]/g, "").charAt(0);
-        if (!firstLetter) return escapeHtml(tok);
-        return `<span class="first-letter-hint">${escapeHtml(firstLetter)}</span><span class="first-letter-dots">...</span>`;
-      }).join(' ');
-      container.innerHTML = `« ${transformed} »`;
     } else if (state.currentAssist === 'cloze') {
+      if (ruleNotice) {
+        ruleNotice.innerHTML = '<strong>Étape 2/4 · Texte à trous (Préparatoire) :</strong> Restitue le verset avec une partie des mots masqués. <em>(Valide à ≥ 90 % pour passer aux initiales)</em>';
+      }
       const tokens = fullText.split(/\s+/);
-      const stopwords = new Set(['le','la','les','de','du','des','un','une','et','en','à','dans','par','pour','sur','qui','que','ne','pas','se','ce','qui','est','son','sa','ses']);
-      let clozeIndex = 0;
-      const transformed = tokens.map(tok => {
+      const stopwords = new Set(['le','la','les','de','du','des','un','une','et','en','à','au','aux','dans','par','pour','sur','qui','que','ne','pas','se','ce','est','son','sa','ses','mon','ma','mes','ton','ta','tes']);
+      const candidates = [];
+      tokens.forEach((tok, idx) => {
         const norm = normalizeWord(tok);
-        if (norm.length > 3 && !stopwords.has(norm) && (clozeIndex++ % 2 === 0)) {
-          return `<span class="cloze-hole" title="Mot masqué">${escapeHtml(tok)}</span>`;
+        if (norm.length >= 3 && !stopwords.has(norm)) {
+          candidates.push(idx);
+        } else if (norm.length >= 2 && state.clozeRatio >= 0.75) {
+          candidates.push(idx);
+        }
+      });
+
+      const targetMaskCount = Math.max(1, Math.round(tokens.length * state.clozeRatio));
+      const maskedIndices = new Set();
+      const step = Math.max(1, Math.floor(candidates.length / targetMaskCount));
+      for (let i = 0; i < candidates.length && maskedIndices.size < targetMaskCount; i += step) {
+        maskedIndices.add(candidates[i]);
+      }
+      // Complète si besoin
+      for (let i = 0; i < candidates.length && maskedIndices.size < targetMaskCount; i++) {
+        maskedIndices.add(candidates[i]);
+      }
+
+      const transformed = tokens.map((tok, idx) => {
+        if (maskedIndices.has(idx)) {
+          return `<span class="cloze-hole" title="Cliquez pour dévoiler ce mot" role="button" tabindex="0">${escapeHtml(tok)}</span>`;
         }
         return escapeHtml(tok);
       }).join(' ');
       container.innerHTML = `« ${transformed} »`;
+    } else if (state.currentAssist === 'first-letters') {
+      if (ruleNotice) {
+        ruleNotice.innerHTML = '<strong>Étape 3/4 · Premières lettres (Préparatoire) :</strong> Appuie-toi uniquement sur l’initiale de chaque mot ou utilise la frappe rapide des initiales.';
+      }
+      if (state.firstLetterMode === 'interactive') {
+        initInteractiveInitialTrainer(fullText);
+      } else {
+        const tokens = fullText.split(/\s+/);
+        const transformed = tokens.map(tok => {
+          const firstLetter = tok.replace(/[^a-zA-ZÀ-ÿ0-9]/g, "").charAt(0);
+          if (!firstLetter) return escapeHtml(tok);
+          return `<span class="first-letter-hint">${escapeHtml(firstLetter)}</span><span class="first-letter-dots">...</span>`;
+        }).join(' ');
+        container.innerHTML = `« ${transformed} »`;
+      }
     } else if (state.currentAssist === 'blank') {
+      if (ruleNotice) {
+        ruleNotice.innerHTML = '<strong>Étape 4/4 · Restitution libre (Validation SRS) :</strong> Récite ou écris le verset intégralement sans aide (≥ 95 %) pour augmenter ton niveau de maîtrise SRS.';
+      }
       container.classList.add('mode-blank');
-      container.innerHTML = '<em>Verset masqué — restitution sans aide</em>';
+      container.innerHTML = '<em>Verset masqué — restitution libre sans aide (Validation SRS)</em>';
+    }
+  }
+
+  // ==========================================================================
+  // Mode Interactif : Frappe Rapide des Initiales (Étape 3)
+  // ==========================================================================
+  function initInteractiveInitialTrainer(fullText) {
+    state.initialTokens = tokenize(fullText);
+    state.initialCursor = 0;
+    state.initialMistakeIdx = -1;
+    renderInteractiveInitialPrompt();
+
+    const inp = document.getElementById('initial-hidden-input');
+    if (inp) {
+      inp.value = '';
+    }
+  }
+
+  function renderInteractiveInitialPrompt() {
+    const container = document.getElementById('verse-prompt-text');
+    const progEl = document.getElementById('initial-progress-count');
+    if (!container) return;
+
+    const total = state.initialTokens.length;
+    // Avance automatiquement sur les jetons sans lettre alphanumérique
+    while (state.initialCursor < total && !state.initialTokens[state.initialCursor].norm) {
+      state.initialCursor++;
+    }
+
+    if (progEl) {
+      progEl.textContent = `${state.initialCursor} / ${total}`;
+    }
+
+    const htmlTokens = state.initialTokens.map((tok, idx) => {
+      if (idx < state.initialCursor) {
+        return `<span class="fl-word-token revealed">${escapeHtml(tok.raw)}</span>`;
+      }
+      const firstChar = tok.core.replace(/[^a-zA-ZÀ-ÿ0-9]/g, '').charAt(0) || tok.raw.charAt(0);
+      const dots = '·'.repeat(Math.max(2, Math.min(6, tok.norm.length - 1)));
+      if (idx === state.initialCursor) {
+        const cls = state.initialMistakeIdx === idx ? 'fl-word-token current mistake' : 'fl-word-token current';
+        return `<span class="${cls}">${escapeHtml(tok.prefix)}${escapeHtml(firstChar)}<span class="first-letter-dots">${dots}</span>${escapeHtml(tok.suffix)}</span>`;
+      }
+      return `<span class="fl-word-token pending">${escapeHtml(tok.prefix)}<span class="first-letter-dots">${'·'.repeat(Math.max(2, Math.min(5, tok.norm.length)))}</span>${escapeHtml(tok.suffix)}</span>`;
+    }).join(' ');
+
+    container.innerHTML = `« ${htmlTokens} »`;
+  }
+
+  function handleInitialLetterKey(charTyped) {
+    if (state.currentAssist !== 'first-letters' || state.firstLetterMode !== 'interactive') return;
+    const total = state.initialTokens.length;
+    if (state.initialCursor >= total) return;
+
+    const normTyped = normalizeWord(charTyped).charAt(0);
+    if (!normTyped) return;
+
+    const targetToken = state.initialTokens[state.initialCursor];
+    const expectedChar = (targetToken.norm || '').charAt(0);
+
+    if (normTyped === expectedChar) {
+      state.initialMistakeIdx = -1;
+      state.initialCursor++;
+      while (state.initialCursor < total && !state.initialTokens[state.initialCursor].norm) {
+        state.initialCursor++;
+      }
+      renderInteractiveInitialPrompt();
+
+      if (state.initialCursor >= total) {
+        playAudioChime(true);
+        // Remplit aussi la zone de saisie et marque l'étape 3 comme validée
+        const textarea = document.getElementById('practice-input');
+        if (textarea) {
+          textarea.value = getCanonicalText();
+          updateCounters();
+        }
+        recordPracticeSession(100, { fromInitialTrainer: true });
+        showVerbumToast("Bravo ! Toutes les initiales ont été restituées. Passez à l'Étape 4 (Restitution libre) pour valider le SRS !", "success");
+      }
+    } else {
+      state.initialMistakeIdx = state.initialCursor;
+      playAudioChime(false);
+      renderInteractiveInitialPrompt();
     }
   }
 
@@ -1342,12 +2000,13 @@
   }
 
   function analyzeTyping() {
+    stopVoiceDictation();
     const input = document.getElementById('practice-input');
     if (!input) return;
     const userText = input.value.trim();
 
     if (!userText) {
-      showVerbumAlert("Saisis ta restitution avant de lancer l’analyse.", "Restitution incomplète");
+      showVerbumAlert("Saisis ou dicte ta restitution avant de lancer l’analyse.", "Restitution incomplète");
       input.focus();
       return;
     }
@@ -1373,7 +2032,7 @@
 
     if (result.accuracy === 100) {
       verdictEl.textContent = "Restitution exacte";
-      summaryEl.textContent = "Chaque mot correspond au texte de référence.";
+      summaryEl.textContent = "Chaque mot correspond fidèlement au texte de référence.";
       if (circleEl) circleEl.style.borderColor = "#3ca330";
     } else if (result.accuracy >= 85) {
       verdictEl.textContent = "Très bonne restitution";
@@ -1385,7 +2044,7 @@
       if (circleEl) circleEl.style.borderColor = "#d4930d";
     } else {
       verdictEl.textContent = "À reprendre par étapes";
-      summaryEl.textContent = "Utilise les premières lettres ou le texte à trous, puis tente une restitution sans aide.";
+      summaryEl.textContent = "Utilise le découpage par segments, le texte à trous ou les premières lettres avant la restitution libre.";
       if (circleEl) circleEl.style.borderColor = "#a7422d";
     }
 
@@ -1398,49 +2057,199 @@
     if (statTypos) statTypos.textContent = `${result.typoCount} coquilles`;
     if (statMissing) statMissing.textContent = `${result.errorCount} erreurs/oublis`;
 
-    // Rendu annoté
+    // Rendu annoté (texte utilisateur + texte canonique avec mots oubliés surlignés)
     const userDiffEl = document.getElementById('diff-user-output');
     const canonDiffEl = document.getElementById('diff-canonical-output');
 
     if (userDiffEl) {
       userDiffEl.innerHTML = result.userDiff.map(item => {
-        let title = item.status === 'exact' ? 'Exact' : (item.status === 'typo' ? `Attendu : ${item.expected}` : 'Erreur');
-        return `<span class="diff-token ${item.status}" title="${title}">${escapeHtml(item.word)}</span>`;
+        const title = item.status === 'exact' ? 'Exact' : (item.status === 'typo' ? `Attendu : ${item.expected}` : 'Mot différent ou superflu');
+        return `<span class="diff-token ${item.status}" title="${escapeHtml(title)}">${escapeHtml(item.word)}</span>`;
       }).join(' ');
     }
 
     if (canonDiffEl) {
-      canonDiffEl.innerHTML = `« ${escapeHtml(canonicalText)} »`;
+      const canonHtml = result.canonDiff.map(item => {
+        if (item.status === 'missing-highlight') {
+          return `<span class="diff-token missing-highlight" title="Mot oublié dans votre restitution">${escapeHtml(item.word)}</span>`;
+        }
+        return escapeHtml(item.word);
+      }).join(' ');
+      canonDiffEl.innerHTML = `« ${canonHtml} »`;
     }
 
-    // Mise à jour des stats globales
+    // Mise à jour SRS et du Parcours progressif
+    let srsOutcome = null;
     if (!state.practiceRecorded) {
-      recordPracticeSession(result.accuracy);
+      srsOutcome = recordPracticeSession(result.accuracy);
       state.practiceRecorded = true;
     }
+
+    renderAnalysisProgressionBanner(result.accuracy, srsOutcome);
 
     // Scroll doux vers l'analyse
     analysisCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function recordPracticeSession(accuracy) {
-    const stats = getStats();
-    const vid = state.currentVerse.id;
+  function renderAnalysisProgressionBanner(accuracy, srsOutcome) {
+    const bannerEl = document.getElementById('analysis-srs-banner');
+    const nextStepBtn = document.getElementById('next-step-btn');
+    if (!bannerEl) return;
 
-    if (!stats.practicedVerses) stats.practicedVerses = {};
-    if (!stats.practicedVerses[vid]) {
-      stats.practicedVerses[vid] = { count: 0, bestAccuracy: 0 };
+    const currentStepIdx = STEP_ORDER.indexOf(state.currentAssist);
+    const stepLabels = {
+      open: 'Étape 1 (Lecture)',
+      cloze: 'Étape 2 (Texte à trous)',
+      'first-letters': 'Étape 3 (Premières lettres)',
+      blank: 'Étape 4 (Restitution libre)'
+    };
+
+    bannerEl.className = 'vb-analysis-srs-banner';
+
+    // Vérifie si l'utilisateur a saisi la référence en mode Restitution libre
+    const blankRefVal = (document.getElementById('blank-ref-input')?.value || '').trim();
+    let refFeedback = '';
+    if (state.currentAssist === 'blank' && blankRefVal) {
+      const normRefUser = normalizeWord(blankRefVal);
+      const normRefTarget = normalizeWord(state.currentVerse.ref);
+      const refOk = normRefUser === normRefTarget;
+      refFeedback = refOk
+        ? ` · <strong>Référence exacte (${escapeHtml(state.currentVerse.ref)}) ✓</strong>`
+        : ` · <em>Référence attendue : ${escapeHtml(state.currentVerse.ref)}</em>`;
     }
 
-    stats.practicedVerses[vid].count++;
-    stats.practicedVerses[vid].bestAccuracy = Math.max(stats.practicedVerses[vid].bestAccuracy, accuracy);
+    if (state.segmentMode && state.currentSegmentIndex >= 0) {
+      const segments = splitIntoSegments(getFullVerseText());
+      if (accuracy >= 90 && state.currentSegmentIndex < segments.length - 1) {
+        bannerEl.innerHTML = `<span><strong>Segment ${state.currentSegmentIndex + 1}/${segments.length} validé !</strong> Passez au segment suivant pour continuer l'assemblage.</span>`;
+        if (nextStepBtn) {
+          nextStepBtn.hidden = false;
+          nextStepBtn.textContent = `Segment ${state.currentSegmentIndex + 2}/${segments.length} ➔`;
+          nextStepBtn.onclick = () => {
+            state.currentSegmentIndex++;
+            updateVerseMetaAndJourneyUI();
+            updatePromptDisplay();
+            const textarea = document.getElementById('practice-input');
+            if (textarea) { textarea.value = ''; updateCounters(); textarea.focus(); }
+            document.getElementById('analysis-card').hidden = true;
+          };
+        }
+        return;
+      } else if (accuracy >= 90 && state.currentSegmentIndex === segments.length - 1) {
+        bannerEl.innerHTML = `<span><strong>Tous les segments ont été pratiqués !</strong> Passez maintenant au verset entier.</span>`;
+        if (nextStepBtn) {
+          nextStepBtn.hidden = false;
+          nextStepBtn.textContent = `Pratiquer le verset entier ➔`;
+          nextStepBtn.onclick = () => {
+            state.currentSegmentIndex = -1;
+            state.segmentMode = false;
+            updateVerseMetaAndJourneyUI();
+            updatePromptDisplay();
+            const textarea = document.getElementById('practice-input');
+            if (textarea) { textarea.value = ''; updateCounters(); textarea.focus(); }
+            document.getElementById('analysis-card').hidden = true;
+          };
+        }
+        return;
+      }
+    }
 
+    if (state.currentAssist !== 'blank') {
+      // Étapes préparatoires 1 à 3
+      const nextAssist = STEP_ORDER[currentStepIdx + 1];
+      if (accuracy >= 90 && nextAssist) {
+        bannerEl.innerHTML = `<span><strong>✓ ${stepLabels[state.currentAssist]} validée (${accuracy}%) !</strong> Cet exercice préparatoire vous rapproche de la restitution sans aide.</span>`;
+        if (nextStepBtn) {
+          nextStepBtn.hidden = false;
+          nextStepBtn.textContent = `Passer à l'${stepLabels[nextAssist]} ➔`;
+          nextStepBtn.onclick = () => {
+            setAssistMode(nextAssist);
+            const textarea = document.getElementById('practice-input');
+            if (textarea) { textarea.value = ''; updateCounters(); textarea.focus(); }
+            document.getElementById('analysis-card').hidden = true;
+          };
+        }
+      } else {
+        bannerEl.innerHTML = `<span><strong>Entraînement préparatoire (${stepLabels[state.currentAssist]}) :</strong> Atteignez au moins 90 % d'exactitude pour passer à l'étape suivante.</span>`;
+        if (nextStepBtn) nextStepBtn.hidden = true;
+      }
+    } else {
+      // Étape 4 : Restitution libre (Validation SRS)
+      if ( nextStepBtn ) nextStepBtn.hidden = true;
+      if (srsOutcome && srsOutcome.leveledUp) {
+        bannerEl.classList.add('srs-leveled-up');
+        const info = SRS_LEVELS[srsOutcome.newBox] || SRS_LEVELS[1];
+        bannerEl.innerHTML = `<span><strong>★ Maîtrise SRS augmentée : Niveau ${srsOutcome.newBox}/5 (${info.label}) !</strong> Prochaine révision espacée programmée dans ${info.days} jour${info.days > 1 ? 's' : ''} (${srsOutcome.nextReview}).${refFeedback}</span>`;
+      } else if (accuracy >= 80) {
+        bannerEl.innerHTML = `<span><strong>Consolidation SRS :</strong> Bonne restitution sans aide (${accuracy}%). Atteignez 95 % d'exactitude sans aide pour monter au niveau SRS supérieur.${refFeedback}</span>`;
+      } else {
+        bannerEl.innerHTML = `<span><strong>Restitution sans aide incomplète (${accuracy}%) :</strong> Reprenez l'Étape 2 (Texte à trous) ou l'Étape 3 (Premières lettres) avant de retenter la validation SRS.${refFeedback}</span>`;
+        if (nextStepBtn) {
+          nextStepBtn.hidden = false;
+          nextStepBtn.textContent = `S'entraîner en Texte à trous ➔`;
+          nextStepBtn.onclick = () => {
+            setAssistMode('cloze');
+            const textarea = document.getElementById('practice-input');
+            if (textarea) { textarea.value = ''; updateCounters(); textarea.focus(); }
+            document.getElementById('analysis-card').hidden = true;
+          };
+        }
+      }
+    }
+  }
+
+  function recordPracticeSession(accuracy, opts = {}) {
+    const stats = getStats();
+    const vid = state.currentVerse.id;
+    const today = getTodayISO();
+
+    if (!stats.practicedVerses) stats.practicedVerses = {};
+    const prev = getVerseRecord(vid);
+
+    prev.count++;
+    prev.bestAccuracy = Math.max(prev.bestAccuracy, accuracy);
+    prev.lastPracticed = today;
+
+    const isFullVerse = !state.segmentMode || state.currentSegmentIndex === -1;
+    let leveledUp = false;
+
+    if (isFullVerse) {
+      if (state.currentAssist !== 'blank' && accuracy >= 90) {
+        prev.stepsDone[state.currentAssist] = true;
+      }
+
+      // Règle SRS : Seules les restitutions sans aide (blank) sur le verset entier font monter le niveau SRS
+      if (state.currentAssist === 'blank' && !opts.fromInitialTrainer) {
+        prev.blankCount = (prev.blankCount || 0) + 1;
+        prev.bestBlankAccuracy = Math.max(prev.bestBlankAccuracy || 0, accuracy);
+        stats.blankAttempts = (stats.blankAttempts || 0) + 1;
+        stats.blankAccuracySum = (stats.blankAccuracySum || 0) + accuracy;
+
+        if (accuracy >= 95) {
+          prev.stepsDone.blank = true;
+          const allPrepDone = prev.stepsDone.open && prev.stepsDone.cloze && prev.stepsDone['first-letters'];
+          const increment = (prev.srsBox === 0 && allPrepDone) ? 2 : 1;
+          prev.srsBox = Math.min(5, (prev.srsBox || 0) + increment);
+          const days = SRS_LEVELS[prev.srsBox]?.days || 1;
+          prev.nextReview = addDaysISO(today, days);
+          leveledUp = true;
+        } else if (accuracy >= 80) {
+          prev.srsBox = Math.max(1, prev.srsBox || 1);
+          prev.nextReview = addDaysISO(today, 1);
+        } else {
+          if ((prev.srsBox || 0) > 1) {
+            prev.srsBox = prev.srsBox - 1;
+          }
+          prev.nextReview = today;
+        }
+      }
+    }
+
+    stats.practicedVerses[vid] = prev;
     stats.totalAttempts = (stats.totalAttempts || 0) + 1;
     stats.totalAccuracySum = (stats.totalAccuracySum || 0) + accuracy;
 
     // Calcul de streak quotidien
-    const now = new Date();
-    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     if (stats.lastPracticeDate !== today) {
       const previous = stats.lastPracticeDate ? new Date(`${stats.lastPracticeDate}T00:00:00`) : null;
       const gap = previous ? Math.round((new Date(`${today}T00:00:00`) - previous) / 86400000) : 0;
@@ -1450,20 +2259,28 @@
     }
 
     saveStats(stats);
+    updateVerseMetaAndJourneyUI();
     renderStatsRibbon();
+    renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
+
+    return {
+      leveledUp,
+      newBox: prev.srsBox,
+      nextReview: prev.nextReview
+    };
   }
 
   // ==========================================================================
   // 6. Logique Mode 2 : DÉTECTIVE (Deviner la référence)
   // ==========================================================================
   function initDetective() {
-    // Choisit un verset au hasard
     pickDetectiveVerse();
   }
 
   function pickDetectiveVerse() {
-    const randIndex = Math.floor(Math.random() * BIBLE_VERSES.length);
-    state.detectiveVerse = BIBLE_VERSES[randIndex];
+    const pool = getAllVerses();
+    const randIndex = Math.floor(Math.random() * pool.length);
+    state.detectiveVerse = pool[randIndex];
     state.detectiveCluesUnlocked = 0;
     state.detectiveSolved = false;
 
@@ -1479,7 +2296,8 @@
     if (themeEl) themeEl.textContent = state.detectiveVerse.theme;
     if (versionEl) versionEl.textContent = 'Louis Segond 1910';
     if (cluesList) cluesList.innerHTML = '';
-    if (cluesCount) cluesCount.textContent = '3 restants';
+    const totalClues = (state.detectiveVerse.clues || []).length;
+    if (cluesCount) cluesCount.textContent = `${totalClues} restant${totalClues > 1 ? 's' : ''}`;
     if (feedback) feedback.hidden = true;
     if (nextBtn) nextBtn.hidden = true;
 
@@ -1497,46 +2315,55 @@
 
   function unlockDetectiveClue() {
     if (state.detectiveSolved) return;
-    if (state.detectiveCluesUnlocked >= 3) {
+    const clues = state.detectiveVerse?.clues || [
+      `Livre : ${state.detectiveVerse?.book || 'Biblique'}`,
+      `Thématique : ${state.detectiveVerse?.theme || 'Méditation'}`,
+      `Référence commençant par ${state.detectiveVerse?.ref?.slice(0, 5) || ''}...`
+    ];
+    if (state.detectiveCluesUnlocked >= clues.length) {
       showVerbumToast("Tous les indices disponibles ont déjà été révélés !", "info");
       return;
     }
 
-    const clueText = state.detectiveVerse.clues[state.detectiveCluesUnlocked];
+    const clueText = clues[state.detectiveCluesUnlocked];
     state.detectiveCluesUnlocked++;
 
     const cluesList = document.getElementById('detective-clues-list');
     if (cluesList) {
       const clueItem = document.createElement('div');
       clueItem.className = 'vb-clue-item';
-      clueItem.innerHTML = `<strong>Indice ${state.detectiveCluesUnlocked} :</strong> ${clueText}`;
+      clueItem.innerHTML = `<strong>Indice ${state.detectiveCluesUnlocked} :</strong> ${escapeHtml(clueText)}`;
       cluesList.appendChild(clueItem);
     }
 
     const cluesCount = document.getElementById('clues-left-count');
     if (cluesCount) {
-      const left = 3 - state.detectiveCluesUnlocked;
+      const left = Math.max(0, clues.length - state.detectiveCluesUnlocked);
       cluesCount.textContent = `${left} restant${left > 1 ? 's' : ''}`;
     }
   }
 
   function validateDetectiveGuess() {
     const target = state.detectiveVerse;
+    if (!target) return;
     const directVal = (document.getElementById('detective-direct-input')?.value || '').trim();
     const bookVal = (document.getElementById('detective-book-input')?.value || '').trim();
     const chapVal = parseInt(document.getElementById('detective-chapter-input')?.value, 10);
-    const versVal = parseInt(document.getElementById('detective-verse-input')?.value, 10);
+    const versRaw = (document.getElementById('detective-verse-input')?.value || '').trim();
 
     let isMatch = false;
 
     const referencePattern = /^(.+?)\s+(\d+)\s*[:.]\s*(\d+)(?:\s*[-–]\s*(\d+))?$/;
     const expected = target.ref.match(referencePattern);
     const aliases = {
-      psaumes: ['psaume', 'ps'], proverbes: ['proverbe', 'pr'], romains: ['rm', 'rom'],
-      matthieu: ['mt', 'mat'], jean: ['jn'], genese: ['gn', 'gen'], exode: ['ex'],
-      ephesians: ['ep', 'eph'], philippiens: ['ph', 'phil'], galates: ['ga', 'gal'],
-      hebreux: ['he', 'heb'], jacques: ['jc'], apocalypse: ['ap', 'apo'],
-      jeremie: ['jr', 'jer'], esaie: ['es', 'esa'], marc: ['mc'], luc: ['lc'], actes: ['ac']
+      psaumes: ['psaume', 'ps'], proverbes: ['proverbe', 'pr', 'prov'], romains: ['rm', 'rom'],
+      matthieu: ['mt', 'mat', 'matt'], jean: ['jn'], genese: ['gn', 'gen'], exode: ['ex', 'exo'],
+      deuteronome: ['dt', 'deut'], josue: ['jos'], ephesiens: ['ep', 'eph'], philippiens: ['ph', 'phil'],
+      galates: ['ga', 'gal'], colossiens: ['col'], hebreux: ['he', 'heb'], jacques: ['jc', 'jac'],
+      apocalypse: ['ap', 'apo'], jeremie: ['jr', 'jer'], esaie: ['es', 'esa'], lamentations: ['lm', 'lam'],
+      michee: ['mi', 'mic'], marc: ['mc', 'mar'], luc: ['lc'], actes: ['ac', 'act'],
+      '1corinthiens': ['1co', '1cor'], '2corinthiens': ['2co', '2cor'],
+      '1pierre': ['1pi', '1p'], '2timothee': ['2tm', '2tim'], '1jean': ['1jn', '1j']
     };
     const matchesBook = value => {
       const entered = normalizeWord(value);
@@ -1551,16 +2378,21 @@
         Number(found[4] || found[3]) === Number(expected[4] || expected[3]));
     };
 
-    // Vérification de la référence complète
+    // Vérification de la référence complète ou par champs séparés
     if (directVal) {
       const normalized = directVal.replace(/\s+/g, ' ').replace(/\s*[-–]\s*/g, '-').replace(/\s*([:.])\s*/g, '$1');
       isMatch = matchesReference(normalized);
     } else {
-      const chapOk = chapVal === target.chapter;
-      const range = versVal.match(/^(\d+)(?:-(\d+))?$/);
-      const expectedStart = expected ? Number(expected[3]) : NaN;
-      const expectedEnd = expected ? Number(expected[4] || expected[3]) : NaN;
-      const verseOk = Boolean(range && Number(range[1]) === expectedStart && Number(range[2] || range[1]) === expectedEnd);
+      const expectedChap = expected ? Number(expected[2]) : target.chapter;
+      const chapOk = chapVal === expectedChap;
+      const cleanVers = versRaw.replace(/\s*[-–]\s*/g, '-');
+      const range = cleanVers.match(/^(\d+)(?:-(\d+))?$/);
+      const expectedStart = expected ? Number(expected[3]) : target.verse;
+      const expectedEnd = expected ? Number(expected[4] || expected[3]) : target.verse;
+      const verseOk = Boolean(range && (
+        (Number(range[1]) === expectedStart && Number(range[2] || range[1]) === expectedEnd) ||
+        Number(range[1]) === expectedStart
+      ));
       isMatch = matchesBook(bookVal) && chapOk && verseOk;
     }
 
@@ -1571,14 +2403,16 @@
 
     if (isMatch) {
       state.detectiveSolved = true;
+      playAudioChime(true);
       feedback.className = 'vb-feedback-banner success';
       feedback.innerHTML = `
         <h4 style="margin:0 0 0.4rem; font-family:var(--vb-serif); font-size:1.25rem;">Bonne réponse</h4>
-        <p style="margin:0 0 0.6rem;">Il s'agissait bien de <strong>${target.ref}</strong>.</p>
-        <p style="margin:0; font-size:0.9rem; font-style:italic;">${target.context}</p>
+        <p style="margin:0 0 0.6rem;">Il s'agissait bien de <strong>${escapeHtml(target.ref)}</strong>.</p>
+        <p style="margin:0; font-size:0.9rem; font-style:italic;">${escapeHtml(target.context || '')}</p>
       `;
       if (nextBtn) nextBtn.hidden = false;
     } else {
+      playAudioChime(false);
       feedback.className = 'vb-feedback-banner failure';
       feedback.innerHTML = `
         <h4 style="margin:0 0 0.4rem; font-family:var(--vb-serif); font-size:1.25rem;">Pas tout à fait...</h4>
@@ -1589,6 +2423,7 @@
 
   function giveUpDetective() {
     const target = state.detectiveVerse;
+    if (!target) return;
     const feedback = document.getElementById('detective-feedback');
     const nextBtn = document.getElementById('detective-next-btn');
     if (!feedback) return;
@@ -1596,8 +2431,8 @@
     feedback.className = 'vb-feedback-banner failure';
     feedback.innerHTML = `
       <h4 style="margin:0 0 0.4rem; font-family:var(--vb-serif); font-size:1.25rem;">Solution révélée</h4>
-      <p style="margin:0 0 0.6rem;">La référence exacte était <strong>${target.ref}</strong>.</p>
-      <p style="margin:0; font-size:0.9rem; font-style:italic;">${target.context}</p>
+      <p style="margin:0 0 0.6rem;">La référence exacte était <strong>${escapeHtml(target.ref)}</strong>.</p>
+      <p style="margin:0; font-size:0.9rem; font-style:italic;">${escapeHtml(target.context || '')}</p>
     `;
     if (nextBtn) nextBtn.hidden = false;
   }
@@ -1611,8 +2446,8 @@
     state.quizStreak = 0;
     state.quizAnswerLocked = false;
 
-    // Mélange le catalogue et prend 10 questions
-    const shuffled = [...BIBLE_VERSES].sort(() => 0.5 - Math.random());
+    const allPool = getAllVerses();
+    const shuffled = [...allPool].sort(() => 0.5 - Math.random());
     state.quizSessionPool = shuffled.slice(0, state.quizTotalQuestions);
 
     const resultsCard = document.getElementById('quiz-results-card');
@@ -1636,7 +2471,6 @@
       return;
     }
 
-    // UI Stats
     const currentQEl = document.getElementById('quiz-current-q');
     const currentScoreEl = document.getElementById('quiz-current-score');
     const streakEl = document.getElementById('quiz-streak');
@@ -1653,12 +2487,11 @@
     if (themeHintEl) themeHintEl.textContent = `Thématique : ${target.theme}`;
     if (footer) footer.hidden = true;
 
-    // Choix des 3 distracteurs
-    const distractors = BIBLE_VERSES.filter(v => v.id !== target.id)
+    const allPool = getAllVerses();
+    const distractors = allPool.filter(v => v.id !== target.id)
       .sort(() => 0.5 - Math.random())
       .slice(0, 3);
 
-    // Mélange les 4 propositions
     const options = [target, ...distractors].sort(() => 0.5 - Math.random());
 
     const container = document.getElementById('quiz-options-container');
@@ -1672,7 +2505,7 @@
       btn.className = 'vb-quiz-option';
       btn.innerHTML = `
         <span class="vb-quiz-letter">${letters[idx]}</span>
-        <span>« ${opt.text_lsg} »</span>
+        <span>« ${escapeHtml(opt.text_lsg)} »</span>
       `;
       btn.addEventListener('click', () => handleQuizAnswer(opt.id === target.id, btn, target));
       container.appendChild(btn);
@@ -1695,7 +2528,6 @@
     } else {
       selectedBtn.classList.add('wrong');
       state.quizStreak = 0;
-      // Met en évidence la bonne réponse
       allButtons.forEach(btn => {
         if (btn.textContent.includes(targetVerse.text_lsg.slice(0, 20))) {
           btn.classList.add('correct');
@@ -1703,13 +2535,12 @@
       });
     }
 
-    // Explication et bouton Suivant
     const footer = document.getElementById('quiz-footer');
     const explEl = document.getElementById('quiz-explanation-text');
     if (footer && explEl) {
       footer.hidden = false;
       explEl.innerHTML = `
-        <strong>${targetVerse.ref} :</strong> ${targetVerse.context || "Un verset fondateur des Écritures."}
+        <strong>${escapeHtml(targetVerse.ref)} :</strong> ${escapeHtml(targetVerse.context || "Un verset fondateur des Écritures.")}
       `;
     }
   }
@@ -1755,7 +2586,6 @@
     renderStatsRibbon();
   }
 
-  // Petit carillon sonore synthétisé avec l'API Web Audio (aucun fichier externe requis)
   function playAudioChime(success) {
     try {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -1768,15 +2598,15 @@
       gain.connect(ctx.destination);
 
       if (success) {
-        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
-        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.15); // G5
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.15);
         gain.gain.setValueAtTime(0.12, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
         osc.start();
         osc.stop(ctx.currentTime + 0.35);
       } else {
-        osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
-        osc.frequency.exponentialRampToValueAtTime(174.61, ctx.currentTime + 0.2); // F3
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(174.61, ctx.currentTime + 0.2);
         gain.gain.setValueAtTime(0.12, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
         osc.start();
@@ -1788,8 +2618,42 @@
   }
 
   // ==========================================================================
-  // 8. Récitation Vocale (Web Speech API)
+  // 8. Studio Audio Méditatif (Boucle & Vitesse) + Dictée Vocale au Micro
   // ==========================================================================
+  function stopAudioPlayback() {
+    if (state.audioLoopTimer) {
+      clearTimeout(state.audioLoopTimer);
+      state.audioLoopTimer = null;
+    }
+    state.audioPlaying = false;
+    state.audioLoopCount = 0;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    updateAudioButtonsUI();
+  }
+
+  function updateAudioButtonsUI() {
+    const speakBtn = document.getElementById('audio-speak-btn');
+    const loopBtn = document.getElementById('audio-loop-btn');
+    const rateBtn = document.getElementById('audio-rate-btn');
+
+    if (speakBtn) {
+      speakBtn.classList.toggle('is-speaking', state.audioPlaying);
+      speakBtn.textContent = state.audioPlaying ? '⏹ Arrêter' : 'Écouter';
+    }
+    if (loopBtn) {
+      loopBtn.setAttribute('aria-pressed', String(state.audioLoop));
+      loopBtn.classList.toggle('is-active', state.audioLoop);
+      loopBtn.textContent = state.audioLoop && state.audioLoopCount > 0
+        ? `Boucle (×${state.audioLoopCount})`
+        : 'Boucle';
+    }
+    if (rateBtn) {
+      rateBtn.textContent = `${state.audioRate}×`;
+    }
+  }
+
   function speakCurrentVerse() {
     if (!('speechSynthesis' in window)) {
       showVerbumAlert("La synthèse vocale n'est pas disponible dans ce navigateur.", "Audio non disponible");
@@ -1797,27 +2661,166 @@
     }
 
     const synth = window.speechSynthesis;
-    if (synth.speaking) {
-      synth.cancel();
+    if (synth.speaking || state.audioPlaying) {
+      stopAudioPlayback();
       return;
     }
+
+    startUtteranceCycle();
+  }
+
+  function startUtteranceCycle() {
+    if (!('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    synth.cancel();
 
     const textToRead = `${state.currentVerse.ref}. ${getCanonicalText()}`;
     const utterance = new SpeechSynthesisUtterance(textToRead);
     utterance.lang = 'fr-FR';
-    utterance.rate = 0.95; // Cadence posée et claire
+    utterance.rate = state.audioRate;
     utterance.pitch = 1.0;
 
-    // Recherche d'une voix française naturelle si dispo
     const voices = synth.getVoices();
     const frVoice = voices.find(v => v.lang.startsWith('fr') && (v.name.includes('Natural') || v.name.includes('Premium') || v.name.includes('Google') || v.name.includes('Thomas') || v.name.includes('Amelie')));
     if (frVoice) utterance.voice = frVoice;
 
+    state.audioPlaying = true;
+    if (state.audioLoop) {
+      state.audioLoopCount++;
+    }
+    updateAudioButtonsUI();
+
+    utterance.onend = () => {
+      if (state.audioLoop && state.audioPlaying) {
+        state.audioLoopTimer = setTimeout(() => {
+          if (state.audioLoop && state.audioPlaying) {
+            startUtteranceCycle();
+          }
+        }, 2200);
+      } else {
+        state.audioPlaying = false;
+        updateAudioButtonsUI();
+      }
+    };
+
+    utterance.onerror = () => {
+      state.audioPlaying = false;
+      updateAudioButtonsUI();
+    };
+
     synth.speak(utterance);
   }
 
+  function toggleAudioLoop() {
+    state.audioLoop = !state.audioLoop;
+    if (!state.audioLoop) {
+      state.audioLoopCount = 0;
+      if (state.audioLoopTimer) {
+        clearTimeout(state.audioLoopTimer);
+        state.audioLoopTimer = null;
+      }
+    } else if (!state.audioPlaying) {
+      startUtteranceCycle();
+      showVerbumToast("Mode répétition méditative activé : le verset sera relu en boucle.", "info");
+    }
+    updateAudioButtonsUI();
+  }
+
+  function cycleAudioRate() {
+    const rates = [0.8, 0.95, 1.15];
+    const idx = rates.indexOf(state.audioRate);
+    state.audioRate = rates[(idx + 1) % rates.length];
+    updateAudioButtonsUI();
+    const labels = { 0.8: 'Cadence lente (0.8×)', 0.95: 'Cadence posée (0.95×)', 1.15: 'Cadence fluide (1.15×)' };
+    showVerbumToast(labels[state.audioRate] || `Vitesse ${state.audioRate}×`, 'info');
+  }
+
+  // Dictée vocale au microphone (Web Speech Recognition)
+  function stopVoiceDictation() {
+    if (state.speechRecognizer) {
+      try { state.speechRecognizer.stop(); } catch (e) { /* ignore */ }
+      state.speechRecognizer = null;
+    }
+    state.voiceRecording = false;
+    const voiceBtn = document.getElementById('voice-dictation-btn');
+    const voiceLabel = document.getElementById('voice-btn-label');
+    const voiceBanner = document.getElementById('voice-status-banner');
+    if (voiceBtn) {
+      voiceBtn.classList.remove('is-recording');
+      voiceBtn.setAttribute('aria-pressed', 'false');
+    }
+    if (voiceLabel) voiceLabel.textContent = 'Dicter au micro';
+    if (voiceBanner) voiceBanner.hidden = true;
+  }
+
+  function toggleVoiceDictation() {
+    if (state.voiceRecording) {
+      stopVoiceDictation();
+      return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      showVerbumAlert("La reconnaissance vocale au microphone n'est pas prise en charge par ce navigateur (essayez Chrome ou Edge).", "Dictée vocale indisponible");
+      return;
+    }
+
+    stopAudioPlayback();
+
+    const recognizer = new SpeechRecognition();
+    recognizer.lang = 'fr-FR';
+    recognizer.continuous = true;
+    recognizer.interimResults = true;
+
+    const textarea = document.getElementById('practice-input');
+    const baseText = textarea ? textarea.value.trim() : '';
+
+    recognizer.onstart = () => {
+      state.voiceRecording = true;
+      state.speechRecognizer = recognizer;
+      const voiceBtn = document.getElementById('voice-dictation-btn');
+      const voiceLabel = document.getElementById('voice-btn-label');
+      const voiceBanner = document.getElementById('voice-status-banner');
+      if (voiceBtn) {
+        voiceBtn.classList.add('is-recording');
+        voiceBtn.setAttribute('aria-pressed', 'true');
+      }
+      if (voiceLabel) voiceLabel.textContent = 'Arrêter le micro';
+      if (voiceBanner) voiceBanner.hidden = false;
+    };
+
+    recognizer.onresult = (event) => {
+      let transcript = '';
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript + ' ';
+      }
+      if (textarea) {
+        textarea.value = (baseText ? baseText + ' ' : '') + transcript.trim();
+        state.practiceRecorded = false;
+        updateCounters();
+      }
+    };
+
+    recognizer.onerror = (event) => {
+      stopVoiceDictation();
+      if (event.error !== 'aborted' && event.error !== 'no-speech') {
+        showVerbumToast("Impossible de capter le microphone. Vérifiez l'autorisation audio du navigateur.", "warning");
+      }
+    };
+
+    recognizer.onend = () => {
+      stopVoiceDictation();
+    };
+
+    try {
+      recognizer.start();
+    } catch (e) {
+      stopVoiceDictation();
+    }
+  }
+
   // ==========================================================================
-  // 9. Bibliothèque & Index des versets
+  // 9. Bibliothèque, Filtres SRS & Sauvegarde JSON
   // ==========================================================================
   function renderBiblioDirectory(filterText = "") {
     const listEl = document.getElementById('biblio-verses-list');
@@ -1826,7 +2829,9 @@
     const term = normalizeWord(filterText);
     const stats = getStats();
     const practiced = stats.practicedVerses || {};
-    let filtered = [...BIBLE_VERSES, ...state.customVerses].filter(v => {
+    const activeFilter = state.reviewMode ? 'due' : state.biblioFilter;
+
+    let filtered = getAllVerses().filter(v => {
       if (!term) return true;
       return normalizeWord(v.ref).includes(term) ||
              normalizeWord(v.theme).includes(term) ||
@@ -1834,30 +2839,60 @@
              normalizeWord(v.book).includes(term);
     });
 
-    if (state.reviewMode) {
-      filtered = filtered.filter(verse => practiced[verse.id]?.count > 0);
-      filtered.sort((a, b) => (practiced[a.id]?.bestAccuracy ?? 0) - (practiced[b.id]?.bestAccuracy ?? 0));
+    if (activeFilter === 'due') {
+      filtered = filtered.filter(v => isVerseDue(v.id, stats));
+      filtered.sort((a, b) => (practiced[a.id]?.bestBlankAccuracy ?? practiced[a.id]?.bestAccuracy ?? 0) - (practiced[b.id]?.bestBlankAccuracy ?? practiced[b.id]?.bestAccuracy ?? 0));
+    } else if (activeFilter === 'learning') {
+      filtered = filtered.filter(v => {
+        const box = practiced[v.id]?.srsBox || 0;
+        return practiced[v.id]?.count > 0 && box < 3;
+      });
+    } else if (activeFilter === 'mastered') {
+      filtered = filtered.filter(v => (practiced[v.id]?.srsBox || 0) >= 3);
+    } else if (activeFilter === 'favorites') {
+      filtered = filtered.filter(v => state.favorites.includes(v.id));
+    } else if (activeFilter === 'custom') {
+      filtered = filtered.filter(v => String(v.id).startsWith('custom-'));
     }
 
     const reviewBtn = document.getElementById('biblio-review-toggle');
     if (reviewBtn) {
-      reviewBtn.setAttribute('aria-pressed', String(state.reviewMode));
-      reviewBtn.textContent = state.reviewMode ? 'Tout le corpus' : 'Réviser mes passages';
+      reviewBtn.setAttribute('aria-pressed', String(activeFilter === 'due'));
+      reviewBtn.textContent = activeFilter === 'due' ? 'Tout le corpus' : 'À réviser';
     }
+
+    document.querySelectorAll('.vb-biblio-filters .vb-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.biblioFilter === activeFilter);
+    });
+
     const resultCount = document.getElementById('biblio-result-count');
     if (resultCount) {
-      resultCount.textContent = state.reviewMode
-        ? `${filtered.length} passage${filtered.length > 1 ? 's' : ''} à revoir, classé${filtered.length > 1 ? 's' : ''} par précision.`
-        : `${filtered.length} passage${filtered.length > 1 ? 's' : ''} disponible${filtered.length > 1 ? 's' : ''}${state.customVerses.length ? ` · ${state.customVerses.length} personnel${state.customVerses.length > 1 ? 's' : ''}` : ''}.`;
+      resultCount.textContent = activeFilter === 'due'
+        ? `${filtered.length} passage${filtered.length > 1 ? 's' : ''} à réviser dans la file SRS.`
+        : `${filtered.length} passage${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}${state.customVerses.length ? ` · ${state.customVerses.length} personnel${state.customVerses.length > 1 ? 's' : ''}` : ''}.`;
     }
 
     listEl.innerHTML = '';
     if (filtered.length === 0) {
-      listEl.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--vb-muted); padding: 2rem;">${state.reviewMode && !term ? 'Tu n’as pas encore de passage à réviser. Entraîne-toi sur un verset pour le retrouver ici.' : 'Aucun verset ne correspond à votre recherche.'}</p>`;
+      listEl.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--vb-muted); padding: 2rem;">${activeFilter === 'due' && !term ? 'Aucun passage en attente de révision SRS pour le moment. Pratiquez un nouveau verset !' : 'Aucun verset ne correspond à ce filtre.'}</p>`;
       return;
     }
 
     filtered.forEach(verse => {
+      const rec = getVerseRecord(verse.id);
+      const srsInfo = SRS_LEVELS[rec.srsBox] || SRS_LEVELS[0];
+      const isFav = state.favorites.includes(verse.id);
+      const isCustom = String(verse.id).startsWith('custom-');
+
+      const dotsHtml = STEP_ORDER.map(st => {
+        const d = rec.stepsDone?.[st] ? 'done' : '';
+        return `<span class="vb-step-dot ${d}" title="Étape ${st}"></span>`;
+      }).join('');
+
+      const progressLabel = rec.count
+        ? `${rec.count} entraînement${rec.count > 1 ? 's' : ''} · précision max ${rec.bestAccuracy}%${rec.nextReview ? ` · révision : ${rec.nextReview}` : ''}`
+        : 'Pas encore travaillé';
+
       const card = document.createElement('div');
       card.className = 'vb-biblio-item';
       card.innerHTML = `
@@ -1866,24 +2901,122 @@
             <span class="vb-biblio-ref">${escapeHtml(verse.ref)}</span>
             <span class="vb-badge vb-badge-soft">${escapeHtml(verse.theme)}</span>
           </div>
+          <div class="vb-biblio-meta-row">
+            <span class="vb-badge vb-badge-srs ${rec.srsBox >= 3 ? 'srs-high' : ''}">SRS ${rec.srsBox}/5 · ${srsInfo.label}</span>
+            <span class="vb-step-dots" title="Étapes du parcours validées (1 à 4)">${dotsHtml}</span>
+          </div>
           <p class="vb-biblio-quote">« ${escapeHtml(verse.text_lsg)} »</p>
         </div>
-        <p class="vb-biblio-progress">${practiced[verse.id]?.count ? `${practiced[verse.id].count} entraînement${practiced[verse.id].count > 1 ? 's' : ''} · meilleure précision ${practiced[verse.id].bestAccuracy}%` : 'Pas encore travaillé'}</p>
-        <div class="vb-biblio-actions">
-          <button type="button" class="vb-btn vb-btn-primary vb-btn-sm btn-practice-verse">
-            Mémoriser ce verset
-          </button>
+        <div>
+          <p class="vb-biblio-progress">${escapeHtml(progressLabel)}</p>
+          <div class="vb-biblio-actions">
+            <button type="button" class="vb-btn vb-btn-primary vb-btn-sm btn-practice-verse">
+              Mémoriser ce verset
+            </button>
+            <div class="vb-biblio-actions-right">
+              <button type="button" class="vb-tool-btn btn-fav-verse ${isFav ? 'is-active' : ''}" title="Favori">${isFav ? '★' : '☆'}</button>
+              ${isCustom ? `<button type="button" class="vb-tool-btn btn-del-verse" title="Supprimer ce verset personnel">✕</button>` : ''}
+            </div>
+          </div>
         </div>
       `;
 
       card.querySelector('.btn-practice-verse').addEventListener('click', () => {
         loadVerse(verse);
         document.getElementById('tab-graver').click();
-        window.scrollTo({ top: 300, behavior: 'smooth' });
+        window.scrollTo({ top: 280, behavior: 'smooth' });
       });
+
+      card.querySelector('.btn-fav-verse').addEventListener('click', () => {
+        toggleFavoriteVerse(verse.id);
+      });
+
+      const delBtn = card.querySelector('.btn-del-verse');
+      if (delBtn) {
+        delBtn.addEventListener('click', () => {
+          deleteCustomVerse(verse.id);
+        });
+      }
 
       listEl.appendChild(card);
     });
+  }
+
+  function toggleFavoriteVerse(verseId) {
+    const idx = state.favorites.indexOf(verseId);
+    if (idx === -1) {
+      state.favorites.push(verseId);
+      showVerbumToast("Verset ajouté à vos favoris ★", "success");
+    } else {
+      state.favorites.splice(idx, 1);
+      showVerbumToast("Verset retiré des favoris", "info");
+    }
+    saveFavorites(state.favorites);
+    updateVerseMetaAndJourneyUI();
+    renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
+  }
+
+  function deleteCustomVerse(verseId) {
+    state.customVerses = state.customVerses.filter(v => v.id !== verseId);
+    try {
+      localStorage.setItem('verbum_custom_verses', JSON.stringify(state.customVerses));
+    } catch (e) { /* ignore */ }
+    if (state.currentVerse?.id === verseId) {
+      loadVerse(BIBLE_VERSES[0]);
+    }
+    populateFilters();
+    renderStatsRibbon();
+    renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
+    showVerbumToast("Verset personnel supprimé.", "info");
+  }
+
+  function exportVerbumData() {
+    const payload = {
+      app: 'Verbum',
+      exportedAt: new Date().toISOString(),
+      stats: getStats(),
+      customVerses: state.customVerses,
+      favorites: state.favorites
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `verbum-progression-${getTodayISO()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showVerbumToast("Sauvegarde JSON exportée avec succès.", "success");
+  }
+
+  function importVerbumData(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (data.stats && typeof data.stats === 'object') {
+          saveStats(data.stats);
+        }
+        if (Array.isArray(data.customVerses)) {
+          state.customVerses = data.customVerses.filter(v => v && v.id && v.ref && v.text_lsg);
+          localStorage.setItem('verbum_custom_verses', JSON.stringify(state.customVerses));
+        }
+        if (Array.isArray(data.favorites)) {
+          state.favorites = data.favorites;
+          saveFavorites(state.favorites);
+        }
+        populateFilters();
+        updateVerseMetaAndJourneyUI();
+        renderStatsRibbon();
+        renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
+        showVerbumToast("Progression et versets restaurés avec succès !", "success");
+      } catch (err) {
+        showVerbumAlert("Le fichier JSON sélectionné n'est pas une sauvegarde Verbum valide.", "Importation impossible");
+      }
+    };
+    reader.readAsText(file);
   }
 
   // ==========================================================================
@@ -1898,6 +3031,8 @@
     const tabs = document.querySelectorAll('.vb-tab');
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
+        stopAudioPlayback();
+        stopVoiceDictation();
         tabs.forEach(t => {
           t.classList.remove('active');
           t.setAttribute('aria-selected', 'false');
@@ -1925,21 +3060,27 @@
     const themeSel = document.getElementById('graver-theme-select');
     const verSel = document.getElementById('graver-version-select');
     const randBtn = document.getElementById('graver-random-btn');
+    const dueBtn = document.getElementById('graver-due-btn');
+    const ribbonDueWrap = document.getElementById('ribbon-due-wrap');
 
-    function applyVerseFilter() {
-      const bVal = bookSel.value;
-      const tVal = themeSel.value;
-      const available = BIBLE_VERSES.filter(v => {
+    function getFilteredVerses() {
+      const bVal = bookSel ? bookSel.value : 'all';
+      const tVal = themeSel ? themeSel.value : 'all';
+      return getAllVerses().filter(v => {
         const bOk = bVal === 'all' || v.book === bVal;
         const tOk = tVal === 'all' || v.theme === tVal;
         return bOk && tOk;
       });
+    }
 
+    function applyVerseFilter() {
+      const available = getFilteredVerses();
       if (available.length > 0) {
         loadVerse(available[0]);
       } else {
+        const bVal = bookSel ? bookSel.value : 'all';
         const message = bVal !== 'all'
-          ? `Aucun passage intégré pour ${bVal} avec cette thématique. Tu peux ajouter ton propre texte avec « Mon verset ».`
+          ? `Aucun passage intégré pour ${bVal} avec cette thématique. Tu peux ajouter ton propre texte avec « + Mon verset ».`
           : 'Aucun passage ne correspond à cette thématique. Choisis une autre thématique ou ajoute ton propre texte.';
         showVerbumToast(message, 'warning');
       }
@@ -1956,42 +3097,155 @@
 
     if (randBtn) {
       randBtn.addEventListener('click', () => {
-        const bVal = bookSel.value;
-        const tVal = themeSel.value;
-        const available = BIBLE_VERSES.filter(v => {
-          const bOk = bVal === 'all' || v.book === bVal;
-          const tOk = tVal === 'all' || v.theme === tVal;
-          return bOk && tOk;
-        });
+        const available = getFilteredVerses();
         if (available.length === 0) {
+          const bVal = bookSel ? bookSel.value : 'all';
           const message = bVal !== 'all'
             ? `Aucun passage intégré pour ${bVal} avec cette thématique.`
             : 'Aucun passage ne correspond à cette thématique.';
           showVerbumToast(message, 'warning');
           return;
         }
-        const chosen = available[Math.floor(Math.random() * available.length)];
+        const others = available.filter(v => v.id !== state.currentVerse?.id);
+        const pool = others.length > 0 ? others : available;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
         loadVerse(chosen);
       });
     }
 
-    // Niveaux d'assistance
-    const pills = document.querySelectorAll('.vb-pill');
+    function triggerDueReviewSession() {
+      const dueList = getDueVerses();
+      if (dueList.length === 0) {
+        showVerbumToast("Aucun verset n'est arrivé à échéance de révision SRS ! Pratiquez un nouveau verset.", "info");
+        return;
+      }
+      const nextDue = dueList.find(v => v.id !== state.currentVerse?.id) || dueList[0];
+      loadVerse(nextDue);
+      setAssistMode('blank');
+      document.getElementById('tab-graver')?.click();
+      showVerbumToast(`Révision SRS (${dueList.length} à revoir) : restituez ${nextDue.ref} sans aide.`, "info");
+    }
+
+    if (dueBtn) dueBtn.addEventListener('click', triggerDueReviewSession);
+    if (ribbonDueWrap) {
+      ribbonDueWrap.addEventListener('click', triggerDueReviewSession);
+      ribbonDueWrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerDueReviewSession();
+        }
+      });
+    }
+
+    // Parcours 4 étapes (Niveaux d'assistance)
+    const pills = document.querySelectorAll('.vb-assistance-levels .vb-pill');
     pills.forEach(pill => {
       pill.addEventListener('click', () => {
-        pills.forEach(p => { p.classList.remove('active'); p.setAttribute('aria-pressed', 'false'); });
-        pill.classList.add('active');
-        pill.setAttribute('aria-pressed', 'true');
-        state.currentAssist = pill.dataset.assist;
+        setAssistMode(pill.dataset.assist);
+      });
+    });
+
+    // Sous-options : Densité Texte à trous (30%, 50%, 75%)
+    document.querySelectorAll('[data-cloze-ratio]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cloze-ratio]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.clozeRatio = parseFloat(btn.getAttribute('data-cloze-ratio')) || 0.5;
         updatePromptDisplay();
       });
     });
 
-    // Zone de saisie
+    // Clic sur un mot masqué dans le texte à trous pour le révéler
+    const promptContainer = document.getElementById('verse-prompt-text');
+    if (promptContainer) {
+      promptContainer.addEventListener('click', (e) => {
+        const hole = e.target.closest('.cloze-hole');
+        if (hole) {
+          hole.classList.toggle('revealed');
+        }
+      });
+      promptContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const hole = e.target.closest('.cloze-hole');
+          if (hole) {
+            e.preventDefault();
+            hole.classList.toggle('revealed');
+          }
+        }
+      });
+    }
+
+    // Sous-options : Premières lettres (Indice visuel vs Frappe des initiales)
+    document.querySelectorAll('[data-fl-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-fl-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.firstLetterMode = btn.getAttribute('data-fl-mode') || 'hint';
+        updatePromptDisplay();
+        if (state.firstLetterMode === 'interactive') {
+          document.getElementById('initial-hidden-input')?.focus();
+        }
+      });
+    });
+
+    // Zone de frappe des initiales (Étape 3 interactive)
+    const initialInp = document.getElementById('initial-hidden-input');
+    if (initialInp) {
+      initialInp.addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (val) {
+          const lastChar = val.slice(-1);
+          e.target.value = '';
+          handleInitialLetterKey(lastChar);
+        }
+      });
+    }
+
+    const initialHintBtn = document.getElementById('initial-hint-btn');
+    if (initialHintBtn) {
+      initialHintBtn.addEventListener('click', () => {
+        if (state.initialCursor < state.initialTokens.length) {
+          const tok = state.initialTokens[state.initialCursor];
+          const firstChar = (tok.norm || '').charAt(0);
+          if (firstChar) handleInitialLetterKey(firstChar);
+        }
+      });
+    }
+
+    const initialResetBtn = document.getElementById('initial-reset-btn');
+    if (initialResetBtn) {
+      initialResetBtn.addEventListener('click', () => {
+        initInteractiveInitialTrainer(getCanonicalText());
+        document.getElementById('initial-hidden-input')?.focus();
+      });
+    }
+
+    // Découpage en segments
+    const segToggleBtn = document.getElementById('segment-toggle-btn');
+    if (segToggleBtn) {
+      segToggleBtn.addEventListener('click', () => {
+        state.segmentMode = !state.segmentMode;
+        state.currentSegmentIndex = state.segmentMode ? 0 : -1;
+        updateVerseMetaAndJourneyUI();
+        updatePromptDisplay();
+      });
+    }
+
+    const segPillsContainer = document.getElementById('segment-pills-container');
+    if (segPillsContainer) {
+      segPillsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-seg-idx]');
+        if (!btn) return;
+        state.currentSegmentIndex = parseInt(btn.getAttribute('data-seg-idx'), 10);
+        updateVerseMetaAndJourneyUI();
+        updatePromptDisplay();
+      });
+    }
+
+    // Zone de saisie principale
     const textarea = document.getElementById('practice-input');
     if (textarea) {
       textarea.addEventListener('input', () => { state.practiceRecorded = false; updateCounters(); });
-      // Raccourci Ctrl+Enter pour analyser rapidement
       textarea.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
@@ -2000,9 +3254,12 @@
       });
     }
 
-    // Actions typing
+    // Actions typing & Dictée vocale
     const analyzeBtn = document.getElementById('analyze-btn');
     if (analyzeBtn) analyzeBtn.addEventListener('click', analyzeTyping);
+
+    const voiceBtn = document.getElementById('voice-dictation-btn');
+    if (voiceBtn) voiceBtn.addEventListener('click', toggleVoiceDictation);
 
     const clearBtn = document.getElementById('clear-input-btn');
     if (clearBtn) {
@@ -2018,19 +3275,31 @@
     const showSolBtn = document.getElementById('show-solution-btn');
     if (showSolBtn) {
       showSolBtn.addEventListener('click', () => {
-        const pillOpen = document.querySelector('.vb-pill[data-assist="open"]');
-        if (pillOpen) pillOpen.click();
+        setAssistMode('open');
       });
     }
 
-    // Audio & Copy
+    // Favori, Audio, Boucle, Vitesse & Copier
+    const favBtn = document.getElementById('verse-fav-btn');
+    if (favBtn) {
+      favBtn.addEventListener('click', () => {
+        if (state.currentVerse) toggleFavoriteVerse(state.currentVerse.id);
+      });
+    }
+
     const speakBtn = document.getElementById('audio-speak-btn');
     if (speakBtn) speakBtn.addEventListener('click', speakCurrentVerse);
+
+    const loopBtn = document.getElementById('audio-loop-btn');
+    if (loopBtn) loopBtn.addEventListener('click', toggleAudioLoop);
+
+    const rateBtn = document.getElementById('audio-rate-btn');
+    if (rateBtn) rateBtn.addEventListener('click', cycleAudioRate);
 
     const copyBtn = document.getElementById('copy-ref-btn');
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {
-        const full = `${state.currentVerse.ref} : « ${getCanonicalText()} »`;
+        const full = `${state.currentVerse.ref} : « ${getFullVerseText()} »`;
         navigator.clipboard.writeText(full).then(() => {
           const orig = copyBtn.innerHTML;
           copyBtn.innerHTML = '<span>✓</span> Copié !';
@@ -2043,10 +3312,12 @@
     const nextVBtn = document.getElementById('next-verse-btn');
     if (nextVBtn) {
       nextVBtn.addEventListener('click', () => {
-        const curIdx = BIBLE_VERSES.findIndex(v => v.id === state.currentVerse.id);
-        const nextIdx = (curIdx + 1) % BIBLE_VERSES.length;
-        loadVerse(BIBLE_VERSES[nextIdx]);
-        window.scrollTo({ top: 300, behavior: 'smooth' });
+        const pool = getFilteredVerses();
+        const list = pool.length > 0 ? pool : getAllVerses();
+        const curIdx = list.findIndex(v => v.id === state.currentVerse.id);
+        const nextIdx = (curIdx + 1) % list.length;
+        loadVerse(list[nextIdx]);
+        window.scrollTo({ top: 280, behavior: 'smooth' });
       });
     }
 
@@ -2054,7 +3325,7 @@
     if (retryVBtn) {
       retryVBtn.addEventListener('click', () => {
         loadVerse(state.currentVerse);
-        window.scrollTo({ top: 400, behavior: 'smooth' });
+        window.scrollTo({ top: 360, behavior: 'smooth' });
       });
     }
 
@@ -2077,7 +3348,9 @@
     if (customApplyBtn) {
       customApplyBtn.addEventListener('click', () => {
         const refVal = document.getElementById('custom-ref-input')?.value.trim();
+        const themeVal = document.getElementById('custom-theme-input')?.value.trim();
         const textVal = document.getElementById('custom-text-input')?.value.trim();
+        const ctxVal = document.getElementById('custom-context-input')?.value.trim();
         if (!refVal || !textVal) {
           showVerbumAlert("Renseigne la référence et le texte à mémoriser.", "Champs obligatoires");
           return;
@@ -2086,14 +3359,22 @@
           showVerbumAlert("La référence est limitée à 120 caractères et le texte à 3 000 caractères.", "Texte trop long");
           return;
         }
+        const parsedMatch = refVal.match(/^(.+?)\s+(\d+)\s*[:.]\s*(\d+)/);
         const customVerse = {
           id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           ref: refVal,
-          book: refVal.split(/\s+\d/)[0] || 'Personnalisé',
-          theme: 'Personnalisé',
+          book: parsedMatch ? parsedMatch[1].trim() : (refVal.split(/\s+\d/)[0] || 'Personnalisé'),
+          chapter: parsedMatch ? Number(parsedMatch[2]) : 1,
+          verse: parsedMatch ? Number(parsedMatch[3]) : 1,
+          theme: themeVal || 'Personnalisé',
           text_lsg: textVal,
           text_pdv: textVal,
-          context: 'Verset personnalisé ajouté manuellement.'
+          clues: [
+            `Passage personnel issue du livre : ${parsedMatch ? parsedMatch[1].trim() : refVal}.`,
+            `Thématique associée : ${themeVal || 'Méditation personnelle'}.`,
+            `Référence : ${refVal}.`
+          ],
+          context: ctxVal || 'Verset personnalisé ajouté à votre corpus de mémorisation.'
         };
         const updatedCustomVerses = [...state.customVerses, customVerse];
         try {
@@ -2103,9 +3384,11 @@
           return;
         }
         state.customVerses = updatedCustomVerses;
+        populateFilters();
         loadVerse(customVerse);
         renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
         customBox.hidden = true;
+        showVerbumToast(`« ${refVal} » a été ajouté à votre corpus !`, 'success');
       });
     }
 
@@ -2122,7 +3405,6 @@
     const detectiveNextBtn = document.getElementById('detective-next-btn');
     if (detectiveNextBtn) detectiveNextBtn.addEventListener('click', pickDetectiveVerse);
 
-    // Direct input auto-detect on Enter
     const dirInp = document.getElementById('detective-direct-input');
     if (dirInp) {
       dirInp.addEventListener('keydown', (e) => {
@@ -2145,18 +3427,43 @@
     const quizRestartBtn = document.getElementById('quiz-restart-btn');
     if (quizRestartBtn) quizRestartBtn.addEventListener('click', initQuiz);
 
-    // Bibliothèque search
+    // Bibliothèque : recherche, filtres SRS et Import/Export JSON
     const biblioSearch = document.getElementById('biblio-search');
     if (biblioSearch) {
       biblioSearch.addEventListener('input', (e) => {
         renderBiblioDirectory(e.target.value);
       });
     }
+
     const reviewToggle = document.getElementById('biblio-review-toggle');
     if (reviewToggle) {
       reviewToggle.addEventListener('click', () => {
         state.reviewMode = !state.reviewMode;
+        state.biblioFilter = state.reviewMode ? 'due' : 'all';
         renderBiblioDirectory(biblioSearch?.value || '');
+      });
+    }
+
+    document.querySelectorAll('.vb-biblio-filters .vb-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.biblioFilter || 'all';
+        state.biblioFilter = f;
+        state.reviewMode = (f === 'due');
+        renderBiblioDirectory(biblioSearch?.value || '');
+      });
+    });
+
+    const exportBtn = document.getElementById('biblio-export-btn');
+    if (exportBtn) exportBtn.addEventListener('click', exportVerbumData);
+
+    const importBtn = document.getElementById('biblio-import-btn');
+    const importInp = document.getElementById('biblio-import-input');
+    if (importBtn && importInp) {
+      importBtn.addEventListener('click', () => importInp.click());
+      importInp.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) importVerbumData(file);
+        importInp.value = '';
       });
     }
 
@@ -2206,7 +3513,7 @@
 
   function escapeHtml(str) {
     if (!str) return '';
-    return str
+    return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')

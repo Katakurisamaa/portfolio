@@ -100,6 +100,11 @@
           <span class="vb-stat-lbl">Précision en dictée</span>
         </div>
         <div class="vb-stat-divider" aria-hidden="true"></div>
+        <div class="vb-stat-item vb-stat-item-action" id="ribbon-due-wrap" role="button" tabindex="0" title="Lancer la révision des versets arrivés à échéance">
+          <span class="vb-stat-num" id="ribbon-due">0</span>
+          <span class="vb-stat-lbl">À réviser (SRS)</span>
+        </div>
+        <div class="vb-stat-divider" aria-hidden="true"></div>
         <div class="vb-stat-item">
           <span class="vb-stat-num" id="ribbon-streak">0 j</span>
           <span class="vb-stat-lbl">Série actuelle</span>
@@ -197,21 +202,28 @@
         <button type="button" id="graver-random-btn" class="vb-btn vb-btn-outline" title="Proposer un autre verset">
           Proposer un verset
         </button>
-        <button type="button" id="graver-custom-toggle-btn" class="vb-btn vb-btn-ghost" title="Coller mon propre verset personnalisé">
-          Mon verset
+        <button type="button" id="graver-due-btn" class="vb-btn vb-btn-outline vb-btn-due" title="Réviser les versets arrivés à échéance SRS">
+          À réviser <span class="vb-due-pill" id="due-count-badge">0</span>
+        </button>
+        <button type="button" id="graver-custom-toggle-btn" class="vb-btn vb-btn-ghost" title="Ajouter ou coller mon propre verset personnalisé">
+          + Mon verset
         </button>
       </div>
 
       <!-- Custom Verse Collapse -->
       <div class="vb-custom-box" id="custom-verse-box" hidden>
         <div class="vb-custom-box-inner">
-          <p class="vb-custom-box-title">Entrez votre propre verset à mémoriser :</p>
+          <p class="vb-custom-box-title">Ajouter un verset personnel à mémoriser :</p>
           <div class="vb-custom-inputs">
-            <input type="text" id="custom-ref-input" class="vb-input" placeholder="Référence (ex: Jérémie 33:3)" aria-label="Référence du verset personnalisé">
-            <textarea id="custom-text-input" class="vb-textarea" rows="2" placeholder="Collez ici le texte exact du verset..." aria-label="Texte du verset personnalisé"></textarea>
+            <div class="vb-custom-inputs-row">
+              <input type="text" id="custom-ref-input" class="vb-input" placeholder="Référence (ex: Jérémie 33:3)" aria-label="Référence du verset personnalisé">
+              <input type="text" id="custom-theme-input" class="vb-input" placeholder="Thématique (ex: Prière &amp; Espérance)" aria-label="Thématique du verset personnalisé">
+            </div>
+            <textarea id="custom-text-input" class="vb-textarea" rows="2" placeholder="Collez ici le texte exact du verset (Louis Segond ou votre traduction)..." aria-label="Texte du verset personnalisé"></textarea>
+            <input type="text" id="custom-context-input" class="vb-input" placeholder="Note personnelle ou méditation (optionnel)" aria-label="Note ou contexte du verset personnalisé">
           </div>
           <div class="vb-custom-actions">
-            <button type="button" id="custom-apply-btn" class="vb-btn vb-btn-primary">Charger ce verset</button>
+            <button type="button" id="custom-apply-btn" class="vb-btn vb-btn-primary">Enregistrer et pratiquer</button>
             <button type="button" id="custom-cancel-btn" class="vb-btn vb-btn-ghost">Annuler</button>
           </div>
         </div>
@@ -224,10 +236,23 @@
             <span class="vb-badge vb-badge-accent" id="verse-ref">Psaumes 91:1</span>
             <span class="vb-badge vb-badge-neutral" id="verse-theme-tag">Paix &amp; Protection</span>
             <span class="vb-badge vb-badge-soft" id="verse-version-tag">Louis Segond 1910</span>
+            <span class="vb-badge vb-badge-srs" id="verse-srs-badge" title="Niveau de maîtrise par répétition espacée (SRS)">SRS 0/5 · Nouveau</span>
           </div>
           <div class="vb-verse-tools">
+            <button type="button" id="verse-fav-btn" class="vb-tool-btn" title="Ajouter ou retirer des favoris" aria-label="Favori" aria-pressed="false">
+              ☆ Favori
+            </button>
             <button type="button" id="audio-speak-btn" class="vb-tool-btn" title="Écouter la récitation audio" aria-label="Écouter le verset">
               Écouter
+            </button>
+            <button type="button" id="audio-loop-btn" class="vb-tool-btn" title="Activer la répétition audio en boucle pour s'imprégner du verset" aria-label="Boucle audio" aria-pressed="false">
+              Boucle
+            </button>
+            <button type="button" id="audio-rate-btn" class="vb-tool-btn" title="Changer la cadence de lecture vocale" aria-label="Vitesse audio">
+              0.95×
+            </button>
+            <button type="button" id="segment-toggle-btn" class="vb-tool-btn" title="Découper le verset en segments progressifs" aria-label="Découper en segments" aria-pressed="false">
+              Par segments
             </button>
             <button type="button" id="copy-ref-btn" class="vb-tool-btn" title="Copier la référence et le verset" aria-label="Copier le verset">
               Copier
@@ -235,21 +260,52 @@
           </div>
         </div>
 
-        <!-- Assistance Mode Level Selectors -->
-        <div class="vb-assistance-levels" role="group" aria-label="Niveau d'aide mnémotechnique">
-          <span class="vb-assist-label">Niveau d'aide :</span>
-          <button type="button" class="vb-pill active" data-assist="open" title="Le verset reste visible pour la lecture et mémorisation">
-            Lecture
-          </button>
-          <button type="button" class="vb-pill" data-assist="first-letters" title="Affiche uniquement la première lettre de chaque mot">
-            Premières lettres
-          </button>
-          <button type="button" class="vb-pill" data-assist="cloze" title="Masque les mots-clés théologiques">
-            Texte à trous
-          </button>
-          <button type="button" class="vb-pill" data-assist="blank" title="Page blanche complète : verset totalement masqué">
-            Restitution libre
-          </button>
+        <!-- Parcours de Maîtrise Progressif en 4 Étapes -->
+        <div class="vb-journey-box">
+          <div class="vb-assistance-levels" role="group" aria-label="Parcours de maîtrise progressif en 4 étapes">
+            <span class="vb-assist-label">Parcours :</span>
+            <button type="button" class="vb-pill active" data-assist="open" data-step="1" aria-pressed="true" title="Étape 1 : Lecture attentive et imprégnation (préparatoire)">
+              <span class="vb-step-num">1</span> Lecture <span class="vb-step-check" id="step-check-open" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vb-pill" data-assist="cloze" data-step="2" aria-pressed="false" title="Étape 2 : Texte à trous progressif 25% à 75% (préparatoire)">
+              <span class="vb-step-num">2</span> Texte à trous <span class="vb-step-check" id="step-check-cloze" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vb-pill" data-assist="first-letters" data-step="3" aria-pressed="false" title="Étape 3 : Premières lettres ou frappe des initiales (préparatoire)">
+              <span class="vb-step-num">3</span> Premières lettres <span class="vb-step-check" id="step-check-first-letters" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vb-pill vb-pill-mastery" data-assist="blank" data-step="4" aria-pressed="false" title="Étape 4 : Restitution libre sans aide — valide et fait monter le niveau SRS">
+              <span class="vb-step-num">4</span> Restitution libre <span class="vb-step-check" id="step-check-blank" aria-hidden="true">★</span>
+            </button>
+          </div>
+
+          <!-- Sous-barre d'options contextuelles (Densité des trous, Mode Initiales, Segments, Règle SRS) -->
+          <div class="vb-step-subtoolbar" id="step-subtoolbar">
+            <div class="vb-step-rule-notice" id="step-rule-notice">
+              <strong>Étape 1/4 (Préparation) :</strong> Lis, écoute en boucle et saisis le texte pour t'en imprégner. <em>(Seule l'étape 4 sans aide fait monter le niveau SRS)</em>
+            </div>
+
+            <!-- Options Texte à trous (Étape 2) -->
+            <div class="vb-subtool-group" id="cloze-options-group" hidden>
+              <span class="vb-subtool-label">Mots masqués :</span>
+              <button type="button" class="vb-mini-pill" data-cloze-ratio="0.3">30%</button>
+              <button type="button" class="vb-mini-pill active" data-cloze-ratio="0.5">50%</button>
+              <button type="button" class="vb-mini-pill" data-cloze-ratio="0.75">75%</button>
+              <span class="vb-subtool-hint">(Clique sur un mot masqué pour le dévoiler)</span>
+            </div>
+
+            <!-- Options Premières lettres (Étape 3) -->
+            <div class="vb-subtool-group" id="first-letters-options-group" hidden>
+              <span class="vb-subtool-label">Méthode :</span>
+              <button type="button" class="vb-mini-pill active" data-fl-mode="hint" id="fl-mode-hint-btn">Indice visuel</button>
+              <button type="button" class="vb-mini-pill" data-fl-mode="interactive" id="fl-mode-interactive-btn" title="Tapez uniquement la première lettre de chaque mot pour dévoiler le verset en temps réel">Frappe des initiales (interactif)</button>
+            </div>
+
+            <!-- Sélecteur de Segments (quand le découpage est actif) -->
+            <div class="vb-subtool-group" id="segment-selector-group" hidden>
+              <span class="vb-subtool-label">Segment :</span>
+              <div class="vb-segment-pills" id="segment-pills-container"></div>
+            </div>
+          </div>
         </div>
 
         <!-- Verse Prompt Display (adapts according to assistance level) -->
@@ -257,6 +313,17 @@
           <blockquote id="verse-prompt-text" class="vb-prompt-text">
             « Celui qui demeure sous l'abri du Très-Haut repose à l'ombre du Tout-Puissant. »
           </blockquote>
+          <!-- Interactive Initial-Letter Trainer Controls (shown when fl-mode = interactive) -->
+          <div class="vb-initial-trainer" id="initial-trainer-bar" hidden>
+            <div class="vb-initial-trainer-info">
+              <span id="initial-trainer-status">Tape la <strong>1<sup>re</sup> lettre</strong> de chaque mot au clavier : <strong id="initial-progress-count">0 / 0</strong> mots dévoilés</span>
+              <div class="vb-initial-trainer-actions">
+                <button type="button" id="initial-hint-btn" class="vb-btn vb-btn-outline vb-btn-sm">Dévoiler un mot</button>
+                <button type="button" id="initial-reset-btn" class="vb-btn vb-btn-ghost vb-btn-sm">Recommencer</button>
+              </div>
+            </div>
+            <input type="text" id="initial-hidden-input" class="vb-initial-input" placeholder="Clique ici et tape la 1re lettre de chaque mot..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zone de frappe des initiales">
+          </div>
         </div>
 
         <div class="vb-verse-context" id="verse-context">
@@ -265,18 +332,35 @@
       </div>
 
       <!-- Practice Typing Area -->
-      <div class="vb-typing-area">
+      <div class="vb-typing-area" id="typing-area-card">
         <div class="vb-typing-header">
           <label for="practice-input" class="vb-typing-label">
-            <strong>Votre restitution mot à mot :</strong>
-            <span class="vb-typing-hint">Écrivez le verset fidèlement de mémoire, puis cliquez sur Analyser.</span>
+            <strong id="typing-area-title">Votre restitution mot à mot :</strong>
+            <span class="vb-typing-hint" id="typing-area-hint">Écrivez ou dictez le verset fidèlement de mémoire, puis cliquez sur Analyser.</span>
           </label>
-          <div class="vb-typing-counter">
-            <span id="char-count">0</span> car. · <span id="word-count">0</span> mots
+          <div class="vb-typing-header-right">
+            <button type="button" id="voice-dictation-btn" class="vb-btn vb-btn-outline vb-btn-sm vb-voice-btn" title="Réciter le verset à voix haute via le microphone" aria-pressed="false">
+              <span class="vb-mic-dot" aria-hidden="true"></span> <span id="voice-btn-label">Dicter au micro</span>
+            </button>
+            <div class="vb-typing-counter">
+              <span id="char-count">0</span> car. · <span id="word-count">0</span> mots
+            </div>
           </div>
         </div>
 
-        <textarea id="practice-input" class="vb-input-box" rows="4" placeholder="Tapez ici le verset de mémoire mot pour mot... (insensible à la casse mais la fidélité des mots sera analysée)" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <!-- Live Voice Dictation Banner -->
+        <div class="vb-voice-banner" id="voice-status-banner" hidden aria-live="polite">
+          <span class="vb-voice-pulse" aria-hidden="true"></span>
+          <span id="voice-status-text">Écoute vocale active… Récitez le verset posément à voix haute.</span>
+        </div>
+
+        <!-- Optional Reference Recall in Blank Mastery Mode -->
+        <div class="vb-ref-recall-bar" id="blank-ref-verify-wrap" hidden>
+          <label for="blank-ref-input">Référence du passage (bonus de maîtrise) :</label>
+          <input type="text" id="blank-ref-input" class="vb-input" placeholder="Ex: Psaumes 91:1" autocomplete="off">
+        </div>
+
+        <textarea id="practice-input" class="vb-input-box" rows="4" placeholder="Tapez ou dictez ici le verset de mémoire mot pour mot... (Ctrl+Entrée pour analyser)" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
 
         <div class="vb-typing-actions">
           <button type="button" id="analyze-btn" class="vb-btn vb-btn-primary vb-btn-lg">
@@ -310,6 +394,9 @@
           </div>
         </div>
 
+        <!-- SRS & Step Progression Notice inside Analysis -->
+        <div class="vb-analysis-srs-banner" id="analysis-srs-banner"></div>
+
         <!-- Legend -->
         <div class="vb-diff-legend">
           <span class="vb-legend-item"><span class="vb-dot vb-dot-ok"></span> Mot exact</span>
@@ -324,15 +411,18 @@
             <div class="vb-diff-content" id="diff-user-output"></div>
           </div>
           <div class="vb-diff-box">
-            <p class="vb-diff-label">Texte authentique de référence :</p>
+            <p class="vb-diff-label">Texte authentique de référence (mots omis surlignés) :</p>
             <div class="vb-diff-content vb-diff-canonical" id="diff-canonical-output"></div>
           </div>
         </div>
 
-        <!-- Next Verse / Re-practice CTA -->
+        <!-- Next Verse / Next Step / Re-practice CTA -->
         <div class="vb-analysis-cta">
           <button type="button" id="retry-verse-btn" class="vb-btn vb-btn-outline">
-            Recommencer
+            Recommencer cette étape
+          </button>
+          <button type="button" id="next-step-btn" class="vb-btn vb-btn-primary" hidden>
+            Étape suivante ➔
           </button>
           <button type="button" id="next-verse-btn" class="vb-btn vb-btn-primary">
             Verset suivant ➔
@@ -503,17 +593,22 @@
         </div>
         <div class="vb-overview-card">
           <span class="vb-card-icon" aria-hidden="true">02</span>
-          <div class="vb-overview-num" id="stat-avg-accuracy">0%</div>
-          <div class="vb-overview-label">Précision en dictée</div>
+          <div class="vb-overview-num" id="stat-mastered-count">0</div>
+          <div class="vb-overview-label">Versets maîtrisés (SRS ≥ 3)</div>
         </div>
         <div class="vb-overview-card">
           <span class="vb-card-icon" aria-hidden="true">03</span>
+          <div class="vb-overview-num" id="stat-avg-accuracy">0%</div>
+          <div class="vb-overview-label">Précision sans aide</div>
+        </div>
+        <div class="vb-overview-card">
+          <span class="vb-card-icon" aria-hidden="true">04</span>
           <div class="vb-overview-num" id="stat-best-streak">0</div>
           <div class="vb-overview-label">Meilleure série quotidienne</div>
         </div>
         <div class="vb-overview-card">
-          <span class="vb-card-icon" aria-hidden="true">04</span>
-          <div class="vb-overview-num" id="stat-mastery-level">Initié</div>
+          <span class="vb-card-icon" aria-hidden="true">05</span>
+          <div class="vb-overview-num" id="stat-mastery-level">0</div>
           <div class="vb-overview-label">Quiz terminés</div>
         </div>
       </div>
@@ -521,14 +616,30 @@
       <!-- Verses Directory -->
       <div class="vb-biblio-header">
         <div>
-          <h2 class="vb-section-heading">Index des Versets Disponibles</h2>
-          <p class="vb-section-sub">Les 66 livres sont répertoriés. Les filtres indiquent les passages déjà intégrés ; tu peux aussi ajouter les tiens avec « Mon verset ».</p>
+          <h2 class="vb-section-heading">Index &amp; Suivi SRS des Versets</h2>
+          <p class="vb-section-sub">Seules les restitutions sans aide (Étape 4) font monter le niveau SRS et planifient la révision espacée (+1j, +3j, +7j, +14j, +30j).</p>
         </div>
         <div class="vb-biblio-search-wrap">
-          <button type="button" id="biblio-review-toggle" class="vb-btn vb-btn-outline vb-review-toggle" aria-pressed="false">Réviser mes passages</button>
-          <input type="search" id="biblio-search" class="vb-input" placeholder="Rechercher un mot, un livre ou une référence...">
+          <div class="vb-biblio-top-actions">
+            <button type="button" id="biblio-review-toggle" class="vb-btn vb-btn-outline vb-btn-sm vb-review-toggle" aria-pressed="false">À réviser</button>
+            <button type="button" id="biblio-export-btn" class="vb-btn vb-btn-ghost vb-btn-sm" title="Sauvegarder mes versets et ma progression SRS en fichier JSON">Exporter</button>
+            <button type="button" id="biblio-import-btn" class="vb-btn vb-btn-ghost vb-btn-sm" title="Restaurer une sauvegarde JSON">Importer</button>
+            <input type="file" id="biblio-import-input" accept=".json" hidden>
+          </div>
+          <input type="search" id="biblio-search" class="vb-input" placeholder="Rechercher un mot, un livre, un thème ou une référence...">
         </div>
       </div>
+
+      <!-- Biblio Quick Filter Pills -->
+      <div class="vb-biblio-filters" role="group" aria-label="Filtrer le corpus par statut de maîtrise">
+        <button type="button" class="vb-pill active" data-biblio-filter="all">Tout le corpus</button>
+        <button type="button" class="vb-pill" data-biblio-filter="due">À réviser aujourd'hui</button>
+        <button type="button" class="vb-pill" data-biblio-filter="learning">En apprentissage</button>
+        <button type="button" class="vb-pill" data-biblio-filter="mastered">Maîtrisés (SRS ≥ 3)</button>
+        <button type="button" class="vb-pill" data-biblio-filter="favorites">★ Favoris</button>
+        <button type="button" class="vb-pill" data-biblio-filter="custom">Mes versets ajoutés</button>
+      </div>
+
       <p id="biblio-result-count" class="vb-biblio-result-count" aria-live="polite"></p>
 
       <!-- Verses Table / Cards List -->

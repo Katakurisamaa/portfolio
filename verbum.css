@@ -1894,3 +1894,512 @@ body.dark .vb-quiz-option.wrong { color: #fca093; }
   }
 }
 
+/* ==========================================================================
+   Verbum 2.0 — Parcours Progressif, SRS, Studio Audio & Dictée Vocale
+   ========================================================================== */
+
+/* Ribbon Interactive Due Item */
+.vb-stat-item-action {
+  cursor: pointer;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--vb-radius-sm);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.vb-stat-item-action:hover {
+  background: var(--vb-hover-bg);
+  transform: translateY(-1px);
+}
+
+.vb-stat-item-action.has-due .vb-stat-num {
+  color: var(--vb-accent);
+}
+
+/* Due Button in Filter Bar */
+.vb-btn-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.vb-due-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--vb-paper-warm);
+  color: var(--vb-muted);
+}
+
+.vb-btn-due.has-due {
+  border-color: var(--vb-accent);
+  color: var(--vb-accent);
+}
+
+.vb-btn-due.has-due .vb-due-pill {
+  background: var(--vb-accent);
+  color: #ffffff;
+}
+
+/* Custom Verse Box Row */
+.vb-custom-inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+@media (max-width: 600px) {
+  .vb-custom-inputs-row {
+    grid-template-columns: 1fr;
+  }
+  .vb-stats-ribbon {
+    flex-wrap: wrap;
+    border-radius: var(--vb-radius-lg);
+    justify-content: center;
+    gap: 0.9rem 1.2rem;
+  }
+}
+
+/* SRS Badge on Verse Card */
+.vb-badge-srs {
+  background: var(--vb-gold-soft);
+  color: var(--vb-gold);
+  border: 1px solid var(--vb-gold-border);
+}
+
+.vb-badge-srs.srs-high {
+  background: #e7f5e5;
+  color: #246a1c;
+  border-color: #99d693;
+}
+
+body.dark .vb-badge-srs.srs-high {
+  background: #1c3619;
+  color: #8ee280;
+  border-color: #31682b;
+}
+
+/* Active Tool Buttons (Audio, Loop, Segments, Favorite) */
+.vb-tool-btn.is-active,
+.vb-tool-btn[aria-pressed="true"] {
+  background: var(--vb-gold-soft);
+  color: var(--vb-accent);
+  border-color: var(--vb-gold-border);
+  font-weight: 600;
+}
+
+.vb-tool-btn.is-speaking {
+  background: var(--vb-accent);
+  color: #ffffff;
+  border-color: var(--vb-accent);
+}
+
+/* Progressive 4-Step Journey Box */
+.vb-journey-box {
+  background: var(--vb-paper);
+  border: 1px solid var(--vb-line);
+  border-radius: var(--vb-radius);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.vb-journey-box .vb-assistance-levels {
+  padding: 0;
+  margin-bottom: 0.7rem;
+  background: transparent;
+}
+
+.vb-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(110, 114, 102, 0.16);
+  margin-right: 0.25rem;
+}
+
+.vb-pill.active .vb-step-num {
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+}
+
+.vb-step-check {
+  font-size: 0.78rem;
+  margin-left: 0.25rem;
+  color: #3ca330;
+  font-weight: 700;
+}
+
+.vb-pill.active .vb-step-check {
+  color: #a4f09d;
+}
+
+body:not(.dark) .vb-pill.active .vb-step-check {
+  color: #a4f09d;
+}
+
+body.dark .vb-pill.active .vb-step-check {
+  color: #1f5319;
+}
+
+.vb-pill-mastery {
+  border-color: var(--vb-gold-border);
+}
+
+.vb-pill.step-done:not(.active) {
+  border-color: #82c979;
+  color: var(--vb-ink);
+}
+
+/* Step Subtoolbar */
+.vb-step-subtoolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--vb-line);
+  font-size: 0.84rem;
+}
+
+.vb-step-rule-notice {
+  color: var(--vb-ink-light);
+  line-height: 1.45;
+}
+
+.vb-step-rule-notice em {
+  color: var(--vb-muted);
+}
+
+.vb-subtool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.vb-subtool-label {
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vb-muted);
+}
+
+.vb-subtool-hint {
+  font-size: 0.78rem;
+  color: var(--vb-muted);
+  font-style: italic;
+}
+
+.vb-mini-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--vb-line);
+  background: var(--vb-card-bg);
+  color: var(--vb-muted);
+  transition: all 0.15s ease;
+}
+
+.vb-mini-pill:hover {
+  color: var(--vb-ink);
+  border-color: var(--vb-ink);
+}
+
+.vb-mini-pill.active {
+  background: var(--vb-accent);
+  color: #ffffff;
+  border-color: var(--vb-accent);
+}
+
+.vb-segment-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* Interactive Cloze Holes */
+.vb-prompt-text .cloze-hole {
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.vb-prompt-text .cloze-hole:hover {
+  background: rgba(167, 66, 45, 0.08);
+}
+
+.vb-prompt-text .cloze-hole.revealed {
+  color: var(--vb-accent);
+  border-bottom-style: solid;
+  background: rgba(167, 66, 45, 0.08);
+}
+
+/* Interactive First-Letter Trainer */
+.vb-initial-trainer {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--vb-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.vb-initial-trainer-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--vb-ink-light);
+}
+
+.vb-initial-trainer-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.vb-initial-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  border-radius: var(--vb-radius-sm);
+  border: 2px solid var(--vb-gold-border);
+  background: var(--vb-card-bg);
+  color: var(--vb-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vb-initial-input:focus {
+  border-color: var(--vb-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(167, 66, 45, 0.14);
+}
+
+.fl-word-token {
+  display: inline-block;
+  padding: 0 2px;
+  border-radius: 4px;
+  transition: all 0.18s ease;
+}
+
+.fl-word-token.pending {
+  color: var(--vb-muted);
+}
+
+.fl-word-token.current {
+  background: var(--vb-gold-soft);
+  border-bottom: 2px solid var(--vb-accent);
+  color: var(--vb-ink);
+  font-weight: 600;
+}
+
+.fl-word-token.revealed {
+  color: #246a1c;
+  font-weight: 500;
+}
+
+body.dark .fl-word-token.revealed {
+  color: #8ee280;
+}
+
+.fl-word-token.mistake {
+  background: rgba(167, 66, 45, 0.22);
+  color: var(--vb-accent);
+}
+
+/* Voice Dictation Button & Banner */
+.vb-typing-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.vb-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.vb-mic-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vb-muted);
+  display: inline-block;
+  transition: background 0.2s ease;
+}
+
+.vb-voice-btn.is-recording {
+  border-color: var(--vb-accent);
+  background: rgba(167, 66, 45, 0.1);
+  color: var(--vb-accent);
+}
+
+.vb-voice-btn.is-recording .vb-mic-dot {
+  background: var(--vb-accent);
+  animation: vbPulse 1.1s infinite ease-in-out;
+}
+
+.vb-voice-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.85rem;
+  border-radius: var(--vb-radius-sm);
+  background: var(--vb-gold-soft);
+  border: 1px solid var(--vb-gold-border);
+  font-size: 0.88rem;
+  color: var(--vb-ink);
+}
+
+.vb-voice-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--vb-accent);
+  flex-shrink: 0;
+  animation: vbPulse 1.1s infinite ease-in-out;
+}
+
+@keyframes vbPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.45; }
+}
+
+/* Optional Reference Recall in Blank Mode */
+.vb-ref-recall-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--vb-paper);
+  border: 1px solid var(--vb-line);
+  border-radius: var(--vb-radius-sm);
+  font-size: 0.86rem;
+}
+
+.vb-ref-recall-bar label {
+  font-weight: 600;
+  color: var(--vb-ink-light);
+}
+
+.vb-ref-recall-bar .vb-input {
+  flex: 1;
+  min-width: 180px;
+  background: var(--vb-card-bg);
+}
+
+/* Analysis SRS Banner & Canonical Diff Missing Highlight */
+.vb-analysis-srs-banner {
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--vb-radius-sm);
+  background: var(--vb-gold-soft);
+  border: 1px solid var(--vb-gold-border);
+  color: var(--vb-ink);
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.vb-analysis-srs-banner.srs-leveled-up {
+  background: #eaf6e8;
+  border-color: #99d693;
+  color: #1f5319;
+}
+
+body.dark .vb-analysis-srs-banner.srs-leveled-up {
+  background: #193616;
+  border-color: #31682b;
+  color: #a4f09d;
+}
+
+.diff-token.missing-highlight {
+  background: rgba(167, 66, 45, 0.18);
+  color: var(--vb-accent);
+  font-weight: 600;
+  border-bottom: 2px dashed var(--vb-accent);
+}
+
+body.dark .diff-token.missing-highlight {
+  background: rgba(167, 66, 45, 0.32);
+  color: #ff9d8f;
+}
+
+/* Corpus Filters & Card Enhancements */
+.vb-biblio-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.vb-biblio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.2rem;
+}
+
+.vb-biblio-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--vb-muted);
+}
+
+.vb-step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vb-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vb-line);
+  display: inline-block;
+}
+
+.vb-step-dot.done {
+  background: #3ca330;
+}
+
+.vb-biblio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vb-biblio-actions-right {
+  display: flex;
+  gap: 0.35rem;
+}
+
+
