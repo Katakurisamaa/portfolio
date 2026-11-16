@@ -917,6 +917,23 @@
     }
   }
 
+  function readCustomLists() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('verbum_custom_lists') || '[]');
+      return Array.isArray(saved) ? saved.filter(l => typeof l === 'string' && l.trim()) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCustomLists(lists) {
+    try {
+      localStorage.setItem('verbum_custom_lists', JSON.stringify(lists));
+    } catch (e) {
+      // ignore
+    }
+  }
+
   const state = {
     currentVerse: BIBLE_VERSES[0],
     currentVersion: 'lsg',
@@ -926,9 +943,20 @@
     segmentMode: false,
     currentSegmentIndex: -1, // -1 = tout le verset, 0..N = segment
     customVerses: readCustomVerses(),
+    customLists: readCustomLists(),
     favorites: readFavorites(),
+    activeDeck: 'all', // 'all' | 'custom' | 'due' | 'favorites' | 'list:<name>'
+    selectedMySetList: 'all',
     reviewMode: false,
     biblioFilter: 'all', // 'all' | 'due' | 'learning' | 'mastered' | 'favorites' | 'custom'
+
+    // Flashcards 3D State (Quizlet Mode)
+    fcPool: [],
+    fcIndex: 0,
+    fcFlipped: false,
+    fcFrontIsRef: true,
+    fcKnownIds: [],
+    fcReviewIds: [],
 
     // Interactive Initial-Letter Trainer State
     initialCursor: 0,
@@ -962,6 +990,34 @@
 
   function getAllVerses() {
     return [...BIBLE_VERSES, ...state.customVerses];
+  }
+
+  function getAllPersonalListNames() {
+    const fromVerses = state.customVerses
+      .map(v => (v.listName || v.theme || '').trim())
+      .filter(Boolean);
+    return Array.from(new Set([...state.customLists, ...fromVerses]));
+  }
+
+  function getDeckVersesByKey(deckKey = state.activeDeck) {
+    const all = getAllVerses();
+    if (deckKey === 'custom') {
+      return state.customVerses.length > 0 ? [...state.customVerses] : all;
+    }
+    if (deckKey === 'due') {
+      const due = getDueVerses();
+      return due.length > 0 ? due : all;
+    }
+    if (deckKey === 'favorites') {
+      const favs = all.filter(v => state.favorites.includes(v.id));
+      return favs.length > 0 ? favs : all;
+    }
+    if (typeof deckKey === 'string' && deckKey.startsWith('list:')) {
+      const listName = deckKey.slice(5);
+      const listVerses = state.customVerses.filter(v => (v.listName || v.theme) === listName);
+      return listVerses.length > 0 ? listVerses : (state.customVerses.length > 0 ? state.customVerses : all);
+    }
+    return all;
   }
 
   function getTodayISO() {
@@ -1438,13 +1494,16 @@
     populateFilters();
     setupDetectiveAutocomplete();
     renderStatsRibbon();
+    renderGlobalDeckBar();
     setupEventListeners();
     setupKeyboardNavigation();
 
     // Charge premier verset
     loadVerse(BIBLE_VERSES[0]);
 
-    // Initialise mode Détective et Flash Quiz
+    // Initialise Cartes Flash, Mes Listes, Détective et Flash Quiz
+    initFlashcards();
+    renderMySetsPanel();
     initDetective();
     initQuiz();
     renderBiblioDirectory();
@@ -1684,6 +1743,14 @@
   function updateVerseMetaAndJourneyUI() {
     const verse = state.currentVerse;
     if (!verse) return;
+
+    const deckPool = getDeckVersesByKey(state.activeDeck);
+    const deckCounterEl = document.getElementById('graver-deck-counter');
+    if (deckCounterEl) {
+      const idx = deckPool.findIndex(v => v.id === verse.id);
+      const pos = idx >= 0 ? idx + 1 : 1;
+      deckCounterEl.textContent = `Verset ${pos} / ${deckPool.length}`;
+    }
 
     const rec = getVerseRecord(verse.id);
     const srsInfo = SRS_LEVELS[rec.srsBox] || SRS_LEVELS[0];
@@ -2278,7 +2345,7 @@
   }
 
   function pickDetectiveVerse() {
-    const pool = getAllVerses();
+    const pool = getDeckVersesByKey(state.activeDeck);
     const randIndex = Math.floor(Math.random() * pool.length);
     state.detectiveVerse = pool[randIndex];
     state.detectiveCluesUnlocked = 0;
@@ -2446,8 +2513,9 @@
     state.quizStreak = 0;
     state.quizAnswerLocked = false;
 
-    const allPool = getAllVerses();
-    const shuffled = [...allPool].sort(() => 0.5 - Math.random());
+    const deckPool = getDeckVersesByKey(state.activeDeck);
+    const shuffled = [...deckPool].sort(() => 0.5 - Math.random());
+    state.quizTotalQuestions = Math.min(10, Math.max(1, shuffled.length));
     state.quizSessionPool = shuffled.slice(0, state.quizTotalQuestions);
 
     const resultsCard = document.getElementById('quiz-results-card');
@@ -2953,6 +3021,9 @@
     }
     saveFavorites(state.favorites);
     updateVerseMetaAndJourneyUI();
+    renderGlobalDeckBar();
+    renderFlashcard();
+    renderMySetsPanel();
     renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
   }
 
@@ -2965,6 +3036,9 @@
       loadVerse(BIBLE_VERSES[0]);
     }
     populateFilters();
+    renderGlobalDeckBar();
+    renderMySetsPanel();
+    initFlashcards();
     renderStatsRibbon();
     renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
     showVerbumToast("Verset personnel supprimé.", "info");
@@ -2976,6 +3050,7 @@
       exportedAt: new Date().toISOString(),
       stats: getStats(),
       customVerses: state.customVerses,
+      customLists: state.customLists,
       favorites: state.favorites
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -3003,20 +3078,557 @@
           state.customVerses = data.customVerses.filter(v => v && v.id && v.ref && v.text_lsg);
           localStorage.setItem('verbum_custom_verses', JSON.stringify(state.customVerses));
         }
+        if (Array.isArray(data.customLists)) {
+          state.customLists = data.customLists.filter(l => typeof l === 'string' && l.trim());
+          saveCustomLists(state.customLists);
+        }
         if (Array.isArray(data.favorites)) {
           state.favorites = data.favorites;
           saveFavorites(state.favorites);
         }
         populateFilters();
+        renderGlobalDeckBar();
+        renderMySetsPanel();
+        initFlashcards();
         updateVerseMetaAndJourneyUI();
         renderStatsRibbon();
         renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
-        showVerbumToast("Progression et versets restaurés avec succès !", "success");
+        showVerbumToast("Progression et listes personnelles restaurées avec succès !", "success");
       } catch (err) {
         showVerbumAlert("Le fichier JSON sélectionné n'est pas une sauvegarde Verbum valide.", "Importation impossible");
       }
     };
     reader.readAsText(file);
+  }
+
+  // ==========================================================================
+  // 9B. Barre Globale de Paquet d'Étude & Mode Cartes Flash 3D (Façon Quizlet)
+  // ==========================================================================
+  function renderGlobalDeckBar() {
+    const container = document.getElementById('global-deck-pills');
+    if (!container) return;
+
+    const dueCount = getDueVerses().length;
+    const customCount = state.customVerses.length;
+    const favCount = state.favorites.length;
+    const listNames = getAllPersonalListNames();
+
+    const basePills = [
+      { key: 'all', label: `Tout le corpus (${getAllVerses().length})` },
+      { key: 'custom', label: `Mes versets (${customCount})` },
+      { key: 'due', label: `À réviser (${dueCount})` },
+      { key: 'favorites', label: `★ Favoris (${favCount})` }
+    ];
+
+    const listPills = listNames.map(name => {
+      const count = state.customVerses.filter(v => (v.listName || v.theme) === name).length;
+      return { key: `list:${name}`, label: `📁 ${name} (${count})` };
+    });
+
+    const allPills = [...basePills, ...listPills];
+
+    container.innerHTML = allPills.map(p => `
+      <button type="button" class="vb-deck-pill ${state.activeDeck === p.key ? 'active' : ''}" data-deck="${escapeHtml(p.key)}">
+        ${escapeHtml(p.label)}
+      </button>
+    `).join('');
+  }
+
+  function setActiveDeck(deckKey, options = {}) {
+    if (deckKey === 'custom' && state.customVerses.length === 0) {
+      showVerbumToast("Vous n'avez pas encore ajouté de verset personnel. Créez votre première fiche ici !", "info");
+      document.getElementById('tab-my-sets')?.click();
+      return;
+    }
+    if (deckKey === 'favorites' && state.favorites.length === 0) {
+      showVerbumToast("Aucun favori pour l'instant : cliquez sur « ☆ Favori » sur un verset pour l'épingler.", "info");
+      return;
+    }
+    if (deckKey === 'due' && getDueVerses().length === 0) {
+      showVerbumToast("Aucun verset en attente de révision SRS aujourd'hui !", "info");
+      return;
+    }
+
+    state.activeDeck = deckKey;
+    renderGlobalDeckBar();
+
+    const pool = getDeckVersesByKey(deckKey);
+    if (pool.length > 0 && !options.keepCurrentVerse) {
+      loadVerse(pool[0]);
+    } else {
+      updateVerseMetaAndJourneyUI();
+    }
+
+    initFlashcards(pool);
+    pickDetectiveVerse();
+    initQuiz();
+  }
+
+  // Mode Cartes Flash 3D (Quizlet)
+  function initFlashcards(customPool) {
+    const pool = Array.isArray(customPool) && customPool.length > 0
+      ? [...customPool]
+      : getDeckVersesByKey(state.activeDeck);
+
+    state.fcPool = pool;
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+    state.fcKnownIds = [];
+    state.fcReviewIds = [];
+
+    const completeCard = document.getElementById('fc-complete-card');
+    const stageWrap = document.getElementById('fc-stage-wrap');
+    const actionsBar = document.getElementById('fc-actions-bar');
+    if (completeCard) completeCard.hidden = true;
+    if (stageWrap) stageWrap.hidden = false;
+    if (actionsBar) actionsBar.hidden = false;
+
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    const pool = state.fcPool;
+    if (!pool || pool.length === 0) return;
+
+    if (state.fcIndex >= pool.length) {
+      showFlashcardComplete();
+      return;
+    }
+    if (state.fcIndex < 0) state.fcIndex = 0;
+
+    const verse = pool[state.fcIndex];
+    const cardEl = document.getElementById('fc-card');
+    state.fcFlipped = false;
+    if (cardEl) cardEl.classList.remove('is-flipped');
+
+    const knownCountEl = document.getElementById('fc-known-count');
+    const reviewCountEl = document.getElementById('fc-review-count');
+    const progressLabel = document.getElementById('fc-progress-label');
+    const progressFill = document.getElementById('fc-progress-fill');
+    const dirBtn = document.getElementById('fc-flip-dir-btn');
+
+    if (knownCountEl) knownCountEl.textContent = String(state.fcKnownIds.length);
+    if (reviewCountEl) reviewCountEl.textContent = String(state.fcReviewIds.length);
+    if (progressLabel) progressLabel.textContent = `Carte ${state.fcIndex + 1} / ${pool.length}`;
+    if (progressFill) {
+      const pct = Math.round(((state.fcIndex + 1) / pool.length) * 100);
+      progressFill.style.width = `${pct}%`;
+    }
+    if (dirBtn) {
+      dirBtn.textContent = state.fcFrontIsRef ? 'Recto : Référence' : 'Recto : Verset';
+    }
+
+    const frontTag = document.getElementById('fc-front-tag');
+    const frontBadge = document.getElementById('fc-front-list-badge');
+    const frontText = document.getElementById('fc-front-text');
+    const frontHint = document.getElementById('fc-front-hint');
+
+    const backTag = document.getElementById('fc-back-tag');
+    const backRef = document.getElementById('fc-back-ref');
+    const backText = document.getElementById('fc-back-text');
+    const backNote = document.getElementById('fc-back-note');
+    const favBtn = document.getElementById('fc-fav-btn');
+
+    const vText = getFullVerseText(verse);
+    const listLabel = verse.listName || verse.theme || 'Biblique';
+
+    if (frontBadge) frontBadge.textContent = listLabel;
+    if (favBtn) {
+      const isFav = state.favorites.includes(verse.id);
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.classList.toggle('is-active', isFav);
+    }
+
+    if (state.fcFrontIsRef) {
+      if (frontTag) frontTag.textContent = 'RECTO · RÉFÉRENCE';
+      if (frontText) frontText.textContent = verse.ref;
+      if (frontHint) frontHint.textContent = 'Récite le verset de mémoire, puis touche la carte pour vérifier.';
+      if (backTag) backTag.textContent = 'VERSO · TEXTE DU VERSET';
+      if (backRef) backRef.textContent = verse.ref;
+      if (backText) backText.textContent = `« ${vText} »`;
+    } else {
+      if (frontTag) frontTag.textContent = 'RECTO · TEXTE DU VERSET';
+      if (frontText) frontText.textContent = `« ${vText} »`;
+      if (frontHint) frontHint.textContent = 'Identifie la référence exacte, puis touche la carte pour vérifier.';
+      if (backTag) backTag.textContent = 'VERSO · RÉFÉRENCE';
+      if (backRef) backRef.textContent = listLabel;
+      if (backText) backText.textContent = verse.ref;
+    }
+
+    if (backNote) {
+      backNote.textContent = verse.context || '';
+    }
+  }
+
+  function flipFlashcard() {
+    const cardEl = document.getElementById('fc-card');
+    if (!cardEl) return;
+    state.fcFlipped = !state.fcFlipped;
+    cardEl.classList.toggle('is-flipped', state.fcFlipped);
+  }
+
+  function markFlashcard(isKnown) {
+    const verse = state.fcPool[state.fcIndex];
+    if (!verse) return;
+
+    state.fcKnownIds = state.fcKnownIds.filter(id => id !== verse.id);
+    state.fcReviewIds = state.fcReviewIds.filter(id => id !== verse.id);
+
+    if (isKnown) {
+      state.fcKnownIds.push(verse.id);
+      playAudioChime(true);
+    } else {
+      state.fcReviewIds.push(verse.id);
+    }
+
+    state.fcIndex++;
+    renderFlashcard();
+  }
+
+  function showFlashcardComplete() {
+    const completeCard = document.getElementById('fc-complete-card');
+    const stageWrap = document.getElementById('fc-stage-wrap');
+    const actionsBar = document.getElementById('fc-actions-bar');
+    const summaryEl = document.getElementById('fc-complete-summary');
+    const retryMissedBtn = document.getElementById('fc-retry-missed-btn');
+
+    if (stageWrap) stageWrap.hidden = true;
+    if (actionsBar) actionsBar.hidden = true;
+    if (completeCard) completeCard.hidden = false;
+
+    const kCount = state.fcKnownIds.length;
+    const rCount = state.fcReviewIds.length;
+
+    if (summaryEl) {
+      summaryEl.textContent = `Bilan de la session : ${kCount} carte${kCount > 1 ? 's' : ''} connue${kCount > 1 ? 's' : ''} · ${rCount} carte${rCount > 1 ? 's' : ''} encore à revoir.`;
+    }
+    if (retryMissedBtn) {
+      retryMissedBtn.hidden = rCount === 0;
+      retryMissedBtn.textContent = `Revoir uniquement les ${rCount} carte${rCount > 1 ? 's' : ''} « À revoir »`;
+    }
+  }
+
+  // ==========================================================================
+  // 9C. Studio « Mes Listes & Versets » (Création, Édition & Import Quizlet)
+  // ==========================================================================
+  function renderMySetsPanel() {
+    const chipsContainer = document.getElementById('my-lists-chips');
+    const datalist = document.getElementById('existing-lists-datalist');
+    const activeTitle = document.getElementById('active-list-title');
+    const activeCountSub = document.getElementById('active-list-count-sub');
+    const cardsContainer = document.getElementById('mycards-list-container');
+    const searchQuery = normalizeWord(document.getElementById('mycards-search-input')?.value || '');
+
+    const listNames = getAllPersonalListNames();
+
+    if (datalist) {
+      datalist.innerHTML = listNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+    }
+
+    if (chipsContainer) {
+      const allChip = `
+        <button type="button" class="vb-set-chip ${state.selectedMySetList === 'all' ? 'active' : ''}" data-myset-list="all">
+          <span>Tous mes versets</span>
+          <span class="vb-set-chip-count">(${state.customVerses.length})</span>
+        </button>
+      `;
+      const otherChips = listNames.map(name => {
+        const c = state.customVerses.filter(v => (v.listName || v.theme) === name).length;
+        const isAct = state.selectedMySetList === name;
+        return `
+          <button type="button" class="vb-set-chip ${isAct ? 'active' : ''}" data-myset-list="${escapeHtml(name)}">
+            <span>📁 ${escapeHtml(name)}</span>
+            <span class="vb-set-chip-count">(${c})</span>
+          </button>
+        `;
+      }).join('');
+      chipsContainer.innerHTML = allChip + otherChips;
+    }
+
+    let filteredCards = [...state.customVerses];
+    if (state.selectedMySetList !== 'all') {
+      filteredCards = filteredCards.filter(v => (v.listName || v.theme) === state.selectedMySetList);
+    }
+    if (searchQuery) {
+      filteredCards = filteredCards.filter(v =>
+        normalizeWord(v.ref).includes(searchQuery) ||
+        normalizeWord(v.text_lsg).includes(searchQuery) ||
+        normalizeWord(v.listName || v.theme).includes(searchQuery) ||
+        normalizeWord(v.context).includes(searchQuery)
+      );
+    }
+
+    if (activeTitle) {
+      activeTitle.textContent = state.selectedMySetList === 'all'
+        ? 'Tous mes versets personnels'
+        : `Liste : ${state.selectedMySetList}`;
+    }
+    if (activeCountSub) {
+      activeCountSub.textContent = `${filteredCards.length} carte${filteredCards.length > 1 ? 's' : ''} enregistrée${filteredCards.length > 1 ? 's' : ''} sur cet appareil`;
+    }
+
+    if (!cardsContainer) return;
+
+    if (filteredCards.length === 0) {
+      cardsContainer.innerHTML = `
+        <div style="background:var(--vb-card-bg); border:1px dashed var(--vb-line); border-radius:var(--vb-radius); padding:2rem 1.4rem; text-align:center; color:var(--vb-muted);">
+          <p style="margin:0 0 0.4rem; font-weight:600; color:var(--vb-ink);">Aucune carte dans cette liste pour le moment.</p>
+          <p style="margin:0; font-size:0.88rem;">Utilisez le formulaire ci-dessus pour ajouter vos propres versets bibliques ou collez une liste entière !</p>
+        </div>
+      `;
+      return;
+    }
+
+    cardsContainer.innerHTML = '';
+    filteredCards.forEach(verse => {
+      const rec = getVerseRecord(verse.id);
+      const srsInfo = SRS_LEVELS[rec.srsBox] || SRS_LEVELS[0];
+      const listName = verse.listName || verse.theme || 'Personnel';
+
+      const row = document.createElement('div');
+      row.className = 'vb-mycard-row';
+      row.innerHTML = `
+        <div class="vb-mycard-term">
+          <span class="vb-mycard-ref">${escapeHtml(verse.ref)}</span>
+          <span class="vb-badge vb-badge-soft">${escapeHtml(listName)}</span>
+          <span class="vb-badge vb-badge-srs ${rec.srsBox >= 3 ? 'srs-high' : ''}">SRS ${rec.srsBox}/5 · ${srsInfo.label}</span>
+        </div>
+        <div class="vb-mycard-def">
+          <p class="vb-mycard-text">« ${escapeHtml(verse.text_lsg)} »</p>
+          ${verse.context ? `<p class="vb-mycard-note">${escapeHtml(verse.context)}</p>` : ''}
+        </div>
+        <div class="vb-mycard-actions">
+          <button type="button" class="vb-btn vb-btn-primary vb-btn-sm btn-mycard-study">Mémoriser</button>
+          <button type="button" class="vb-tool-btn btn-mycard-edit" title="Modifier cette carte">✎ Modifier</button>
+          <button type="button" class="vb-tool-btn btn-mycard-del" title="Supprimer cette carte">✕</button>
+        </div>
+      `;
+
+      row.querySelector('.btn-mycard-study').addEventListener('click', () => {
+        loadVerse(verse);
+        document.getElementById('tab-graver')?.click();
+        window.scrollTo({ top: 240, behavior: 'smooth' });
+      });
+
+      row.querySelector('.btn-mycard-edit').addEventListener('click', () => {
+        startEditingPersonalCard(verse);
+      });
+
+      row.querySelector('.btn-mycard-del').addEventListener('click', () => {
+        deleteCustomVerse(verse.id);
+      });
+
+      cardsContainer.appendChild(row);
+    });
+  }
+
+  function buildCustomVerseObject({ id, refVal, listVal, textVal, noteVal }) {
+    const parsedMatch = refVal.match(/^(.+?)\s+(\d+)\s*[:.]\s*(\d+)/);
+    const cleanList = (listVal || '').trim() || (state.selectedMySetList !== 'all' ? state.selectedMySetList : 'Mes versets');
+    return {
+      id: id || `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      ref: refVal.trim(),
+      book: parsedMatch ? parsedMatch[1].trim() : (refVal.split(/\s+\d/)[0] || 'Personnalisé'),
+      chapter: parsedMatch ? Number(parsedMatch[2]) : 1,
+      verse: parsedMatch ? Number(parsedMatch[3]) : 1,
+      theme: cleanList,
+      listName: cleanList,
+      text_lsg: textVal.trim(),
+      text_pdv: textVal.trim(),
+      clues: [
+        `Passage issu de votre liste personnelle « ${cleanList} ».`,
+        `Livre : ${parsedMatch ? parsedMatch[1].trim() : refVal}.`,
+        `Référence commençant par ${refVal.slice(0, 6)}...`
+      ],
+      context: (noteVal || '').trim() || `Carte personnelle de la liste « ${cleanList} ».`
+    };
+  }
+
+  function saveOrUpdatePersonalCard() {
+    const editId = document.getElementById('qcard-edit-id')?.value.trim();
+    const refVal = document.getElementById('qcard-ref-input')?.value.trim();
+    const listVal = document.getElementById('qcard-list-input')?.value.trim();
+    const textVal = document.getElementById('qcard-text-input')?.value.trim();
+    const noteVal = document.getElementById('qcard-note-input')?.value.trim();
+
+    if (!refVal || !textVal) {
+      showVerbumAlert("Renseigne la référence biblique (Recto) et le texte du verset (Verso).", "Champs requis");
+      return;
+    }
+
+    const cardObj = buildCustomVerseObject({
+      id: editId || undefined,
+      refVal,
+      listVal,
+      textVal,
+      noteVal
+    });
+
+    if (cardObj.listName && !state.customLists.includes(cardObj.listName)) {
+      state.customLists.push(cardObj.listName);
+      saveCustomLists(state.customLists);
+    }
+
+    if (editId) {
+      state.customVerses = state.customVerses.map(v => v.id === editId ? cardObj : v);
+      showVerbumToast(`Carte « ${cardObj.ref} » mise à jour !`, 'success');
+    } else {
+      state.customVerses = [cardObj, ...state.customVerses];
+      showVerbumToast(`Carte « ${cardObj.ref} » ajoutée à la liste « ${cardObj.listName} » !`, 'success');
+    }
+
+    try {
+      localStorage.setItem('verbum_custom_verses', JSON.stringify(state.customVerses));
+    } catch (err) {
+      showVerbumAlert("Espace de stockage saturé dans le navigateur.", "Erreur de sauvegarde");
+      return;
+    }
+
+    cancelEditingPersonalCard();
+    populateFilters();
+    renderGlobalDeckBar();
+    renderMySetsPanel();
+    initFlashcards();
+    renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
+  }
+
+  function startEditingPersonalCard(verse) {
+    if (!verse) return;
+    document.getElementById('creator-tab-single')?.click();
+    const editIdInp = document.getElementById('qcard-edit-id');
+    const refInp = document.getElementById('qcard-ref-input');
+    const listInp = document.getElementById('qcard-list-input');
+    const textInp = document.getElementById('qcard-text-input');
+    const noteInp = document.getElementById('qcard-note-input');
+    const saveBtn = document.getElementById('qcard-save-btn');
+    const cancelBtn = document.getElementById('qcard-cancel-edit-btn');
+    const heading = document.getElementById('creator-form-heading');
+
+    if (editIdInp) editIdInp.value = verse.id;
+    if (refInp) refInp.value = verse.ref;
+    if (listInp) listInp.value = verse.listName || verse.theme || '';
+    if (textInp) textInp.value = verse.text_lsg || '';
+    if (noteInp) noteInp.value = verse.context || '';
+    if (saveBtn) saveBtn.textContent = '✓ Enregistrer les modifications';
+    if (cancelBtn) cancelBtn.hidden = false;
+    if (heading) heading.textContent = `✎ Modifier : ${verse.ref}`;
+
+    refInp?.focus();
+    refInp?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function cancelEditingPersonalCard() {
+    const editIdInp = document.getElementById('qcard-edit-id');
+    const refInp = document.getElementById('qcard-ref-input');
+    const textInp = document.getElementById('qcard-text-input');
+    const noteInp = document.getElementById('qcard-note-input');
+    const saveBtn = document.getElementById('qcard-save-btn');
+    const cancelBtn = document.getElementById('qcard-cancel-edit-btn');
+    const heading = document.getElementById('creator-form-heading');
+
+    if (editIdInp) editIdInp.value = '';
+    if (refInp) refInp.value = '';
+    if (textInp) textInp.value = '';
+    if (noteInp) noteInp.value = '';
+    if (saveBtn) saveBtn.textContent = '+ Enregistrer dans mes cartes';
+    if (cancelBtn) cancelBtn.hidden = true;
+    if (heading) heading.textContent = '+ Ajouter ou modifier une carte';
+  }
+
+  function bulkImportPersonalCards() {
+    const raw = (document.getElementById('qcard-bulk-textarea')?.value || '').trim();
+    const listVal = (document.getElementById('qcard-bulk-list-input')?.value || '').trim() ||
+      (state.selectedMySetList !== 'all' ? state.selectedMySetList : 'Mes versets');
+
+    if (!raw) {
+      showVerbumAlert("Collez au moins une ligne contenant la référence et le texte du verset.", "Import vide");
+      return;
+    }
+
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const created = [];
+
+    lines.forEach(line => {
+      // Sépare par " - ", " — ", " | ", "\t", ou par le deux-points après la référence (ex: "Jean 3:16 : Car Dieu...")
+      let refPart = '';
+      let textPart = '';
+
+      const sepMatch = line.match(/^(.+?\d+\s*[:.]\s*\d+(?:\s*[-–]\s*\d+)?)\s*(?:[-–—|\t]|:\s+)\s*(.+)$/);
+      if (sepMatch) {
+        refPart = sepMatch[1].trim();
+        textPart = sepMatch[2].trim();
+      } else {
+        const dashIdx = line.search(/\s+[-–—|]\s+|\t/);
+        if (dashIdx !== -1) {
+          const parts = line.split(/\s+[-–—|]\s+|\t/);
+          refPart = parts[0].trim();
+          textPart = parts.slice(1).join(' - ').trim();
+        }
+      }
+
+      if (refPart && textPart) {
+        textPart = textPart.replace(/^[«"']+\s*|\s*[»"']+$/g, '');
+        created.push(buildCustomVerseObject({
+          refVal: refPart,
+          listVal,
+          textVal: textPart,
+          noteVal: ''
+        }));
+      }
+    });
+
+    if (created.length === 0) {
+      showVerbumAlert("Aucune ligne n'a pu être reconnue. Utilisez le format : Référence - Texte du verset (ex: Jean 11:35 - Jésus pleura.)", "Format non reconnu");
+      return;
+    }
+
+    if (listVal && !state.customLists.includes(listVal)) {
+      state.customLists.push(listVal);
+      saveCustomLists(state.customLists);
+    }
+
+    state.customVerses = [...created, ...state.customVerses];
+    try {
+      localStorage.setItem('verbum_custom_verses', JSON.stringify(state.customVerses));
+    } catch (e) {
+      showVerbumAlert("Espace de stockage saturé.", "Erreur");
+      return;
+    }
+
+    const bulkArea = document.getElementById('qcard-bulk-textarea');
+    if (bulkArea) bulkArea.value = '';
+    state.selectedMySetList = listVal;
+
+    populateFilters();
+    renderGlobalDeckBar();
+    renderMySetsPanel();
+    initFlashcards();
+    renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
+    showVerbumToast(`${created.length} carte${created.length > 1 ? 's' : ''} importée${created.length > 1 ? 's' : ''} dans « ${listVal} » !`, 'success');
+  }
+
+  function createNewCustomList() {
+    const inp = document.getElementById('new-list-name-input');
+    const name = (inp?.value || '').trim();
+    if (!name) {
+      showVerbumToast("Entrez un nom pour votre nouvelle liste (ex: Versets du matin).", "warning");
+      inp?.focus();
+      return;
+    }
+    if (!state.customLists.includes(name)) {
+      state.customLists.push(name);
+      saveCustomLists(state.customLists);
+    }
+    state.selectedMySetList = name;
+    const listInp = document.getElementById('qcard-list-input');
+    if (listInp) listInp.value = name;
+    const bulkListInp = document.getElementById('qcard-bulk-list-input');
+    if (bulkListInp) bulkListInp.value = name;
+    if (inp) inp.value = '';
+
+    renderGlobalDeckBar();
+    renderMySetsPanel();
+    showVerbumToast(`Liste « ${name} » créée ! Ajoutez-y vos versets ci-dessous.`, 'success');
   }
 
   // ==========================================================================
@@ -3055,6 +3667,183 @@
       });
     });
 
+    // Barre Globale de Paquet d'Étude (Global Deck Bar)
+    const deckPillsContainer = document.getElementById('global-deck-pills');
+    if (deckPillsContainer) {
+      deckPillsContainer.addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-deck]');
+        if (!pill) return;
+        setActiveDeck(pill.getAttribute('data-deck'));
+      });
+    }
+
+    const openMySetsBtn = document.getElementById('open-my-sets-btn');
+    if (openMySetsBtn) {
+      openMySetsBtn.addEventListener('click', () => {
+        document.getElementById('tab-my-sets')?.click();
+        document.getElementById('qcard-ref-input')?.focus();
+      });
+    }
+
+    // Mode Cartes Flash 3D (Quizlet)
+    const fcCard = document.getElementById('fc-card');
+    if (fcCard) {
+      fcCard.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        flipFlashcard();
+      });
+      fcCard.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          markFlashcard(true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          markFlashcard(false);
+        }
+      });
+    }
+
+    document.getElementById('fc-flip-dir-btn')?.addEventListener('click', () => {
+      state.fcFrontIsRef = !state.fcFrontIsRef;
+      renderFlashcard();
+    });
+
+    document.getElementById('fc-shuffle-btn')?.addEventListener('click', () => {
+      state.fcPool = [...state.fcPool].sort(() => 0.5 - Math.random());
+      state.fcIndex = 0;
+      renderFlashcard();
+      showVerbumToast("Cartes mélangées !", "info");
+    });
+
+    document.getElementById('fc-audio-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const verse = state.fcPool[state.fcIndex];
+      if (verse) {
+        state.currentVerse = verse;
+        speakCurrentVerse();
+      }
+    });
+
+    document.getElementById('fc-fav-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const verse = state.fcPool[state.fcIndex];
+      if (verse) toggleFavoriteVerse(verse.id);
+    });
+
+    document.getElementById('fc-prev-btn')?.addEventListener('click', () => {
+      if (state.fcIndex > 0) {
+        state.fcIndex--;
+        renderFlashcard();
+      }
+    });
+
+    document.getElementById('fc-next-btn')?.addEventListener('click', () => {
+      if (state.fcIndex < state.fcPool.length - 1) {
+        state.fcIndex++;
+        renderFlashcard();
+      } else {
+        showFlashcardComplete();
+      }
+    });
+
+    document.getElementById('fc-mark-review-btn')?.addEventListener('click', () => markFlashcard(false));
+    document.getElementById('fc-mark-known-btn')?.addEventListener('click', () => markFlashcard(true));
+
+    document.getElementById('fc-to-graver-btn')?.addEventListener('click', () => {
+      const verse = state.fcPool[state.fcIndex];
+      if (verse) loadVerse(verse);
+      document.getElementById('tab-graver')?.click();
+    });
+
+    document.getElementById('fc-retry-missed-btn')?.addEventListener('click', () => {
+      const missedPool = getAllVerses().filter(v => state.fcReviewIds.includes(v.id));
+      if (missedPool.length > 0) {
+        initFlashcards(missedPool);
+      } else {
+        initFlashcards();
+      }
+    });
+
+    document.getElementById('fc-restart-all-btn')?.addEventListener('click', () => {
+      initFlashcards();
+    });
+
+    // Studio « Mes Listes & Versets » (Panel My Sets)
+    document.getElementById('create-list-btn')?.addEventListener('click', createNewCustomList);
+    document.getElementById('new-list-name-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        createNewCustomList();
+      }
+    });
+
+    document.getElementById('my-lists-chips')?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-myset-list]');
+      if (!chip) return;
+      state.selectedMySetList = chip.getAttribute('data-myset-list') || 'all';
+      renderMySetsPanel();
+    });
+
+    function getSelectedMySetDeckKey() {
+      if (state.selectedMySetList === 'all') return 'custom';
+      return `list:${state.selectedMySetList}`;
+    }
+
+    document.getElementById('study-list-flashcards-btn')?.addEventListener('click', () => {
+      if (state.customVerses.length === 0) {
+        showVerbumAlert("Ajoutez d'abord au moins un verset personnel ci-dessous pour lancer les Cartes Flash.", "Liste vide");
+        return;
+      }
+      setActiveDeck(getSelectedMySetDeckKey());
+      document.getElementById('tab-flashcards')?.click();
+    });
+
+    document.getElementById('study-list-graver-btn')?.addEventListener('click', () => {
+      if (state.customVerses.length === 0) {
+        showVerbumAlert("Ajoutez d'abord au moins un verset personnel ci-dessous pour lancer la mémorisation.", "Liste vide");
+        return;
+      }
+      setActiveDeck(getSelectedMySetDeckKey());
+      document.getElementById('tab-graver')?.click();
+    });
+
+    document.getElementById('study-list-quiz-btn')?.addEventListener('click', () => {
+      if (state.customVerses.length === 0) {
+        showVerbumAlert("Ajoutez d'abord au moins un verset personnel ci-dessous pour lancer le Quiz.", "Liste vide");
+        return;
+      }
+      setActiveDeck(getSelectedMySetDeckKey());
+      document.getElementById('tab-quiz')?.click();
+    });
+
+    document.querySelectorAll('[data-creator-mode]').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        document.querySelectorAll('[data-creator-mode]').forEach(b => b.classList.remove('active'));
+        tabBtn.classList.add('active');
+        const mode = tabBtn.getAttribute('data-creator-mode');
+        const singlePane = document.getElementById('creator-single-pane');
+        const bulkPane = document.getElementById('creator-bulk-pane');
+        if (singlePane) singlePane.hidden = mode !== 'single';
+        if (bulkPane) bulkPane.hidden = mode !== 'bulk';
+      });
+    });
+
+    document.getElementById('qcard-save-btn')?.addEventListener('click', saveOrUpdatePersonalCard);
+    document.getElementById('qcard-cancel-edit-btn')?.addEventListener('click', cancelEditingPersonalCard);
+    document.getElementById('qcard-bulk-import-btn')?.addEventListener('click', bulkImportPersonalCards);
+
+    document.getElementById('mycards-search-input')?.addEventListener('input', () => {
+      renderMySetsPanel();
+    });
+
+    document.getElementById('mysets-export-btn')?.addEventListener('click', exportVerbumData);
+    document.getElementById('mysets-import-btn')?.addEventListener('click', () => {
+      document.getElementById('biblio-import-input')?.click();
+    });
+
     // Filtres mode Graver
     const bookSel = document.getElementById('graver-book-select');
     const themeSel = document.getElementById('graver-theme-select');
@@ -3066,12 +3855,25 @@
     function getFilteredVerses() {
       const bVal = bookSel ? bookSel.value : 'all';
       const tVal = themeSel ? themeSel.value : 'all';
-      return getAllVerses().filter(v => {
+      const basePool = getDeckVersesByKey(state.activeDeck);
+      return basePool.filter(v => {
         const bOk = bVal === 'all' || v.book === bVal;
         const tOk = tVal === 'all' || v.theme === tVal;
         return bOk && tOk;
       });
     }
+
+    function navigateGraverDeck(stepDelta) {
+      const pool = getFilteredVerses();
+      const list = pool.length > 0 ? pool : getDeckVersesByKey(state.activeDeck);
+      if (list.length === 0) return;
+      const curIdx = list.findIndex(v => v.id === state.currentVerse?.id);
+      const nextIdx = ((curIdx >= 0 ? curIdx : 0) + stepDelta + list.length) % list.length;
+      loadVerse(list[nextIdx]);
+    }
+
+    document.getElementById('graver-prev-btn')?.addEventListener('click', () => navigateGraverDeck(-1));
+    document.getElementById('graver-next-top-btn')?.addEventListener('click', () => navigateGraverDeck(1));
 
     function applyVerseFilter() {
       const available = getFilteredVerses();
@@ -3080,8 +3882,8 @@
       } else {
         const bVal = bookSel ? bookSel.value : 'all';
         const message = bVal !== 'all'
-          ? `Aucun passage intégré pour ${bVal} avec cette thématique. Tu peux ajouter ton propre texte avec « + Mon verset ».`
-          : 'Aucun passage ne correspond à cette thématique. Choisis une autre thématique ou ajoute ton propre texte.';
+          ? `Aucun passage intégré pour ${bVal} dans ce paquet. Tu peux ajouter ton propre texte dans « Mes Listes ».`
+          : 'Aucun passage ne correspond à ce filtre.';
         showVerbumToast(message, 'warning');
       }
     }
@@ -3092,6 +3894,7 @@
       verSel.addEventListener('change', (e) => {
         state.currentVersion = e.target.value;
         loadVerse(state.currentVerse);
+        renderFlashcard();
       });
     }
 
@@ -3099,11 +3902,7 @@
       randBtn.addEventListener('click', () => {
         const available = getFilteredVerses();
         if (available.length === 0) {
-          const bVal = bookSel ? bookSel.value : 'all';
-          const message = bVal !== 'all'
-            ? `Aucun passage intégré pour ${bVal} avec cette thématique.`
-            : 'Aucun passage ne correspond à cette thématique.';
-          showVerbumToast(message, 'warning');
+          showVerbumToast("Aucun passage disponible avec ce filtre.", 'warning');
           return;
         }
         const others = available.filter(v => v.id !== state.currentVerse?.id);
@@ -3119,6 +3918,8 @@
         showVerbumToast("Aucun verset n'est arrivé à échéance de révision SRS ! Pratiquez un nouveau verset.", "info");
         return;
       }
+      state.activeDeck = 'due';
+      renderGlobalDeckBar();
       const nextDue = dueList.find(v => v.id !== state.currentVerse?.id) || dueList[0];
       loadVerse(nextDue);
       setAssistMode('blank');
@@ -3312,12 +4113,8 @@
     const nextVBtn = document.getElementById('next-verse-btn');
     if (nextVBtn) {
       nextVBtn.addEventListener('click', () => {
-        const pool = getFilteredVerses();
-        const list = pool.length > 0 ? pool : getAllVerses();
-        const curIdx = list.findIndex(v => v.id === state.currentVerse.id);
-        const nextIdx = (curIdx + 1) % list.length;
-        loadVerse(list[nextIdx]);
-        window.scrollTo({ top: 280, behavior: 'smooth' });
+        navigateGraverDeck(1);
+        window.scrollTo({ top: 240, behavior: 'smooth' });
       });
     }
 
@@ -3325,11 +4122,11 @@
     if (retryVBtn) {
       retryVBtn.addEventListener('click', () => {
         loadVerse(state.currentVerse);
-        window.scrollTo({ top: 360, behavior: 'smooth' });
+        window.scrollTo({ top: 320, behavior: 'smooth' });
       });
     }
 
-    // Verset personnalisé
+    // Verset personnalisé rapide (dans le panneau Mémoriser)
     const customToggleBtn = document.getElementById('graver-custom-toggle-btn');
     const customBox = document.getElementById('custom-verse-box');
     const customApplyBtn = document.getElementById('custom-apply-btn');
@@ -3359,24 +4156,17 @@
           showVerbumAlert("La référence est limitée à 120 caractères et le texte à 3 000 caractères.", "Texte trop long");
           return;
         }
-        const parsedMatch = refVal.match(/^(.+?)\s+(\d+)\s*[:.]\s*(\d+)/);
-        const customVerse = {
-          id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          ref: refVal,
-          book: parsedMatch ? parsedMatch[1].trim() : (refVal.split(/\s+\d/)[0] || 'Personnalisé'),
-          chapter: parsedMatch ? Number(parsedMatch[2]) : 1,
-          verse: parsedMatch ? Number(parsedMatch[3]) : 1,
-          theme: themeVal || 'Personnalisé',
-          text_lsg: textVal,
-          text_pdv: textVal,
-          clues: [
-            `Passage personnel issue du livre : ${parsedMatch ? parsedMatch[1].trim() : refVal}.`,
-            `Thématique associée : ${themeVal || 'Méditation personnelle'}.`,
-            `Référence : ${refVal}.`
-          ],
-          context: ctxVal || 'Verset personnalisé ajouté à votre corpus de mémorisation.'
-        };
-        const updatedCustomVerses = [...state.customVerses, customVerse];
+        const customVerse = buildCustomVerseObject({
+          refVal,
+          listVal: themeVal || 'Mes versets',
+          textVal,
+          noteVal: ctxVal
+        });
+        if (customVerse.listName && !state.customLists.includes(customVerse.listName)) {
+          state.customLists.push(customVerse.listName);
+          saveCustomLists(state.customLists);
+        }
+        const updatedCustomVerses = [customVerse, ...state.customVerses];
         try {
           localStorage.setItem('verbum_custom_verses', JSON.stringify(updatedCustomVerses));
         } catch (error) {
@@ -3385,10 +4175,13 @@
         }
         state.customVerses = updatedCustomVerses;
         populateFilters();
+        renderGlobalDeckBar();
+        renderMySetsPanel();
+        initFlashcards();
         loadVerse(customVerse);
         renderBiblioDirectory(document.getElementById('biblio-search')?.value || '');
         customBox.hidden = true;
-        showVerbumToast(`« ${refVal} » a été ajouté à votre corpus !`, 'success');
+        showVerbumToast(`« ${refVal} » a été enregistré dans vos cartes !`, 'success');
       });
     }
 
