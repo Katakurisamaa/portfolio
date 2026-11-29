@@ -1,5 +1,17 @@
 {
   "buildCommand": "python3 build.py || python build.py",
+  "redirects": [
+    {
+      "source": "/pipstudio/",
+      "destination": "/pipstudio.html",
+      "permanent": false
+    },
+    {
+      "source": "/_en-chantier/(.*)",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/admin",
@@ -32,6 +44,10 @@
     {
       "source": "/verbum/",
       "destination": "/verbum.html"
+    },
+    {
+      "source": "/pipstudio",
+      "destination": "/pipstudio.html"
     }
   ]
 }

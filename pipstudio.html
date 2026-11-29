@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f3eb">
+<title>PipStudio — Le Forex, pas à pas | Benjamin Minko</title>
+<meta name="description" content="Découvre le marché des changes à travers sept leçons interactives : cotations, graphiques, risque, indicateurs, figures et décisions en simulation.">
+<meta name="author" content="Benjamin Minko">
+<meta name="keywords" content="PipStudio, trading Forex, analyse technique, figures chartistes, MACD, RSI, Bandes de Bollinger, MM100, money management, ratio rendement risque, taille de position, Benjamin Minko, actuariat">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://benjaminminko.com/pipstudio.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="PipStudio — Le Forex, pas à pas | Benjamin Minko">
+<meta property="og:description" content="Découvre le marché des changes à travers sept leçons interactives : cotations, graphiques, risque, indicateurs, figures et décisions en simulation.">
+<meta property="og:url" content="https://benjaminminko.com/pipstudio.html">
+<meta property="og:site_name" content="Benjamin Minko">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://benjaminminko.com/uploads/pipstudio-hero.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PipStudio — Le Forex, pas à pas">
+<meta name="twitter:description" content="Découvre le marché des changes à travers sept leçons interactives : cotations, graphiques, risque, indicateurs, figures et décisions en simulation.">
+<meta name="twitter:image" content="https://benjaminminko.com/uploads/pipstudio-hero.jpg">
+
+<!-- Structured Data JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PipStudio — Le Forex, pas à pas",
+  "url": "https://benjaminminko.com/pipstudio.html",
+  "description": "Découvre le marché des changes à travers sept leçons interactives : cotations, graphiques, risque, indicateurs, figures et décisions en simulation.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
+  "creator": {
+    "@type": "Person",
+    "name": "Benjamin Minko",
+    "url": "https://benjaminminko.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232b6147'/%3E%3Ctext x='25' y='73' font-size='66' font-family='Arial' fill='%23fffdf7'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./pipstudio.css?v=6">
+</head>
+<body>
+<a class="pg-skip" href="#contenu">Aller au contenu</a>
+
+<!-- Header -->
+<header class="ps-header">
+  <nav class="ps-nav" aria-label="Navigation PipStudio">
+    <a class="ps-brand" href="./pipstudio.html" aria-label="Accueil PipStudio">
+      <span class="ps-brand-mark" aria-hidden="true"></span><span>PipStudio</span>
+    </a>
+    <div class="pg-header-links">
+      <a href="#cours" data-continue aria-current="page">Parcours</a>
+      <a href="#ateliers" data-workshop="last">Ateliers</a>
+      <a href="#lexique" data-glossary>Lexique</a>
+    </div>
+    <div class="ps-nav-actions">
+      <button type="button" id="theme-toggle" class="ps-icon-btn" title="Basculer le thème" aria-label="Thème sombre" aria-pressed="false">
+        <span id="theme-icon" class="ps-theme-icon" aria-hidden="true"></span>
+      </button>
+      <a href="./index.html#projets" class="ps-back-link">Portfolio</a>
+    </div>
+  </nav>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+  <div id="pg-guide">
+
+  <section class="pg-hero" aria-labelledby="guide-title">
+    <div class="pg-hero-inner">
+      <div class="pg-intro">
+        <p class="pg-kicker">Le carnet de formation de Benjamin Minko</p>
+        <h1 id="guide-title">Le Forex,<br><em>pas à pas.</em></h1>
+        <p class="pg-intro-copy">Apprends à lire une cotation, à comprendre un graphique et à mesurer le risque. Sept leçons interactives, de ton premier pip à une décision en simulation.</p>
+        <div class="pg-actions">
+          <a class="pg-button pg-primary" id="pg-start" href="#cours" data-continue>Commencer le parcours</a>
+          <a class="pg-button pg-secondary" href="#atelier-indicators" data-workshop="indicators">Explorer les ateliers</a>
+        </div>
+        <p class="pg-intro-note">Pour débuter de zéro · Exemples fictifs · Aucun compte requis</p>
+      </div>
+      <figure class="pg-hero-board">
+        <div class="pg-board-head"><div><span>PAIRE DE DEVISES</span><strong>EUR / USD</strong></div><div><span>COTATION FICTIVE</span><strong>1,0840</strong></div></div>
+        <div class="pg-hero-plot"><canvas id="pg-hero-chart" aria-hidden="true"></canvas></div>
+        <figcaption><strong>1 euro vaut 1,0840 dollar.</strong><span>Chaque bougie représente une heure.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pg-course" id="cours" aria-labelledby="pg-course-title">
+    <header class="pg-course-head">
+      <div><h2 id="pg-course-title">Le parcours guidé</h2><p>Manipule un exemple, puis vérifie ce que tu as compris.</p></div>
+      <div class="pg-progress">
+        <label for="pg-progress">Progression <span id="pg-progress-count">0 / 7 leçons validées</span></label>
+        <progress id="pg-progress" max="7" value="0"></progress>
+      </div>
+    </header>
+    <div class="pg-classroom">
+      <nav class="pg-toc" aria-label="Les sept leçons">
+        <a href="#cotations" data-lesson="cotations"><span class="pg-number">01</span><span>Lire une cotation</span></a>
+        <a href="#graphique" data-lesson="graphique"><span class="pg-number">02</span><span>Lire un graphique</span></a>
+        <a href="#risque" data-lesson="risque"><span class="pg-number">03</span><span>Mesurer le risque</span></a>
+        <a href="#indicateurs" data-lesson="indicateurs"><span class="pg-number">04</span><span>Comprendre les indicateurs</span></a>
+        <a href="#figures" data-lesson="figures"><span class="pg-number">05</span><span>Reconnaître les figures</span></a>
+        <a href="#plans" data-lesson="plans"><span class="pg-number">06</span><span>Suivre un plan</span></a>
+        <a href="#simulation" data-lesson="simulation"><span class="pg-number">07</span><span>Décider en simulation</span></a>
+      </nav>
+      <div class="pg-lessons">
+        <p id="pg-loading-note" class="pg-note">Les manipulations nécessitent le script de PipStudio. S’il ne se charge pas, actualise la page. Les leçons restent lisibles ci-dessous.</p>
+
+        <article class="pg-lesson" id="cotations">
+          <h3 tabindex="-1">Que veut dire EUR/USD ?</h3>
+          <p>Le Forex est le marché des changes. On y exprime le prix d’une monnaie dans une autre. Dans <strong>EUR/USD</strong>, l’euro (EUR) est la monnaie de base et le dollar (USD) la monnaie de cotation. À <strong>1,0840</strong>, un euro vaut <strong>1,0840 dollar</strong>.</p>
+          <div class="pg-exercise">
+            <h4>Fais varier la cotation</h4>
+            <p>Sur EUR/USD, <strong>1 pip = 0,0001</strong>. Le pip est l’unité utilisée pour compter un petit mouvement du prix.</p>
+            <div class="pg-slider"><label for="pg-pips">Variation depuis 1,0840</label><output id="pg-pips-label" for="pg-pips">+12 pips</output><input id="pg-pips" type="range" min="-30" max="30" value="12" disabled></div>
+            <div class="pg-metrics">
+              <div><span>Cotation de départ</span><strong>1,0840</strong></div>
+              <div><span>Nouvelle cotation</span><strong id="pg-quote">1,0852</strong></div>
+            </div>
+            <p class="pg-readout" id="pg-quote-text">Il faut davantage de dollars pour obtenir un euro. L’euro s’apprécie face au dollar.</p>
+          </div>
+          <details class="pg-detail">
+            <summary>À l’achat et à la vente, pourquoi deux prix ?</summary>
+            <p>Pour acheter un euro, tu paies le prix vendeur (<em>ask</em>). Pour le revendre, tu reçois le prix acheteur (<em>bid</em>). À 1,0842 à l’achat et 1,0840 à la vente, l’écart est de 2 pips. Cet écart s’appelle le <strong>spread</strong>. En simulation, une position acheteuse profite d’une hausse de la paire et une position vendeuse d’une baisse, avant frais.</p>
+          </details>
+          <div class="pg-check" data-check>
+            <h4>À toi de lire la paire</h4><p>EUR/USD passe de 1,0840 à 1,0850. Qu’observes-tu ?</p>
+            <div class="pg-options" role="group" aria-label="Réponses sur la cotation">
+              <button type="button" data-correct data-feedback="Oui. Le prix d’un euro monte de 0,0010 dollar. Cela fait 10 pips.">L’euro gagne 10 pips face au dollar.</button>
+              <button type="button" data-feedback="Regarde l’ordre de la paire. Le prix indiqué est celui d’un euro en dollars, et ce prix augmente.">Le dollar s’apprécie face à l’euro.</button>
+              <button type="button" data-feedback="Soustrais 1,0840 de 1,0850, puis divise l’écart par 0,0001 (un pip sur cette paire).">La paire gagne 100 pips.</button>
+            </div>
+            <p class="pg-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <article class="pg-lesson" id="graphique">
+          <h3 tabindex="-1">Lis une bougie, puis prends du recul</h3>
+          <p>Un graphique place le temps sur l’axe horizontal et le prix sur l’axe vertical. Chaque <strong>bougie</strong> résume quatre prix sur une période. Le corps va de l’ouverture à la clôture. Les mèches atteignent le plus haut et le plus bas.</p>
+          <div class="pg-exercise">
+            <h4>Les mêmes prix, deux échelles</h4>
+            <p>Les prix fictifs ci-dessous couvrent les mêmes quatre heures. En <strong>H1</strong>, une bougie représente une heure. En <strong>H4</strong>, une seule bougie résume les quatre heures.</p>
+            <div class="pg-options pg-switch" role="group" aria-label="Échelle du graphique">
+              <button type="button" data-timeframe="h1" aria-pressed="true">H1 · Une heure</button>
+              <button type="button" data-timeframe="h4" aria-pressed="false">H4 · Quatre heures</button>
+            </div>
+            <div class="pg-plot"><canvas id="pg-candle-chart" aria-hidden="true"></canvas></div>
+            <div class="pg-options pg-hours" role="group" aria-label="Choisir une bougie horaire">
+              <button type="button" data-hour="0" aria-pressed="true">08 h</button><button type="button" data-hour="1" aria-pressed="false">09 h</button>
+              <button type="button" data-hour="2" aria-pressed="false">10 h</button><button type="button" data-hour="3" aria-pressed="false">11 h</button>
+            </div>
+            <dl id="pg-candle-values" class="pg-metrics pg-four" aria-live="polite">
+              <div><dt>Ouverture</dt><dd>1,0820</dd></div><div><dt>Plus haut</dt><dd>1,0832</dd></div>
+              <div><dt>Plus bas</dt><dd>1,0816</dd></div><div><dt>Clôture</dt><dd>1,0828</dd></div>
+            </dl>
+            <p class="pg-readout" id="pg-candle-text">À 08 h, la clôture est au-dessus de l’ouverture. La bougie est haussière.</p>
+          </div>
+          <p>Sur plusieurs bougies, des sommets et des creux qui montent suggèrent une <strong>tendance haussière</strong>. S’ils descendent, elle est baissière. Quand le prix oscille entre deux zones, on parle de <strong>range</strong>.</p>
+          <div class="pg-check" data-check>
+            <h4>À toi de lire la bougie</h4><p>Une bougie ouvre à 1,0828 et clôture à 1,0821. Que dit son corps ?</p>
+            <div class="pg-options" role="group" aria-label="Réponses sur la bougie">
+              <button type="button" data-feedback="Compare les quatre derniers chiffres. 0821 est inférieur à 0828.">Le prix clôture plus haut.</button>
+              <button type="button" data-correct data-feedback="Oui. Le corps va de 1,0828 à 1,0821. La clôture se trouve 7 pips sous l’ouverture.">Le prix clôture plus bas.</button>
+              <button type="button" data-feedback="Le plus haut est au bout de la mèche supérieure. L’ouverture et la clôture délimitent le corps.">Il indique le plus haut de la période.</button>
+            </div>
+            <p class="pg-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <article class="pg-lesson" id="risque">
+          <h3 tabindex="-1">Combien peux-tu perdre sur ce scénario ?</h3>
+          <p>Avant de simuler une position, fixe un <strong>stop loss</strong> près du niveau qui invalide ton idée. C’est un ordre de sortie si le prix va contre toi. Le <strong>take profit</strong> est un ordre de sortie si le prix atteint ton objectif.</p>
+          <div class="pg-exercise">
+            <h4>Élargis le stop et observe la taille de position</h4>
+            <p>Exemple du cours sur EUR/USD, compte fictif de <strong>10 000 $</strong>, budget de perte de <strong>200 $</strong> (2 % dans les notes) et objectif à <strong>200 pips</strong> de l’entrée. À chaque changement, le simulateur ajuste le nombre d’euros exposés.</p>
+            <div class="pg-slider"><label for="pg-stop">Distance du stop</label><output id="pg-stop-label" for="pg-stop">100 pips</output><input id="pg-stop" type="range" min="20" max="160" step="10" value="100" disabled></div>
+            <div class="pg-metrics">
+              <div><span>Montant par pip</span><strong id="pg-pip-value">2,00 $</strong></div>
+              <div><span>Taille théorique</span><strong id="pg-size">20 000 EUR</strong></div>
+              <div><span>Gain visé / perte prévue</span><strong id="pg-ratio">2 : 1</strong></div>
+            </div>
+            <p class="pg-readout" id="pg-risk-text">200 $ ÷ 100 pips = 2,00 $ par pip. Sur EUR/USD, un pip vaut 0,0001 $ par euro exposé.</p>
+          </div>
+          <p>Un stop peut s’exécuter à un prix moins favorable. Les frais et le spread modifient aussi le résultat. Le <strong>levier</strong> permet de prendre une position plus grande que la somme immobilisée (la marge), ce qui amplifie les pertes et les gains par rapport à cette somme. <a class="pg-inline" href="https://www.fsma.be/fr/cfd">Les risques expliqués par la FSMA</a></p>
+          <div class="pg-check" data-check>
+            <h4>À toi d’ajuster la position</h4><p>Si le stop passe de 50 à 100 pips, comment garder le même budget de perte théorique ?</p>
+            <div class="pg-options" role="group" aria-label="Réponses sur la taille de position">
+              <button type="button" data-feedback="Si tu doubles le nombre d’unités et la distance du stop, la perte théorique est multipliée par quatre.">Doubler la taille.</button>
+              <button type="button" data-feedback="Avec la même taille, chaque pip vaut autant qu’avant. Un stop deux fois plus éloigné double la perte théorique.">Garder la même taille.</button>
+              <button type="button" data-correct data-feedback="Oui. Deux fois plus de pips au stop, deux fois moins d’unités exposées. Le budget théorique reste le même.">Diviser la taille par deux.</button>
+            </div>
+            <p class="pg-feedback" aria-live="polite"></p>
+          </div>
+          <a class="pg-inline pg-more" href="#atelier-risk" data-workshop="risk">Approfondir avec le calculateur de risque</a>
+        </article>
+
+        <article class="pg-lesson" id="indicateurs">
+          <h3 tabindex="-1">Pose une question au graphique</h3>
+          <p>Un <strong>indicateur</strong> est calculé à partir des prix passés. Les indicateurs du cours répondent à des questions différentes. Commence par en observer un à la fois.</p>
+          <div class="pg-exercise">
+            <h4>Compare les outils du cours</h4>
+            <div class="pg-options pg-switch" role="group" aria-label="Indicateur à expliquer">
+              <button type="button" data-read-indicator="ma" aria-pressed="true">Moyenne mobile</button>
+              <button type="button" data-read-indicator="bb" aria-pressed="false">Bollinger</button>
+              <button type="button" data-read-indicator="rsi" aria-pressed="false">RSI</button>
+              <button type="button" data-read-indicator="macd" aria-pressed="false">MACD</button>
+              <button type="button" data-read-indicator="stoch" aria-pressed="false">Stochastique</button>
+            </div>
+            <div class="pg-plot"><canvas id="pg-indicator-chart" aria-hidden="true"></canvas></div>
+            <div id="pg-indicator-reading" aria-live="polite"><strong>Dans quel sens évolue le prix moyen ?</strong><p>Ici, la ligne pleine montre la moyenne des 20 dernières clôtures. Dans le plan A, une MM100 fait le même calcul sur 100 bougies. Plus la période est longue, plus la moyenne réagit lentement.</p></div>
+          </div>
+          <details class="pg-detail">
+            <summary>Qu’est-ce qu’une divergence ?</summary>
+            <p>On compare deux creux ou deux sommets correspondants du prix et de l’indicateur, par exemple le RSI. Si le prix fait un creux plus bas alors que le RSI fait un creux plus haut, la baisse perd peut-être de sa force. C’est une <strong>divergence haussière classique</strong>. Le cours montre aussi son miroir baissier et deux divergences dites <em>cachées</em>, étudiées comme indices de continuation. L’atelier les compare côte à côte.</p>
+          </details>
+          <div class="pg-check" data-check>
+            <h4>À toi d’interpréter l’indicateur</h4><p>Les bandes de Bollinger se rapprochent. Quelle information as-tu ?</p>
+            <div class="pg-options" role="group" aria-label="Réponses sur les bandes de Bollinger">
+              <button type="button" data-feedback="L’écartement des bandes renseigne sur la dispersion des prix récents. Il ne donne pas le sens de la prochaine variation.">La hausse est confirmée.</button>
+              <button type="button" data-correct data-feedback="Oui. Les prix récents sont moins dispersés autour de leur moyenne. Le sens du prochain mouvement reste inconnu.">Les prix récents sont moins dispersés.</button>
+              <button type="button" data-feedback="Le resserrement peut précéder un mouvement, mais sa durée et son amplitude restent inconnues.">Un grand mouvement est certain.</button>
+            </div>
+            <p class="pg-feedback" aria-live="polite"></p>
+          </div>
+          <a class="pg-inline pg-more" href="#atelier-indicators" data-workshop="indicators">Approfondir dans le laboratoire des indicateurs</a>
+        </article>
+
+        <article class="pg-lesson" id="figures">
+          <h3 tabindex="-1">Repère les zones où le prix hésite</h3>
+          <p>Une zone où le prix rebondit plusieurs fois est un <strong>support</strong>. Une zone où la hausse s’interrompt plusieurs fois est une <strong>résistance</strong>. Les figures chartistes sont des formes que l’on repère en reliant des creux et des sommets.</p>
+          <div class="pg-exercise">
+            <h4>Observe un triangle ascendant</h4>
+            <p>Les sommets butent vers 1,0840, tandis que les creux montent. Compare une clôture au-dessus de cette zone avec un passage bref suivi d’un retour sous la résistance.</p>
+            <div class="pg-options pg-switch" role="group" aria-label="Étape du triangle">
+              <button type="button" data-pattern-stage="form" aria-pressed="true">Formation</button>
+              <button type="button" data-pattern-stage="break" aria-pressed="false">Clôture au-dessus</button>
+              <button type="button" data-pattern-stage="false" aria-pressed="false">Fausse cassure</button>
+            </div>
+            <div class="pg-plot"><canvas id="pg-pattern-chart" aria-hidden="true"></canvas></div>
+            <p class="pg-readout" id="pg-pattern-reading" aria-live="polite">Le support monte et la résistance reste à plat. Le prix évolue encore à l’intérieur du triangle.</p>
+          </div>
+          <p>Dans les notes, on reporte la hauteur de la base du triangle depuis le point de cassure pour estimer un <strong>objectif théorique</strong>. L’atlas montre aussi les drapeaux, fanions, biseaux, la tasse avec anse, les doubles et triples sommets ou creux, et les épaules-tête-épaules.</p>
+          <div class="pg-check" data-check>
+            <h4>À toi de distinguer les deux cas</h4><p>Le prix passe au-dessus de la résistance, puis clôture en dessous. Quelle lecture est la plus cohérente ?</p>
+            <div class="pg-options" role="group" aria-label="Réponses sur la cassure">
+              <button type="button" data-correct data-feedback="Oui. Le prix a franchi la zone pendant la période, puis est revenu sous la résistance à la clôture.">Une tentative de cassure qui échoue.</button>
+              <button type="button" data-feedback="Pour parler ici de clôture au-dessus, il faudrait que le prix de fin de période reste au-dessus de la zone.">Une clôture au-dessus de la résistance.</button>
+            </div>
+            <p class="pg-feedback" aria-live="polite"></p>
+          </div>
+          <a class="pg-inline pg-more" href="#atelier-patterns" data-workshop="patterns">Explorer les douze figures dans l’atlas</a>
+        </article>
+
+        <article class="pg-lesson" id="plans">
+          <h3 tabindex="-1">Mets les décisions dans le bon ordre</h3>
+          <p>Un <strong>plan de trading</strong> donne des critères pour envisager une position, attendre ou abandonner l’idée. Voici les deux méthodes étudiées dans la formation, appliquées à des observations fictives.</p>
+          <div class="pg-exercise">
+            <h4>Deux méthodes, deux cas concrets</h4>
+            <details class="pg-detail" open>
+              <summary>Plan A · Moyenne mobile, MACD et Bollinger</summary>
+              <ol>
+                <li><strong>Direction en H4.</strong> La MM100 monte. Le plan étudie seulement un achat. Si elle est à plat, il attend.</li>
+                <li><strong>Correction et signal en H1.</strong> Le MACD est d’abord passé sous zéro. On attend ensuite un croisement haussier des lignes avec une bougie qui clôture au-dessus de la bande haute, ou un retour du MACD au-dessus de zéro accompagné d’une cassure haussière.</li>
+                <li><strong>Zones en H4.</strong> Repère les supports et résistances horizontaux et obliques. Affine en H1 si nécessaire.</li>
+                <li><strong>Sorties.</strong> Pour une entrée fictive à 1,0840, place l’invalidation à 1,0800, sous le dernier creux à 1,0805, et l’objectif près d’une résistance à 1,0920.</li>
+                <li><strong>Rapport gain visé / perte prévue.</strong> 80 pips visés pour 40 pips jusqu’au stop, soit 2 pour 1, le minimum du plan.</li>
+                <li><strong>Taille.</strong> Si le budget fictif est de 200 $, 40 pips au stop donnent 5 $ par pip, soit environ 50 000 EUR sur EUR/USD, hors frais et glissement.</li>
+                <li><strong>Décision.</strong> Vérifie le calendrier économique avant de valider le scénario. Si une annonce majeure est imminente, l’exercice invite à attendre.</li>
+              </ol>
+              <a class="pg-inline" href="#atelier-plans" data-workshop="plans">Manipuler la checklist du plan A</a>
+            </details>
+            <details class="pg-detail">
+              <summary>Plan B · Bollinger, stochastique et retracement</summary>
+              <p>Avec une tendance haussière en H4, trace les lignes de tendance, puis vérifie si le prix touche la bande basse en H4 et si le stochastique est en survente en H1. Le plan demande aussi un retour d’au moins <strong>38,2 %</strong> du dernier mouvement. Sur une hausse fictive de 100 pips, il faut donc une baisse d’au moins 38,2 pips depuis le sommet.</p>
+              <p>En tendance baissière, le raisonnement s’inverse. On observe la bande haute en H4, le surachat en H1 et un retour vers le haut d’au moins 38,2 % de la baisse précédente. Si la tendance est indécise ou s’il manque un critère, le plan attend.</p>
+              <a class="pg-inline" href="#atelier-plans-b" data-workshop="plans">Parcourir l’arbre du plan B</a>
+            </details>
+          </div>
+          <div class="pg-check" data-check>
+            <h4>À toi d’appliquer le filtre</h4><p>Dans le plan A, le MACD en H1 semble favorable, mais la MM100 en H4 est à plat. Que prévoit le plan ?</p>
+            <div class="pg-options" role="group" aria-label="Réponses sur le plan A">
+              <button type="button" data-feedback="Dans cette méthode, le contexte H4 vient d’abord. Le signal H1 sert à affiner le moment d’une idée déjà retenue.">Simuler l’achat sur le signal H1.</button>
+              <button type="button" data-correct data-feedback="Oui. Une MM100 à plat ne donne pas de direction selon les règles de ce plan. L’analyse s’arrête ici.">Attendre une direction en H4.</button>
+            </div>
+            <p class="pg-feedback" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <article class="pg-lesson" id="simulation">
+          <h3 tabindex="-1">Prends ta première décision en simulation</h3>
+          <p>Tu as repéré la direction, attendu un signal et calculé le risque. Fais maintenant le point avec les informations disponibles avant que la suite du scénario soit connue.</p>
+          <div class="pg-check pg-exercise" data-check>
+            <h4>EUR/USD · Dernière vérification du plan A</h4>
+            <ul class="pg-case">
+              <li><strong>H4 :</strong> la MM100 monte.</li>
+              <li><strong>H1 :</strong> après une correction, le MACD repasse au-dessus de zéro et le prix clôture au-dessus d’une résistance.</li>
+              <li><strong>Ratio :</strong> 80 pips visés pour 40 pips jusqu’au stop, soit 2 pour 1.</li>
+              <li><strong>Calendrier :</strong> une décision de banque centrale est annoncée dans dix minutes.</li>
+            </ul>
+            <p>Quelle décision respecte le scénario du cours ?</p>
+            <div class="pg-options" role="group" aria-label="Décision du scénario">
+              <button type="button" data-feedback="Le signal et le ratio conviennent, mais l’annonce peut accentuer les variations et élargir le spread. Relis la dernière condition du plan.">Simuler l’achat maintenant.</button>
+              <button type="button" data-feedback="La direction H4 du plan est haussière. Le calendrier pousse à suspendre la décision, sans changer le sens du plan.">Simuler une vente.</button>
+              <button type="button" data-correct data-feedback="Oui. Attendre respecte la condition liée au calendrier. Même si le cours monte ensuite, ta décision se juge avec les informations connues au moment du choix.">Attendre et réévaluer après l’annonce.</button>
+            </div>
+            <p class="pg-feedback" aria-live="polite"></p>
+          </div>
+          <p>Pour continuer, ouvre la Salle de marché et essaie de justifier chaque choix en une phrase. Les huit cas utilisent des prix fictifs et un compte simulé.</p>
+          <a class="pg-button pg-primary pg-more" href="#atelier-arena" data-workshop="arena">Ouvrir la Salle de marché</a>
+        </article>
+
+        <div class="pg-lesson-nav" hidden>
+          <button type="button" class="pg-button pg-secondary" id="pg-prev">Leçon précédente</button>
+          <button type="button" class="pg-button pg-primary" id="pg-next">Leçon suivante</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-glossary" id="lexique" aria-labelledby="pg-glossary-title">
+    <header class="pg-glossary-head">
+      <div><h2 id="pg-glossary-title">Lexique Forex</h2><p>Retrouve un terme rencontré dans une leçon ou un atelier.</p></div>
+      <div class="pg-search" hidden><label for="pg-search">Chercher un mot</label><input type="search" id="pg-search" placeholder="Ex. pip, H4, stop"></div>
+    </header>
+    <p id="pg-search-status" class="pg-search-status" aria-live="polite"></p>
+    <div class="pg-glossary-grid">
+      <details><summary>Forex et paire</summary><p>Forex vient de <em>foreign exchange</em>. Une paire comme EUR/USD indique combien de dollars il faut pour obtenir un euro.</p></details>
+      <details><summary>Pip</summary><p>Unité de mouvement du taux de change. Sur EUR/USD un pip vaut 0,0001. Sur les paires en yen comme USD/JPY, il vaut généralement 0,01.</p></details>
+      <details><summary>Spread, bid et ask</summary><p>Différence entre le prix d’achat pour le visiteur (<em>ask</em>) et son prix de vente (<em>bid</em>). Il fait partie des coûts d’une opération.</p></details>
+      <details><summary>Position longue et courte</summary><p>Dans les exercices, une position longue (<em>long</em>) profite d’une hausse et une position courte (<em>short</em>) d’une baisse, avant frais.</p></details>
+      <details><summary>Bougie ou chandelier</summary><p>Résumé du prix sur une période. Le corps relie ouverture et clôture. Les mèches montrent le plus haut et le plus bas.</p></details>
+      <details><summary>H1, H4 et unité de temps</summary><p>Durée représentée par une bougie. H1 correspond à une heure et H4 à quatre heures.</p></details>
+      <details><summary>Tendance, range et correction</summary><p>Une tendance est une direction d’ensemble. Un range est une oscillation entre deux zones. Une correction évolue temporairement à l’encontre de la tendance observée.</p></details>
+      <details><summary>Support, résistance et cassure</summary><p>Un support est une zone où des baisses se sont arrêtées. Une résistance est une zone où des hausses se sont arrêtées. Une cassure est un franchissement de zone. Le cours vérifie souvent le prix à la clôture.</p></details>
+      <details><summary>Stop loss (SL)</summary><p>Ordre conçu pour déclencher une sortie défavorable. Le prix réellement obtenu peut différer du seuil, notamment lors d’un mouvement brusque.</p></details>
+      <details><summary>Take profit (TP)</summary><p>Ordre conçu pour prendre un gain lorsque le prix atteint un objectif.</p></details>
+      <details><summary>Taille de position et lot</summary><p>Quantité de monnaie de base exposée. Un lot standard sur le Forex représente généralement 100 000 unités, soit 100 000 euros sur EUR/USD.</p></details>
+      <details><summary>Ratio rendement / risque (R:R)</summary><p>Gain visé divisé par la perte prévue. Un objectif à 80 pips et un stop à 40 pips donnent 2 pour 1 avant frais. Ce ratio mesure un rapport de distances, sans donner de probabilité.</p></details>
+      <details><summary>Effet de levier et marge</summary><p>Le levier permet d’exposer une somme supérieure à la marge immobilisée. Les variations du résultat sont amplifiées par rapport à cette marge.</p></details>
+      <details><summary>Moyenne mobile (MM, SMA)</summary><p>La moyenne mobile simple moyenne les dernières clôtures. Une MM100 utilise les 100 dernières bougies. Elle réagit avec un délai.</p></details>
+      <details><summary>Bandes de Bollinger (BB)</summary><p>Deux bandes entourent une moyenne mobile. Elles s’élargissent quand les prix deviennent plus dispersés. Un resserrement est souvent appelé <em>squeeze</em>.</p></details>
+      <details><summary>RSI, surachat et survente</summary><p>Le RSI résume la force des hausses et baisses récentes sur une échelle de 0 à 100. Les notes utilisent les repères 70 et 30. Un prix peut rester longtemps dans une zone extrême.</p></details>
+      <details><summary>MACD et ligne de signal</summary><p>Différence entre deux moyennes mobiles exponentielles. On la compare à sa version lissée, la ligne de signal, et au niveau zéro.</p></details>
+      <details><summary>Stochastique (20 / 80)</summary><p>Indicateur de 0 à 100 qui situe la clôture actuelle dans la fourchette récente des prix. Les seuils 20 et 80 servent de repères de survente et de surachat.</p></details>
+      <details><summary>Divergence</summary><p>Écart de direction entre deux creux ou sommets du prix et les points correspondants d’un indicateur. Elle invite à examiner le contexte.</p></details>
+      <details><summary>Retracement de Fibonacci</summary><p>Part d’un mouvement que le prix a effacée. Dans le plan B, le seuil étudié est 38,2 % du mouvement précédent.</p></details>
+      <details><summary>Calendrier économique</summary><p>Agenda des annonces susceptibles d’influencer les devises, comme les décisions de taux des banques centrales ou les statistiques d’inflation.</p></details>
+      <details><summary>Glissement de prix</summary><p>Différence entre le prix attendu d’un ordre et celui obtenu à son exécution.</p></details>
+    </div>
+  </section>
+  </div>
+
+
+  <section id="ateliers" class="pg-workshops" aria-labelledby="pg-workshop-title" hidden>
+    <aside class="pg-workshop-nav">
+      <h2 id="pg-workshop-title" tabindex="-1">Les ateliers</h2>
+      <div class="ps-tabs-wrapper" role="tablist" aria-label="Ateliers PipStudio">
+        <button type="button" class="ps-tab active" id="tab-indicators" role="tab" aria-selected="true" aria-controls="panel-indicators" tabindex="0">
+          <span class="ps-tab-text">Indicateurs</span><span class="ps-tab-caption">Graphiques et divergences</span>
+        </button>
+        <button type="button" class="ps-tab" id="tab-patterns" role="tab" aria-selected="false" aria-controls="panel-patterns" tabindex="-1">
+          <span class="ps-tab-text">Figures</span><span class="ps-tab-caption">Atlas et défi visuel</span>
+        </button>
+        <button type="button" class="ps-tab" id="tab-plans" role="tab" aria-selected="false" aria-controls="panel-plans" tabindex="-1">
+          <span class="ps-tab-text">Plans de trading</span><span class="ps-tab-caption">Checklist et arbre de décision</span>
+        </button>
+        <button type="button" class="ps-tab" id="tab-risk" role="tab" aria-selected="false" aria-controls="panel-risk" tabindex="-1">
+          <span class="ps-tab-text">Calculateur de risque</span><span class="ps-tab-caption">Taille de position et simulation</span>
+        </button>
+        <button type="button" class="ps-tab" id="tab-arena" role="tab" aria-selected="false" aria-controls="panel-arena" tabindex="-1">
+          <span class="ps-tab-text">Salle de marché</span><span class="ps-tab-caption">Huit scénarios fictifs</span>
+        </button>
+      </div>
+      <a class="pg-workshop-back" href="#cours" data-continue>Revenir à ma leçon</a>
+    </aside>
+    <div class="pg-workshop-content">
+
+  <!-- =========================================================================
+       PANEL 1 : LABORATOIRE DES INDICATEURS & DIVERGENCES
+       ========================================================================= -->
+  <section class="ps-panel active" id="panel-indicators" role="tabpanel" aria-labelledby="tab-indicators">
+    <div class="ps-container">
+
+      <div class="ps-section-head">
+        <div>
+          <h2 class="ps-heading">Indicateurs et divergences</h2>
+          <p class="ps-sub">Change de scénario et active un indicateur à la fois pour observer ce qu’il révèle sur les prix fictifs.</p>
+        </div>
+        <div class="ps-scenario-pills" role="group" aria-label="Scénarios de marché">
+          <button type="button" class="ps-pill active" data-ind-scene="uptrend">Tendance haussière</button>
+          <button type="button" class="ps-pill" data-ind-scene="squeeze">Squeeze Bollinger</button>
+          <button type="button" class="ps-pill" data-ind-scene="reversal">Surachat RSI &amp; MACD</button>
+          <button type="button" class="ps-pill" data-ind-scene="range">MM à plat (Neutre)</button>
+        </div>
+      </div>
+
+      <!-- Interactive Chart Workspace -->
+      <div class="ps-card ps-lab-card">
+        <!-- Toolbar -->
+        <div class="ps-lab-toolbar">
+          <div class="ps-lab-toggles">
+            <label class="ps-toggle-chip is-checked" id="chip-ma">
+              <input type="checkbox" id="toggle-ma" checked>
+              <span class="ps-swatch ps-swatch-ma"></span>
+              <span>Moyenne Mobile</span>
+            </label>
+            <div class="ps-mini-seg" id="ma-period-group" role="group" aria-label="Période de la moyenne mobile">
+              <button type="button" class="ps-mini-btn" data-ma="20">20</button>
+              <button type="button" class="ps-mini-btn" data-ma="50">50</button>
+              <button type="button" class="ps-mini-btn active" data-ma="100">100</button>
+              <button type="button" class="ps-mini-btn" data-ma="200">200</button>
+            </div>
+            <label class="ps-toggle-chip is-checked" id="chip-bb">
+              <input type="checkbox" id="toggle-bb" checked>
+              <span class="ps-swatch ps-swatch-bb"></span>
+              <span>Bandes de Bollinger (20, 2σ)</span>
+            </label>
+          </div>
+          <div class="ps-lab-subchart-switch" role="group" aria-label="Oscillateur du sous-graphique">
+            <span class="ps-micro-label">Oscillateur :</span>
+            <button type="button" class="ps-mini-btn active" data-osc="macd">MACD (12,26,9)</button>
+            <button type="button" class="ps-mini-btn" data-osc="rsi">RSI (14 · 30/70)</button>
+          </div>
+        </div>
+
+        <!-- Live Readout Bar -->
+        <div class="ps-readout-bar" id="ind-readout">
+          <span class="ps-readout-pill" id="ind-trend-pill">Tendance MM : Haussière ↗</span>
+          <span class="ps-readout-pill" id="ind-bb-pill">Volatilité BB : Normale</span>
+          <span class="ps-readout-pill" id="ind-osc-pill">MACD : Signal haussier</span>
+          <span class="ps-readout-hint">Survole ou touche le graphique pour inspecter chaque bougie</span>
+        </div>
+
+        <!-- Dual Canvas Chart -->
+        <div class="ps-canvas-wrap">
+          <canvas id="indicator-chart-canvas" aria-label="Graphique de chandeliers interactif avec indicateurs techniques"></canvas>
+        </div>
+
+        <!-- Contextual Takeaway Cards (4 key indicators from PDF) -->
+        <div class="ps-ind-cards-grid">
+          <article class="ps-ind-note">
+            <h3><span class="ps-swatch ps-swatch-ma"></span> Moyennes Mobiles (20, 50, 100, 200)</h3>
+            <p>Identifie la tendance dominante : cours <strong>au-dessus</strong> = tendance haussière, cours <strong>en dessous</strong> = tendance baissière. En H4, la <strong>MM100 à plat</strong> signifie zone neutre : on n'intervient pas.</p>
+          </article>
+          <article class="ps-ind-note">
+            <h3><span class="ps-swatch ps-swatch-bb"></span> Bandes de Bollinger</h3>
+            <p>Les bornes hautes et basses encadrent les prix selon la <strong>volatilité</strong> autour d'une médiane <strong>MM20</strong>. Quand les bandes se resserrent (<em>Squeeze</em>), un fort mouvement arrive — sans indiquer encore son sens.</p>
+          </article>
+          <article class="ps-ind-note">
+            <h3><span class="ps-swatch ps-swatch-rsi"></span> RSI (Relative Strength Index)</h3>
+            <p>Zones de <strong>surachat &gt; 70</strong> et de <strong>survente &lt; 30</strong>. Signal baissier dès qu'il repasse <strong>sous 70</strong> ; signal haussier dès qu'il repasse <strong>au-dessus de 30</strong>. Redoutable avec les divergences.</p>
+          </article>
+          <article class="ps-ind-note">
+            <h3><span class="ps-swatch ps-swatch-macd"></span> MACD</h3>
+            <p>À la fois <strong>oscillateur</strong> et <strong>outil de tendance</strong>. Croisement à la hausse de la ligne de signal = signal haussier ; croisement à la baisse = signal baissier. Très efficace pour repérer les corrections et divergences.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- PART B : LES 4 DIVERGENCES ANIMÉES -->
+      <div class="ps-card ps-div-card">
+        <div class="ps-div-header">
+          <div>
+            <h3 class="ps-subheading">Les quatre divergences</h3>
+            <p class="ps-sub">Une divergence apparaît quand les <strong>prix</strong> et l'<strong>indicateur</strong> (RSI ou MACD) partent dans deux directions opposées : le mouvement actuel s'essouffle ou prépare une relance.</p>
+          </div>
+          <div class="ps-div-tabs" role="group" aria-label="Choisir une divergence">
+            <button type="button" class="ps-pill active" data-div="bull-std">Haussière standard</button>
+            <button type="button" class="ps-pill" data-div="bull-hid">Haussière cachée</button>
+            <button type="button" class="ps-pill" data-div="bear-std">Baissière standard</button>
+            <button type="button" class="ps-pill" data-div="bear-hid">Baissière cachée</button>
+          </div>
+        </div>
+
+        <div class="ps-div-stage">
+          <div class="ps-div-canvas-wrap">
+            <canvas id="divergence-canvas" aria-label="Schéma animé de la divergence sélectionnée"></canvas>
+          </div>
+          <div class="ps-div-explain" id="div-explain-box">
+            <span class="ps-badge ps-badge-bull" id="div-type-badge">Retournement haussier</span>
+            <h4 id="div-title">Divergence haussière standard</h4>
+            <ul class="ps-check-list" id="div-bullets">
+              <li><strong>Sur les prix :</strong> creux de plus en plus bas (↘).</li>
+              <li><strong>Sur l'indicateur (RSI / MACD) :</strong> creux de plus en plus hauts (↗).</li>
+              <li><strong>Ce que ça raconte :</strong> la pression vendeuse perd de sa force — un retournement haussier se prépare.</li>
+            </ul>
+            <div class="ps-div-memo">
+              <strong>Astuce mémo :</strong> <em>Standard = Retournement</em> · <em>Cachée = Continuation de la tendance</em>.
+            </div>
+            <button type="button" class="ps-btn ps-btn-outline ps-btn-sm" id="div-replay-btn">Rejouer l'animation ↻</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 2 : ATLAS ANIMÉ DES 12 FIGURES CHARTISTES + DÉFI VISUEL
+       ========================================================================= -->
+  <section class="ps-panel" id="panel-patterns" role="tabpanel" aria-labelledby="tab-patterns" hidden>
+    <div class="ps-container">
+
+      <div class="ps-section-head">
+        <div>
+          <h2 class="ps-heading">Atlas des figures chartistes</h2>
+          <p class="ps-sub">Clique sur une figure pour la voir se dessiner, casser sa ligne clé et projeter automatiquement son <strong>objectif théorique</strong>.</p>
+        </div>
+        <div class="ps-patterns-top-actions">
+          <div class="ps-filter-pills" role="group" aria-label="Filtrer par famille de figures">
+            <button type="button" class="ps-pill active" data-pat-cat="all">Toutes (12)</button>
+            <button type="button" class="ps-pill" data-pat-cat="continuation">Continuation</button>
+            <button type="button" class="ps-pill" data-pat-cat="retournement">Retournement</button>
+            <button type="button" class="ps-pill" data-pat-cat="bilaterale">Bilatérale</button>
+          </div>
+          <button type="button" class="ps-btn ps-btn-primary ps-btn-sm" id="pattern-quiz-toggle-btn">
+            Mode Défi « Devine la figure ! »
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Pattern Interactive Stage -->
+      <div class="ps-card ps-pattern-studio" id="pattern-atlas-view">
+        <div class="ps-pattern-layout">
+          <!-- Left: Animated Pattern Canvas -->
+          <div class="ps-pattern-stage">
+            <div class="ps-pattern-stage-top">
+              <span class="ps-badge ps-badge-accent" id="pat-active-cat">Bilatérale</span>
+              <span class="ps-badge ps-badge-soft" id="pat-active-bias">Cassure haussière ou baissière</span>
+              <button type="button" class="ps-btn ps-btn-outline ps-btn-sm" id="pat-replay-btn">Rejouer ↻</button>
+            </div>
+            <div class="ps-pattern-canvas-wrap">
+              <canvas id="pattern-canvas" aria-label="Animation de la figure chartiste"></canvas>
+            </div>
+            <div class="ps-pattern-target-banner" id="pat-target-banner">
+              <strong>Objectif théorique :</strong> <span id="pat-target-text">La taille de la base reportée à la cassure.</span>
+            </div>
+          </div>
+
+          <!-- Right: Pattern Info & Selector -->
+          <div class="ps-pattern-details">
+            <h3 class="ps-subheading" id="pat-title">Triangle symétrique</h3>
+            <p class="ps-pattern-desc" id="pat-desc">Les sommets sont de plus en plus bas et les creux de plus en plus hauts : la volatilité se comprime entre deux obliques convergentes jusqu'à l'explosion.</p>
+
+            <div class="ps-pattern-rules" id="pat-rules">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="ps-pattern-nav">
+              <button type="button" class="ps-btn ps-btn-outline ps-btn-sm" id="pat-prev-btn">← Précédente</button>
+              <span class="ps-pattern-idx" id="pat-counter">1 / 12</span>
+              <button type="button" class="ps-btn ps-btn-outline ps-btn-sm" id="pat-next-btn">Suivante →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnail Grid of All 12 Patterns -->
+        <div class="ps-patterns-grid" id="patterns-selector-grid" role="list" aria-label="Catalogue des 12 figures chartistes">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Pattern Visual Quiz View (hidden by default) -->
+      <div class="ps-card ps-pat-quiz-card" id="pattern-quiz-view" hidden>
+        <div class="ps-pat-quiz-top">
+          <div>
+            <span class="ps-badge ps-badge-accent">Défi Visuel Chartiste</span>
+            <h3 class="ps-subheading">Reconnais la figure avant la cassure !</h3>
+          </div>
+          <div class="ps-pat-quiz-score">
+            Score : <strong id="pat-quiz-score">0</strong> / <strong id="pat-quiz-total">0</strong>
+            <button type="button" class="ps-btn ps-btn-ghost ps-btn-sm" id="pat-quiz-exit-btn">← Retour à l'Atlas</button>
+          </div>
+        </div>
+        <div class="ps-pattern-canvas-wrap ps-pattern-quiz-canvas">
+          <canvas id="pattern-quiz-canvas" aria-label="Figure chartiste mystère à identifier"></canvas>
+        </div>
+        <div class="ps-pat-quiz-options" id="pat-quiz-options"></div>
+        <div class="ps-pat-quiz-feedback" id="pat-quiz-feedback" hidden></div>
+        <div class="ps-pat-quiz-next-wrap">
+          <button type="button" class="ps-btn ps-btn-primary" id="pat-quiz-next-btn" hidden>Figure suivante ➔</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 3 : LES 2 PLANS DE TRADING INTERACTIFS (7 ÉTAPES + ARBRE)
+       ========================================================================= -->
+  <section class="ps-panel" id="panel-plans" role="tabpanel" aria-labelledby="tab-plans" hidden>
+    <div class="ps-container">
+
+      <div class="ps-section-head">
+        <div>
+          <h2 class="ps-heading">Les deux plans de trading</h2>
+          <p class="ps-sub">Teste les règles des deux méthodes étudiées dans la formation sur des situations fictives. Les verdicts indiquent si les critères de chaque méthode sont réunis.</p>
+        </div>
+        <div class="ps-filter-pills" role="group" aria-label="Choisir le plan de trading">
+          <button type="button" class="ps-pill active" data-plan-tab="plan-a">Plan A · 7 Étapes (MM100 + MACD/BB)</button>
+          <button type="button" class="ps-pill" data-plan-tab="plan-b">Plan B · Arbre (BB H4 + Stoch + Fibo 38,2 %)</button>
+        </div>
+      </div>
+
+      <!-- PLAN A : 7 ÉTAPES INTERACTIVES -->
+      <div class="ps-plan-pane" id="plan-a-pane">
+        <div class="ps-plan-grid">
+          <div class="ps-steps-col">
+
+            <!-- Étape 1 -->
+            <div class="ps-step-card" id="plan-step-1">
+              <div class="ps-step-head">
+                <span class="ps-step-num">1</span>
+                <div>
+                  <h3>Définir l'inclinaison de la MM100 en H4</h3>
+                  <p>Joue uniquement la tendance dominante. Si la MM100 est à plat, on ne tente rien.</p>
+                </div>
+                <span class="ps-step-status" id="st-badge-1">À choisir</span>
+              </div>
+              <div class="ps-step-choices" role="group" aria-label="Inclinaison MM100 en H4">
+                <button type="button" class="ps-choice-btn" data-p1="up">↗ MM100 haussière (Achats seuls)</button>
+                <button type="button" class="ps-choice-btn" data-p1="down">↘ MM100 baissière (Ventes seules)</button>
+                <button type="button" class="ps-choice-btn" data-p1="flat">→ MM100 à plat (Neutre)</button>
+              </div>
+            </div>
+
+            <!-- Étape 2 -->
+            <div class="ps-step-card" id="plan-step-2">
+              <div class="ps-step-head">
+                <span class="ps-step-num">2</span>
+                <div>
+                  <h3>Trouver un signal MACD / BB en H1</h3>
+                  <p>D'abord une correction (MACD en zone inverse de la tendance H4), puis un des 2 signaux :</p>
+                </div>
+                <span class="ps-step-status" id="st-badge-2">En attente</span>
+              </div>
+              <div class="ps-step-choices" role="group" aria-label="Signal technique H1">
+                <button type="button" class="ps-choice-btn" data-p2="sig-a">Signal A : Croisement MACD + clôture bougie hors BB</button>
+                <button type="button" class="ps-choice-btn" data-p2="sig-b">Signal B : Retour MACD sens tendance + cassure S/R</button>
+                <button type="button" class="ps-choice-btn" data-p2="none">Pas encore de signal / pas de correction</button>
+              </div>
+            </div>
+
+            <!-- Étape 3 & 4 -->
+            <div class="ps-step-card" id="plan-step-34">
+              <div class="ps-step-head">
+                <span class="ps-step-num">3-4</span>
+                <div>
+                  <h3>Tracer les S/R majeurs (H4) &amp; fixer SL / TP</h3>
+                  <p>Obliques de tendance + niveaux horizontaux. SL sous/sur dernier creux/sommet, TP sur prochain S/R.</p>
+                </div>
+                <span class="ps-step-status" id="st-badge-34">À vérifier</span>
+              </div>
+              <div class="ps-step-checks">
+                <label class="ps-check-row">
+                  <input type="checkbox" id="chk-sr-lines">
+                  <span>Obliques de tendance &amp; supports/résistances horizontaux tracés en H4</span>
+                </label>
+                <label class="ps-check-row">
+                  <input type="checkbox" id="chk-sl-tp">
+                  <span>Stop Loss (invalidation) et Take Profit (objectif) placés sur des niveaux chartistes cohérents</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Étape 5 & 6 -->
+            <div class="ps-step-card" id="plan-step-56">
+              <div class="ps-step-head">
+                <span class="ps-step-num">5-6</span>
+                <div>
+                  <h3>Analyser le ratio R:R (≥ 2:1) &amp; Risque (≤ 2 %)</h3>
+                  <p>Le gain visé doit valoir au moins deux fois la perte prévue dans le plan A. Le budget de perte de cet exercice est limité à 2 % du compte fictif.</p>
+                </div>
+                <span class="ps-step-status" id="st-badge-56">À vérifier</span>
+              </div>
+              <div class="ps-plan-mini-inputs">
+                <div class="ps-mini-field">
+                  <label for="plan-sl-pips">Stop Loss (pips)</label>
+                  <input type="number" id="plan-sl-pips" class="ps-input" value="40" min="5" max="500">
+                </div>
+                <div class="ps-mini-field">
+                  <label for="plan-tp-pips">Take Profit (pips)</label>
+                  <input type="number" id="plan-tp-pips" class="ps-input" value="90" min="5" max="1500">
+                </div>
+                <div class="ps-mini-field">
+                  <label for="plan-risk-pct">Risque capital (%)</label>
+                  <input type="number" id="plan-risk-pct" class="ps-input" value="2" min="0.2" max="10" step="0.1">
+                </div>
+              </div>
+            </div>
+
+            <!-- Étape 7 -->
+            <div class="ps-step-card" id="plan-step-7">
+              <div class="ps-step-head">
+                <span class="ps-step-num">7</span>
+                <div>
+                  <h3>Vérification finale &amp; Calendrier économique</h3>
+                  <p>Dernier rempart avant d'ouvrir la position : éviter les tempêtes d'annonces macroéconomiques.</p>
+                </div>
+                <span class="ps-step-status" id="st-badge-7">Obligatoire</span>
+              </div>
+              <div class="ps-step-checks">
+                <label class="ps-check-row">
+                  <input type="checkbox" id="chk-eco-cal">
+                  <span>J'ai vérifié le calendrier économique du jour (aucune annonce majeure imminente)</span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sticky Verdict Panel -->
+          <aside class="ps-verdict-panel" id="plan-verdict-panel">
+            <div class="ps-verdict-light" id="plan-verdict-light">EN ATTENTE</div>
+            <h3 class="ps-verdict-title" id="plan-verdict-title">Déroule les 7 étapes du plan</h3>
+            <p class="ps-verdict-msg" id="plan-verdict-msg">Commence par l'étape 1 : quelle est l'inclinaison de la moyenne mobile 100 en H4 ?</p>
+
+            <div class="ps-verdict-metrics">
+              <div class="ps-vm-item">
+                <span>Direction autorisée</span>
+                <strong id="vm-dir">—</strong>
+              </div>
+              <div class="ps-vm-item">
+                <span>Ratio R:R calculé</span>
+                <strong id="vm-rr">2.25 : 1</strong>
+              </div>
+              <div class="ps-vm-item">
+                <span>Risque engagé</span>
+                <strong id="vm-risk">2.0 %</strong>
+              </div>
+              <div class="ps-vm-item">
+                <span>Étapes validées</span>
+                <strong id="vm-progress">0 / 7</strong>
+              </div>
+            </div>
+
+            <div class="ps-verdict-actions">
+              <button type="button" class="ps-btn ps-btn-outline ps-btn-sm" id="plan-reset-btn">Réinitialiser la checklist</button>
+              <button type="button" class="ps-btn ps-btn-ghost ps-btn-sm" id="plan-to-calc-btn">Ajuster les lots →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- PLAN B : ARBRE DE DÉCISION INTERACTIF (BOLLINGER H4 + STOCHASTIQUE H1 + FIBO 38,2 %) -->
+      <div class="ps-plan-pane" id="plan-b-pane" hidden>
+        <div class="ps-card ps-tree-card">
+          <div class="ps-tree-header">
+            <div>
+              <span class="ps-badge ps-badge-accent">Plan B · Arbre de Décision Multi-Timeframe</span>
+              <h3 class="ps-subheading">Bollinger H4 + Stochastique H1 + Fibonacci 38,2 %</h3>
+              <p class="ps-sub">Clique sur tes réponses étape par étape pour parcourir l'arbre logique jusqu'à la décision finale.</p>
+            </div>
+            <button type="button" class="ps-btn ps-btn-outline ps-btn-sm" id="tree-reset-btn">Recommencer l'arbre ↻</button>
+          </div>
+
+          <!-- Interactive Flowchart Visual Breadcrumb -->
+          <div class="ps-tree-trail" id="tree-trail"></div>
+
+          <!-- Active Node Card -->
+          <div class="ps-tree-stage" id="tree-stage">
+            <!-- Dynamically rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 4 : COCKPIT MONEY MANAGEMENT & SIMULATEUR D'ESPÉRANCE
+       ========================================================================= -->
+
+  <section class="ps-panel" id="panel-risk" role="tabpanel" aria-labelledby="tab-risk" hidden>
+    <div class="ps-container">
+      <header class="ps-risk-intro">
+        <div>
+          <h2>Calculateur de risque</h2>
+          <p>Choisis ton budget de perte et la distance du stop. PipStudio calcule le nombre d’unités à exposer sur ton compte fictif.</p>
+        </div>
+        <button type="button" class="pg-button pg-secondary" id="load-course-example-btn">Reprendre l’exemple du cours</button>
+      </header>
+
+      <div class="ps-risk-grid">
+        <section class="ps-risk-card ps-calc-inputs-card" aria-labelledby="calc-inputs-title">
+          <h3 id="calc-inputs-title">Réglages</h3>
+          <div class="ps-form-row-2">
+            <div class="ps-field">
+              <label for="calc-capital">Capital du compte ($)</label>
+              <input type="number" id="calc-capital" class="ps-input" value="10000" min="100" max="10000000" step="100">
+            </div>
+            <div class="ps-field">
+              <label for="calc-pair">Paire de devises</label>
+              <select id="calc-pair" class="ps-input">
+                <option value="EURUSD" data-pipval="10">EUR / USD</option>
+                <option value="GBPUSD" data-pipval="10">GBP / USD</option>
+                <option value="AUDUSD" data-pipval="10">AUD / USD</option>
+                <option value="USDJPY" data-pipval="6.7">USD / JPY</option>
+                <option value="USDCHF" data-pipval="11.2">USD / CHF</option>
+              </select>
+              <p id="calc-pip-hint">10 $ par pip pour un lot</p>
+            </div>
+          </div>
+          <div class="ps-slider-field">
+            <div class="ps-slider-head">
+              <label for="calc-risk-slider">Budget de perte</label>
+              <output id="calc-risk-val" for="calc-risk-slider">2 %</output>
+            </div>
+            <input type="range" id="calc-risk-slider" min="0.5" max="5" step="0.25" value="2">
+            <div class="ps-slider-scale"><span>0,5 %</span><span>Repère du cours · 2 %</span><span>5 %</span></div>
+          </div>
+          <div class="ps-slider-field">
+            <div class="ps-slider-head">
+              <label for="calc-sl-slider">Distance du stop</label>
+              <output id="calc-sl-val" for="calc-sl-slider">100 pips</output>
+            </div>
+            <input type="range" id="calc-sl-slider" min="10" max="200" step="5" value="100">
+          </div>
+          <div class="ps-slider-field">
+            <div class="ps-slider-head">
+              <label for="calc-tp-slider">Distance de l’objectif</label>
+              <output id="calc-tp-val" for="calc-tp-slider">200 pips</output>
+            </div>
+            <input type="range" id="calc-tp-slider" min="10" max="450" step="5" value="200">
+          </div>
+        </section>
+
+        <section class="ps-risk-card ps-calc-results-card" aria-labelledby="calc-result-title">
+          <div class="ps-calc-big-result">
+            <h3 id="calc-result-title">Taille de position théorique</h3>
+            <strong class="ps-big-lots" id="res-lots">0,20 lot</strong>
+            <p class="ps-big-units" id="res-units">20 000 unités · 2,00 $ par pip</p>
+          </div>
+          <div class="ps-rr-visual">
+            <div class="ps-rr-heading"><span>Gain visé / perte prévue</span><strong id="res-rr-ratio">2 : 1</strong></div>
+            <div class="ps-rr-track" aria-hidden="true">
+              <div class="ps-rr-loss-bar" id="rr-loss-bar" style="width: 33.33%"></div>
+              <div class="ps-rr-win-bar" id="rr-win-bar" style="width: 66.67%"></div>
+            </div>
+            <dl class="ps-rr-bar-labels">
+              <div><dt>Perte au stop</dt><dd id="res-risk-amt">−200 $</dd></div>
+              <div><dt>Gain à l’objectif</dt><dd id="res-reward-amt">+400 $</dd></div>
+            </dl>
+          </div>
+          <p class="ps-calc-status-banner" id="calc-status-banner" role="status">Conforme aux repères du plan A</p>
+          <details class="ps-formula-box">
+            <summary>Voir le détail du calcul</summary>
+            <p id="res-formula-box">2 % de 10 000 $ = 200 $. Divisés par 100 pips, cela donne 2,00 $ par pip.</p>
+          </details>
+          <p class="ps-risk-footnote">Montants estimés hors frais et glissement.</p>
+        </section>
+      </div>
+
+      <section class="ps-risk-card ps-mc-card" aria-labelledby="mc-title">
+        <header class="ps-mc-head">
+          <div>
+            <h3 id="mc-title">Simuler 30 opérations</h3>
+            <p>Compare l’espérance théorique à une trajectoire tirée au hasard à partir de 10 000 $.</p>
+          </div>
+          <button type="button" class="pg-button pg-primary" id="mc-run-btn">Relancer le tirage</button>
+        </header>
+
+        <div class="ps-mc-grid">
+          <div class="ps-mc-controls" role="group" aria-label="Hypothèses de simulation">
+            <h4>Hypothèses</h4>
+            <div class="ps-mc-control-item ps-slider-field">
+              <div class="ps-slider-head"><label for="mc-winrate">Taux de réussite</label><output id="mc-winrate-val" for="mc-winrate">45 %</output></div>
+              <input type="range" id="mc-winrate" min="25" max="75" step="5" value="45">
+            </div>
+            <div class="ps-mc-control-item ps-slider-field">
+              <div class="ps-slider-head"><label for="mc-rr">Gain visé / perte</label><output id="mc-rr-val" for="mc-rr">2 : 1</output></div>
+              <input type="range" id="mc-rr" min="1" max="3.5" step="0.5" value="2">
+            </div>
+            <div class="ps-mc-control-item ps-slider-field">
+              <div class="ps-slider-head"><label for="mc-risk">Risque par opération</label><output id="mc-risk-val" for="mc-risk">2 %</output></div>
+              <input type="range" id="mc-risk" min="0.5" max="5" step="0.5" value="2">
+            </div>
+          </div>
+          <figure class="ps-mc-figure">
+            <figcaption><strong>Capital simulé</strong><span>Capital initial · 10 000 $</span></figcaption>
+            <div class="ps-mc-canvas-wrap">
+              <canvas id="mc-equity-canvas" role="img" aria-label="Évolution du capital simulé sur 30 opérations"></canvas>
+            </div>
+          </figure>
+        </div>
+        <dl class="ps-mc-stats" id="mc-stats-row">
+          <div class="ps-mc-stat"><dt>Capital final</dt><dd id="mc-final-cap">—</dd></div>
+          <div class="ps-mc-stat"><dt>Espérance par opération</dt><dd id="mc-exp">—</dd></div>
+          <div class="ps-mc-stat"><dt>Gains / pertes</dt><dd id="mc-wl">—</dd></div>
+          <div class="ps-mc-stat"><dt>Baisse maximale</dt><dd id="mc-dd">—</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 5 : SALLE DE MARCHÉ — JEU DE DÉCISION GAMIFIÉ
+       ========================================================================= -->
+  <section class="ps-panel" id="panel-arena" role="tabpanel" aria-labelledby="tab-arena" hidden>
+    <div class="ps-container">
+
+      <div class="ps-section-head">
+        <div>
+          <h2 class="ps-heading">Salle de marché</h2>
+          <p class="ps-sub">Observe huit situations fictives et décide si le plan indique d’acheter, de vendre ou d’attendre.</p>
+        </div>
+        <button type="button" class="ps-btn ps-btn-outline ps-btn-sm" id="arena-restart-btn">Nouvelle session ↻</button>
+      </div>
+
+      <!-- Arena HUD -->
+      <div class="ps-arena-hud">
+        <div class="ps-hud-box">
+          <span>Scénario</span>
+          <strong id="arena-step-num">1 / 8</strong>
+        </div>
+        <div class="ps-hud-box">
+          <span>Capital virtuel</span>
+          <strong id="arena-capital">10 000 $</strong>
+        </div>
+        <div class="ps-hud-box">
+          <span>Bonnes décisions</span>
+          <strong id="arena-score">0 / 0</strong>
+        </div>
+        <div class="ps-hud-box">
+          <span>Série</span>
+          <strong id="arena-streak">0</strong>
+        </div>
+      </div>
+
+      <!-- Active Trading Scenario Card -->
+      <div class="ps-card ps-arena-card" id="arena-play-card">
+        <div class="ps-arena-meta-bar">
+          <div class="ps-arena-pair-group">
+            <span class="ps-badge ps-badge-accent" id="arena-pair-badge">EUR / USD</span>
+            <span class="ps-badge ps-badge-soft" id="arena-plan-badge">Plan A · MM100 + MACD/BB</span>
+          </div>
+          <div class="ps-arena-eco-badge" id="arena-eco-badge">
+            Calendrier éco : Calme
+          </div>
+        </div>
+
+        <!-- Telemetry Strip (H4 Context + H1 Signal + Proposed SL/TP) -->
+        <div class="ps-arena-brief-grid" id="arena-brief-grid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Candlestick Arena Canvas -->
+        <div class="ps-arena-canvas-wrap">
+          <canvas id="arena-canvas" aria-label="Graphique de marché du scénario en cours"></canvas>
+        </div>
+
+        <!-- 3 Decision Buttons -->
+        <div class="ps-arena-actions" id="arena-decision-btns">
+          <button type="button" class="ps-btn ps-btn-buy" data-decision="buy">
+            <span class="ps-dec-icon">↗</span> Acheter (Long)
+          </button>
+          <button type="button" class="ps-btn ps-btn-wait" data-decision="wait">
+            <span class="ps-dec-icon">⏸</span> Attendre / Ne rien faire
+          </button>
+          <button type="button" class="ps-btn ps-btn-sell" data-decision="sell">
+            <span class="ps-dec-icon">↘</span> Vendre (Short)
+          </button>
+        </div>
+
+        <!-- Debriefing Banner (revealed after decision) -->
+        <div class="ps-arena-debrief" id="arena-debrief" hidden>
+          <div class="ps-debrief-head">
+            <h3 id="arena-debrief-title">Excellente décision !</h3>
+            <span class="ps-debrief-pnl" id="arena-debrief-pnl">+480 $</span>
+          </div>
+          <p id="arena-debrief-text"></p>
+          <ul class="ps-check-list" id="arena-debrief-points"></ul>
+          <div class="ps-debrief-cta">
+            <button type="button" class="ps-btn ps-btn-primary" id="arena-next-btn">Scénario suivant ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Arena Results Card -->
+      <div class="ps-card ps-arena-results" id="arena-results-card" hidden>
+        <span class="ps-badge ps-badge-gold">Session terminée</span>
+        <h2 class="ps-heading" id="arena-final-rank">Stratège Discipliné</h2>
+        <p class="ps-arena-final-stats" id="arena-final-stats">Capital final : 11 800 $ · 7 / 8 bonnes décisions</p>
+        <p class="ps-sub" id="arena-final-msg">Tu as su combiner discipline du plan, gestion du risque et patience devant les pièges du marché.</p>
+        <div class="ps-arena-results-actions">
+          <button type="button" class="ps-btn ps-btn-primary" id="arena-play-again-btn">Rejouer les 8 scénarios ↻</button>
+          <button type="button" class="ps-btn ps-btn-outline" id="arena-to-plans-btn">Revoir les Plans de Trading</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+    </div>
+  </section>
+
+  <!-- Toast Notifications -->
+  <div id="ps-toast-container" class="ps-toast-container" aria-live="polite"></div>
+
+</main>
+
+<!-- Footer -->
+<footer class="ps-footer">
+  <div class="ps-footer-inner">
+    <div class="ps-footer-brand">
+      <span><strong>PipStudio</strong> — Parcours interactif pour découvrir le Forex</span>
+    </div>
+    <div class="ps-footer-copy">
+      D’après mes notes de formation sur les indicateurs, les figures chartistes et deux plans de trading. Conçu par <a href="./index.html">Benjamin Minko</a>.
+    </div>
+    <div class="ps-footer-links">
+      <a href="./index.html#projets">Tous les projets</a>
+      <a href="./rubriques/sciences-actuarielles.html">Sciences actuarielles</a>
+      <a href="./index.html#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="./pipstudio.js?v=5" defer></script>
+</body>
+</html>

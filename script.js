@@ -20,6 +20,16 @@ setMenu(false);
 menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
 mobile.addEventListener('change', () => setMenu(false));
 navigation.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+
+function markCurrentSection() {
+  navigation.querySelectorAll('a').forEach(link => {
+    const current = document.body.dataset.rubrique ? link.hash === '#projets' : link.hash === location.hash;
+    if (current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+markCurrentSection();
+window.addEventListener('hashchange', markCurrentSection);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && mobile.matches && menuButton.getAttribute('aria-expanded') === 'true') {
     setMenu(false);
@@ -135,14 +145,39 @@ function escapeHTML(str) {
   }[tag] || tag));
 }
 
+// --- Applications mises en pause ("En chantier") ---
+const PAUSED_APP_IDS = new Set([
+  '7f1a6c80-4521-4f30-80a9-1c9f4d71e21b', // Rythme — Architecture de la Semaine
+  'a2c7e3f1-8b4d-4e9a-b1f6-d5a8c3e7f2b9', // Lectio — Synthétiseur Intelligent
+  'c4e1a8b2-5f3d-4c7e-9a6b-8d1e2f3a4b5c'  // Verbum — Mémorisation des Écritures
+]);
+const PAUSED_APP_URLS = new Set(['/planificateur.html', '/lectio.html', '/verbum.html']);
+
+function isPausedProject(p) {
+  if (!p) return false;
+  if (p.paused === true) return true;
+  if (p.id && PAUSED_APP_IDS.has(p.id)) return true;
+  for (const k of ['site', 'demo']) {
+    const u = (p[k] || '').trim();
+    if (!u) continue;
+    const norm = '/' + u.replace(/^\.?\//, '');
+    if (PAUSED_APP_URLS.has(u) || PAUSED_APP_URLS.has(norm)) return true;
+  }
+  return false;
+}
+
 function renderCard(p, n, total) {
   const e = k => escapeHTML(p[k] || '');
   const ptype = p.type || (p.category === 'Lectures' ? 'lecture' : p.category === 'Foi' ? 'foi' : 'projet');
+  const paused = isPausedProject(p);
   let imageHTML = '';
 
   if (p.image) {
     const alt = escapeHTML(p.imageAlt || p.imagealt || p.title || '');
-    imageHTML = `<img class="project-image" src="${e('image')}" alt="${alt}" loading="lazy" width="800" height="500">`;
+    const bundled = p.image.match(/^https:\/\/yvrtpioalszmefypdfsy\.supabase\.co\/storage\/v1\/object\/public\/portfolio-media\/(rythme-planner|lectio-hero|verbum-hero)\.jpg$/);
+    const localImage = bundled ? `uploads/${bundled[1]}.jpg` : p.image;
+    const imageUrl = document.body.dataset.rubrique && localImage.startsWith('uploads/') ? '../' + localImage : localImage;
+    imageHTML = `<img class="project-image" src="${escapeHTML(imageUrl)}" alt="${alt}" loading="lazy" width="800" height="500">`;
   } else if (ptype === 'lecture') {
     const book = e('bookTitle') || e('booktitle') || e('title');
     const author = e('author') || 'Lecture';
@@ -161,13 +196,13 @@ function renderCard(p, n, total) {
   let detailsLabel = 'Dans les coulisses';
 
   if (ptype === 'lecture') {
-    metaLabel = `${String(n).padStart(2, '0')} — Lecture`;
+    metaLabel = 'Lecture';
     metaSub = e('author') || 'Partage';
     if (p.quote) bodyExtra += `<blockquote class="reading-quote">« ${e('quote')} »</blockquote>`;
     if (p.document) bodyExtra += `<div class="project-links"><button type="button" class="project-doc-btn" data-doc="${e('document')}" data-doc-title="${e('title')}">Lire la note de lecture ↗</button></div>`;
     detailsLabel = 'Note de lecture & réflexions';
   } else if (ptype === 'foi') {
-    metaLabel = `${String(n).padStart(2, '0')} — Foi & Bible`;
+    metaLabel = 'Foi & Bible';
     const refVal = p.bibleRef || p.bibleref || '';
     metaSub = escapeHTML(refVal) || 'Partage';
     const verseVal = p.verseText || p.versetext || '';
@@ -178,31 +213,37 @@ function renderCard(p, n, total) {
     if (p.document) bodyExtra += `<div class="project-links"><button type="button" class="project-doc-btn" data-doc="${e('document')}" data-doc-title="${e('title')}">Lire le partage ↗</button></div>`;
     detailsLabel = 'Méditation & partage';
   } else {
-    metaLabel = `${String(n).padStart(2, '0')} — ${e('category')}`;
+    metaLabel = e('category');
     metaSub = e('technologies');
     const links = [];
-    const siteUrl = (p.site || '').trim();
-    const demoUrl = (p.demo || '').trim();
-    const githubUrl = (p.github || '').trim();
-
-    const isInternal = (url) => url.startsWith('/') || url.startsWith('./') || (url.endsWith('.html') && !url.startsWith('http://') && !url.startsWith('https://')) || url.includes('benjaminminko.com');
-
-    const actionLinks = [];
-    if (siteUrl && demoUrl && siteUrl === demoUrl) {
-      actionLinks.push({ url: siteUrl, label: 'Essayer l’application' });
+    if (paused) {
+      links.push('<span class="project-paused-notice" role="status" aria-disabled="true"><span class="paused-dot" aria-hidden="true"></span>En chantier · Application temporairement inaccessible</span>');
     } else {
-      if (siteUrl) actionLinks.push({ url: siteUrl, label: 'Voir le site' });
-      if (demoUrl) actionLinks.push({ url: demoUrl, label: 'Essayer la démo' });
-    }
-    if (githubUrl) actionLinks.push({ url: githubUrl, label: 'Code source' });
+      const siteUrl = (p.site || '').trim();
+      const demoUrl = (p.demo || '').trim();
+      const githubUrl = (p.github || '').trim();
 
-    for (const item of actionLinks) {
-      const eUrl = escapeHTML(item.url);
-      const eLabel = escapeHTML(item.label);
-      if (isInternal(item.url)) {
-        links.push(`<a href="${eUrl}">${eLabel} <span aria-hidden="true">→</span></a>`);
+      const isInternal = (url) => url.startsWith('/') || url.startsWith('./') || (url.endsWith('.html') && !url.startsWith('http://') && !url.startsWith('https://')) || url.includes('benjaminminko.com');
+
+      const actionLinks = [];
+      if (siteUrl && demoUrl && siteUrl === demoUrl) {
+        actionLinks.push({ url: siteUrl, label: 'Essayer l’application' });
       } else {
-        links.push(`<a href="${eUrl}" target="_blank" rel="noopener noreferrer">${eLabel} ↗<span class="sr-only"> (nouvel onglet)</span></a>`);
+        if (siteUrl) actionLinks.push({ url: siteUrl, label: 'Voir le site' });
+        if (demoUrl) actionLinks.push({ url: demoUrl, label: 'Essayer la démo' });
+      }
+      if (githubUrl) actionLinks.push({ url: githubUrl, label: 'Code source' });
+
+      for (const item of actionLinks) {
+        const prefix = document.body.dataset.rubrique ? '..' : '.';
+        const url = item.url.startsWith('/') && !item.url.startsWith('//') && item.url.endsWith('.html') ? prefix + item.url : item.url;
+        const eUrl = escapeHTML(url);
+        const eLabel = escapeHTML(item.label);
+        if (isInternal(item.url)) {
+          links.push(`<a href="${eUrl}">${eLabel} <span aria-hidden="true">→</span></a>`);
+        } else {
+          links.push(`<a href="${eUrl}" target="_blank" rel="noopener noreferrer">${eLabel} ↗<span class="sr-only"> (nouvel onglet)</span></a>`);
+        }
       }
     }
 
@@ -211,10 +252,19 @@ function renderCard(p, n, total) {
   }
 
   const details = p.details ? `<details><summary>${detailsLabel} <span aria-hidden="true">+</span></summary><div class="detail-body">${e('details')}</div></details>` : '';
-  const body = `<div class="project-meta"><span>${metaLabel}</span><span>${metaSub}</span></div><h3>${e('title')}</h3><p>${e('description')}</p>${bodyExtra}${details}`;
+  let description = p.description || '';
+  let overview = '';
+  const split = description.indexOf('\n\n');
+  if (split !== -1 && description.length > 380) {
+    const rest = escapeHTML(description.slice(split + 2));
+    description = description.slice(0, split);
+    overview = `<details class="project-overview"><summary>Lire la présentation complète <span aria-hidden="true">+</span></summary><div class="detail-body">${rest}</div></details>`;
+  }
+  const pausedBadge = paused ? '<span class="project-paused-pill">En chantier</span>' : '';
+  const body = `<div class="project-meta"><span>${metaLabel}</span>${pausedBadge}<span>${metaSub}</span></div><h3>${e('title')}</h3><p class="project-description">${escapeHTML(description)}</p>${bodyExtra}${overview}${details}`;
 
   const wide = (n === total && total % 2 === 1 && total > 1);
-  return `<article class="project${wide ? ' project-wide' : ''} reveal" data-category="${e('category')}">${imageHTML}${wide ? '<div class="wide-copy">' : ''}${body}${wide ? '</div>' : ''}</article>`;
+  return `<article class="project${wide ? ' project-wide' : ''}${paused ? ' project-paused' : ''} reveal" data-category="${e('category')}"${paused ? ' data-status="paused"' : ''}>${imageHTML}${wide ? '<div class="wide-copy">' : ''}${body}${wide ? '</div>' : ''}</article>`;
 }
 
 // --- Synchronisation dynamique en direct avec Supabase ---
@@ -270,26 +320,36 @@ async function syncLiveFromSupabase() {
       }
     }
 
-    const existingCards = projectsContainer.querySelectorAll('.project');
-    const existingTitles = [...existingCards].map(c => c.querySelector('h3')?.textContent?.trim()).filter(Boolean);
+    const existingCards = [...projectsContainer.querySelectorAll('.project')];
+    const existingTitles = existingCards.map(c => c.querySelector('h3')?.textContent?.trim()).filter(Boolean);
     const newTitles = displayItems.map(p => (p.title || '').trim());
-    const isSame = existingTitles.length === newTitles.length && existingTitles.every((t, i) => t === newTitles[i]);
+    const newTitleSet = new Set(newTitles);
+    // Préserve les cartes d'applications internes compilées statiquement pas encore présentes dans Supabase
+    const extraStaticCards = existingCards.filter(c => {
+      const t = c.querySelector('h3')?.textContent?.trim();
+      const hasInternalApp = Boolean([...c.querySelectorAll('a[href$=".html"]')].some(a => /^(?:\/|\.\.?\/)/.test(a.getAttribute('href'))));
+      return t && hasInternalApp && !newTitleSet.has(t);
+    });
+    const isSame = extraStaticCards.length === 0 && existingTitles.length === newTitles.length && existingTitles.every((t, i) => t === newTitles[i]);
     if (isSame) return;
 
-    if (displayItems.length === 0) {
+    if (displayItems.length === 0 && extraStaticCards.length === 0) {
       projectsContainer.innerHTML = '<p class="empty-projects">De nouvelles explorations arrivent bientôt.</p>';
     } else {
-      projectsContainer.innerHTML = displayItems.map((p, idx) => renderCard(p, idx + 1, displayItems.length)).join('\n');
+      const totalCount = displayItems.length + extraStaticCards.length;
+      projectsContainer.innerHTML = displayItems.map((p, idx) => renderCard(p, idx + 1, totalCount)).join('\n');
+      extraStaticCards.forEach(card => projectsContainer.appendChild(card));
     }
 
     initFilters();
     if (currentRubrique) {
+      const finalCount = displayItems.length + extraStaticCards.length;
       const isPartage = ['Lectures', 'Foi'].includes(currentRubrique);
-      const countLabel = `${displayItems.length} ${isPartage ? 'partage' : 'projet'}${displayItems.length > 1 ? 's' : ''}`;
+      const countLabel = `${finalCount} ${isPartage ? 'partage' : 'projet'}${finalCount > 1 ? 's' : ''}`;
       const eyebrow = document.querySelector('.rubric-heading .eyebrow');
-      if (eyebrow) eyebrow.textContent = `MON UNIVERS / ${countLabel.toUpperCase()}`;
+      if (eyebrow) eyebrow.textContent = countLabel;
       const h2Count = document.querySelector('.rubric-content h2 span');
-      if (h2Count) h2Count.textContent = String(displayItems.length).padStart(2, '0');
+      if (h2Count) h2Count.textContent = String(finalCount);
     }
     initObserver();
   } catch (err) {
@@ -398,7 +458,9 @@ const themeToggleBtn = document.querySelector('#theme-toggle');
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('bm_theme', theme);
+  try { localStorage.setItem('bm_theme', theme); } catch { /* The theme still applies for this page. */ }
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
   if (themeToggleBtn) {
     const themeIcon = themeToggleBtn.querySelector('.theme-icon');
     if (themeIcon) themeIcon.innerHTML = theme === 'dark'
@@ -410,8 +472,9 @@ function applyTheme(theme) {
   }
 }
 
-const savedTheme = localStorage.getItem('bm_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-applyTheme(savedTheme);
+let savedTheme;
+try { savedTheme = localStorage.getItem('bm_theme'); } catch { /* Use the browser preference. */ }
+applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 
 if (themeToggleBtn) {
   themeToggleBtn.addEventListener('click', () => {
@@ -627,7 +690,7 @@ if (searchModal) {
       const cat = c.dataset.category || '';
       const desc = c.querySelector('p')?.textContent || '';
       const meta = c.querySelector('.project-meta')?.textContent || '';
-      const details = c.querySelector('.detail-body')?.textContent || '';
+      const details = [...c.querySelectorAll('.detail-body')].map(detail => detail.textContent).join(' ');
       const quote = c.querySelector('blockquote')?.textContent || '';
       const allText = `${title} ${cat} ${desc} ${meta} ${details} ${quote}`.toLowerCase();
       return { element: c, title, cat, desc, allText };
@@ -661,6 +724,12 @@ if (searchModal) {
       badge.className = 'search-result-badge';
       badge.textContent = item.cat || 'Publication';
       top.append(badge);
+      if (item.element.classList.contains('project-paused')) {
+        const pausedTag = document.createElement('span');
+        pausedTag.className = 'search-result-paused';
+        pausedTag.textContent = 'En chantier';
+        top.append(pausedTag);
+      }
 
       const title = document.createElement('h4');
       title.className = 'search-result-title';
@@ -743,10 +812,15 @@ if (searchModal) {
       const card=image.closest('.project');const title=card.querySelector('h3')?.textContent || 'Projet';
       const button=document.createElement('button');button.type='button';button.className='project-media';button.setAttribute('aria-label','Agrandir l’image : '+title);button.setAttribute('aria-haspopup','dialog');
       const stage=document.createElement('span');stage.className='media-stage';
+      const fallback=document.createElement('span');fallback.className='media-fallback';
+      const category=document.createElement('small');category.textContent=card.dataset.category || 'Publication';
+      const fallbackTitle=document.createElement('strong');fallbackTitle.textContent=title;
+      fallback.append(category,fallbackTitle);
+      const isPausedCard = card.classList.contains('project-paused');
       const footer=document.createElement('span');footer.className='media-footer';
-      const kind=document.createElement('span');kind.className='media-kind';kind.textContent='Aperçu du projet';
+      const kind=document.createElement('span');kind.className='media-kind';kind.textContent=isPausedCard?'En chantier · Aperçu':'Aperçu du projet';
       const action=document.createElement('span');action.className='media-action';action.textContent='Agrandir ↗';footer.append(kind,action);
-      image.before(button);stage.append(image);button.append(stage,footer);
+      image.before(button);stage.append(image,fallback);button.append(stage,footer);
       const copy=document.createElement('div');copy.className='media-copy';
       while(button.nextSibling)copy.append(button.nextSibling);
       button.after(copy);card.classList.add('media-ready');
@@ -754,10 +828,11 @@ if (searchModal) {
         if(!image.naturalWidth)return;
         const portrait=image.naturalHeight>image.naturalWidth*1.12;
         button.classList.toggle('is-portrait',portrait);button.classList.toggle('is-landscape',!portrait);
-        kind.textContent=portrait?'Visuel intégral':'Aperçu du projet';
+        kind.textContent=isPausedCard?'En chantier · Aperçu':(portrait?'Visuel intégral':'Aperçu du projet');
+        action.hidden=false;
         button.disabled=false;button.classList.remove('image-unavailable');
       };
-      const unavailable=()=>{button.classList.add('image-unavailable');button.disabled=true;action.textContent='Image indisponible';};
+      const unavailable=()=>{button.classList.add('image-unavailable');button.disabled=true;action.hidden=true;kind.textContent='Visuel indisponible';};
       image.addEventListener('load',setFormat);image.addEventListener('error',unavailable);
       if(image.complete){if(image.naturalWidth)setFormat();else unavailable();}
       button.addEventListener('click',()=>openImage(image,button,title));

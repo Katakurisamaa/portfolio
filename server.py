@@ -189,6 +189,27 @@ def validate_projects(items):
         result.append(p)
     return result
 
+PAUSED_APP_IDS = {
+    '7f1a6c80-4521-4f30-80a9-1c9f4d71e21b',  # Rythme — Architecture de la Semaine
+    'a2c7e3f1-8b4d-4e9a-b1f6-d5a8c3e7f2b9',  # Lectio — Synthétiseur Intelligent
+    'c4e1a8b2-5f3d-4c7e-9a6b-8d1e2f3a4b5c',  # Verbum — Mémorisation des Écritures
+}
+PAUSED_APP_URLS = {'/planificateur.html', '/lectio.html', '/verbum.html'}
+
+def is_paused_project(p):
+    if p.get('paused') is True:
+        return True
+    if p.get('id') in PAUSED_APP_IDS:
+        return True
+    for k in ('site', 'demo'):
+        u = (p.get(k) or '').strip()
+        if not u:
+            continue
+        norm = '/' + u.lstrip('./')
+        if u in PAUSED_APP_URLS or norm in PAUSED_APP_URLS:
+            return True
+    return False
+
 def render_projects(items):
     """Rendu élégant et polymorphe de tous les formats de publications."""
     art = json.loads((ROOT / 'artwork.json').read_text(encoding='utf-8'))
@@ -196,11 +217,16 @@ def render_projects(items):
     for n, p in enumerate(items):
         e = lambda key: escape(p.get(key, ''), quote=True)
         ptype = p.get('type') or ('lecture' if p.get('category') == 'Lectures' else 'foi' if p.get('category') == 'Foi' else 'projet')
+        paused = is_paused_project(p)
         
         # 1. Image ou visuel selon le format
         if p.get('image'):
             alt = escape(p.get('imageAlt') or p.get('imagealt') or p.get('title', ''), quote=True)
-            image = f'<img class="project-image" src="{e("image")}" alt="{alt}" loading="lazy" width="800" height="500">'
+            image_url = p['image']
+            bundled = re.fullmatch(r'https://yvrtpioalszmefypdfsy\.supabase\.co/storage/v1/object/public/portfolio-media/(rythme-planner|lectio-hero|verbum-hero)\.jpg', image_url)
+            if bundled:
+                image_url = 'uploads/' + bundled[1] + '.jpg'
+            image = f'<img class="project-image" src="{escape(image_url, quote=True)}" alt="{alt}" loading="lazy" width="800" height="500">'
         elif p.get('artwork') in art:
             image = art[p['artwork']]
         elif ptype == 'lecture':
@@ -216,7 +242,7 @@ def render_projects(items):
         # 2. Liens ou citations selon le type
         body_extra = ''
         if ptype == 'lecture':
-            meta_label = f'{n+1:02d} — Lecture'
+            meta_label = 'Lecture'
             meta_sub = e('author') or 'Partage'
             if p.get('quote'):
                 body_extra += f'<blockquote class="reading-quote">« {e("quote")} »</blockquote>'
@@ -224,7 +250,7 @@ def render_projects(items):
                 body_extra += f'<div class="project-links"><button type="button" class="project-doc-btn" data-doc="{e("document")}" data-doc-title="{e("title")}">Lire la note de lecture ↗</button></div>'
             details_label = 'Note de lecture & réflexions'
         elif ptype == 'foi':
-            meta_label = f'{n+1:02d} — Foi & Bible'
+            meta_label = 'Foi & Bible'
             ref_val = p.get('bibleRef') or p.get('bibleref', '')
             meta_sub = escape(ref_val, quote=True) or 'Partage'
             verse_val = p.get('verseText') or p.get('versetext', '')
@@ -240,35 +266,39 @@ def render_projects(items):
                 body_extra += f'<div class="project-links">{"".join(foi_links)}</div>'
             details_label = 'Méditation & partage'
         else:
-            meta_label = f'{n+1:02d} — {e("category")}'
+            meta_label = e("category")
             meta_sub = e('technologies')
             details_label = 'Dans les coulisses'
             links = []
-            site_url = p.get('site', '').strip()
-            demo_url = p.get('demo', '').strip()
-            github_url = p.get('github', '').strip()
-
-            def is_internal(url):
-                return url.startswith(('/', './')) or (url.endswith('.html') and not url.startswith(('http://', 'https://'))) or 'benjaminminko.com' in url
-
-            action_links = []
-            if site_url and demo_url and site_url == demo_url:
-                action_links.append((site_url, 'Essayer l’application'))
+            if paused:
+                links.append('<span class="project-paused-notice" role="status" aria-disabled="true"><span class="paused-dot" aria-hidden="true"></span>En chantier · Application temporairement inaccessible</span>')
             else:
-                if site_url:
-                    action_links.append((site_url, 'Voir le site'))
-                if demo_url:
-                    action_links.append((demo_url, 'Essayer la démo'))
-            if github_url:
-                action_links.append((github_url, 'Code source'))
+                site_url = p.get('site', '').strip()
+                demo_url = p.get('demo', '').strip()
+                github_url = p.get('github', '').strip()
 
-            for url, label in action_links:
-                e_url = escape(url, quote=True)
-                e_label = escape(label)
-                if is_internal(url):
-                    links.append(f'<a href="{e_url}">{e_label} <span aria-hidden="true">→</span></a>')
+                def is_internal(url):
+                    return url.startswith(('/', './')) or (url.endswith('.html') and not url.startswith(('http://', 'https://'))) or 'benjaminminko.com' in url
+
+                action_links = []
+                if site_url and demo_url and site_url == demo_url:
+                    action_links.append((site_url, 'Essayer l’application'))
                 else:
-                    links.append(f'<a href="{e_url}" target="_blank" rel="noopener noreferrer">{e_label} ↗<span class="sr-only"> (nouvel onglet)</span></a>')
+                    if site_url:
+                        action_links.append((site_url, 'Voir le site'))
+                    if demo_url:
+                        action_links.append((demo_url, 'Essayer la démo'))
+                if github_url:
+                    action_links.append((github_url, 'Code source'))
+
+                for url, label in action_links:
+                    relative_url = '.' + url if url.startswith('/') and not url.startswith('//') and url.endswith('.html') else url
+                    e_url = escape(relative_url, quote=True)
+                    e_label = escape(label)
+                    if is_internal(url):
+                        links.append(f'<a href="{e_url}">{e_label} <span aria-hidden="true">→</span></a>')
+                    else:
+                        links.append(f'<a href="{e_url}" target="_blank" rel="noopener noreferrer">{e_label} ↗<span class="sr-only"> (nouvel onglet)</span></a>')
 
             if p.get('document'):
                 links.append(f'<button type="button" class="project-doc-btn" data-doc="{e("document")}" data-doc-title="{e("title")}">Lire le document d’étude ↗</button>')
@@ -276,10 +306,19 @@ def render_projects(items):
                 body_extra += '<div class="project-links">' + ''.join(links) + '</div>'
 
         details = f'<details><summary>{details_label} <span aria-hidden="true">+</span></summary><div class="detail-body">{e("details")}</div></details>' if p.get('details') else ''
-        body = f'<div class="project-meta"><span>{meta_label}</span><span>{meta_sub}</span></div><h3>{e("title")}</h3><p>{e("description")}</p>{body_extra}{details}'
+        description = p['description']
+        lead, separator, rest = description.partition('\n\n')
+        overview = ''
+        if separator and len(description) > 380:
+            description = lead
+            overview = f'<details class="project-overview"><summary>Lire la présentation complète <span aria-hidden="true">+</span></summary><div class="detail-body">{escape(rest)}</div></details>'
+        paused_badge = '<span class="project-paused-pill">En chantier</span>' if paused else ''
+        body = f'<div class="project-meta"><span>{meta_label}</span>{paused_badge}<span>{meta_sub}</span></div><h3>{e("title")}</h3><p class="project-description">{escape(description)}</p>{body_extra}{overview}{details}'
         
         wide = (n == len(items) - 1 and len(items) % 2 == 1 and len(items) > 1)
-        cards.append(f'<article class="project{" project-wide" if wide else ""} reveal" data-category="{e("category")}">{image}{"<div class=\"wide-copy\">" if wide else ""}{body}{"</div>" if wide else ""}</article>')
+        paused_cls = ' project-paused' if paused else ''
+        paused_attr = ' data-status="paused"' if paused else ''
+        cards.append(f'<article class="project{" project-wide" if wide else ""}{paused_cls} reveal" data-category="{e("category")}"{paused_attr}>{image}{"<div class=\"wide-copy\">" if wide else ""}{body}{"</div>" if wide else ""}</article>')
 
     joined = "\n".join(cards) if cards else "<p class=\"empty-projects\">De nouvelles explorations arrivent bient\xc3\xb4t.</p>"
     return f"<div class=\"projects\">{joined}</div>\n"
@@ -408,7 +447,8 @@ class Handler(SimpleHTTPRequestHandler):
         return json.loads(self.rfile.read(size))
 
     def do_GET(self):
-        path = urlsplit(self.path).path
+        url = urlsplit(self.path)
+        path = url.path
 
         # 1. Vérification de l'état d'authentification
         if path == '/api/auth/status':
@@ -429,6 +469,14 @@ class Handler(SimpleHTTPRequestHandler):
             })
 
         # 3. Routes HTML et fichiers statiques
+        if path == '/pipstudio/':
+            self.send_response(307)
+            suffix = f'?{url.query}' if url.query else ''
+            self.send_header('Location', '/pipstudio.html' + suffix)
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return
+
         routes = {
             '/': '/index.html',
             '/admin': '/admin.html',
@@ -438,7 +486,8 @@ class Handler(SimpleHTTPRequestHandler):
             '/lectio': '/lectio.html',
             '/lectio/': '/lectio.html',
             '/verbum': '/verbum.html',
-            '/verbum/': '/verbum.html'
+            '/verbum/': '/verbum.html',
+            '/pipstudio': '/pipstudio.html'
         }
         path = routes.get(path, path)
         
@@ -449,6 +498,7 @@ class Handler(SimpleHTTPRequestHandler):
             '/planificateur.html', '/planificateur.css', '/planificateur.js',
             '/lectio.html', '/lectio.css', '/lectio.js',
             '/verbum.html', '/verbum.css', '/verbum.js',
+            '/pipstudio.html', '/pipstudio.css', '/pipstudio.js',
             '/benjamin-portrait.jpg', '/benjamin-minko.jpg', '/artwork.json',
             '/robots.txt', '/sitemap.xml'
         ) or bool(re.fullmatch(r'/uploads/[a-zA-Z0-9_.-]+\.(png|jpg|webp|jpeg)', path))
