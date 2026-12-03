@@ -1414,7 +1414,7 @@ function applyAdminTheme(theme) {
 function initAdminTheme() {
   let savedTheme = 'light';
   try {
-    savedTheme = localStorage.getItem('bm_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    savedTheme = localStorage.getItem('bm_theme') || 'light';
   } catch {}
   applyAdminTheme(savedTheme);
 

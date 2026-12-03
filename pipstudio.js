@@ -80,11 +80,10 @@ const pipStudioMath = (function () {
   };
 
   function readTheme() {
-    const fallback = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     try {
-      return localStorage.getItem('ps_theme') || fallback;
+      return localStorage.getItem('bm_theme') || localStorage.getItem('ps_theme') || 'light';
     } catch {
-      return fallback;
+      return 'light';
     }
   }
 

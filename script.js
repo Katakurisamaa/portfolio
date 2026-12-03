@@ -23,7 +23,7 @@ navigation.addEventListener('click', event => { if (event.target.closest('a')) s
 
 function markCurrentSection() {
   navigation.querySelectorAll('a').forEach(link => {
-    const current = document.body.dataset.rubrique ? link.hash === '#projets' : link.hash === location.hash;
+    const current = document.body.dataset.rubrique ? link.hash === '#rubriques' : link.hash === location.hash;
     if (current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
@@ -107,36 +107,11 @@ if (copyButton) {
 const yearSpan = document.querySelector('#year');
 if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-// Animations d'apparition
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let observerInstance = null;
+// Visibilité immédiate par défaut (aucun contenu masqué au défilement)
 function initObserver() {
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    if (observerInstance) observerInstance.disconnect();
-    observerInstance = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove('is-pending');
-          observerInstance.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06 });
-
-    document.querySelectorAll('.reveal').forEach(element => {
-      if (element.getBoundingClientRect().top > window.innerHeight) {
-        element.classList.add('is-pending');
-        observerInstance.observe(element);
-      }
-    });
-  }
+  document.querySelectorAll('.is-pending').forEach(element => element.classList.remove('is-pending'));
 }
 initObserver();
-reducedMotion.addEventListener('change', event => {
-  if (event.matches && observerInstance) {
-    observerInstance.disconnect();
-    document.querySelectorAll('.is-pending').forEach(element => element.classList.remove('is-pending'));
-  }
-});
 
 // --- Rendu HTML polymorphe dynamique pour Supabase ---
 function escapeHTML(str) {
@@ -346,8 +321,8 @@ async function syncLiveFromSupabase() {
       const finalCount = displayItems.length + extraStaticCards.length;
       const isPartage = ['Lectures', 'Foi'].includes(currentRubrique);
       const countLabel = `${finalCount} ${isPartage ? 'partage' : 'projet'}${finalCount > 1 ? 's' : ''}`;
-      const eyebrow = document.querySelector('.rubric-heading .eyebrow');
-      if (eyebrow) eyebrow.textContent = countLabel;
+      const rubricBadge = document.querySelector('.rubric-count-badge');
+      if (rubricBadge) rubricBadge.textContent = countLabel;
       const h2Count = document.querySelector('.rubric-content h2 span');
       if (h2Count) h2Count.textContent = String(finalCount);
     }
@@ -473,8 +448,8 @@ function applyTheme(theme) {
 }
 
 let savedTheme;
-try { savedTheme = localStorage.getItem('bm_theme'); } catch { /* Use the browser preference. */ }
-applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+try { savedTheme = localStorage.getItem('bm_theme'); } catch { /* Use the default Du Bois board theme. */ }
+applyTheme(savedTheme || 'light');
 
 if (themeToggleBtn) {
   themeToggleBtn.addEventListener('click', () => {
@@ -810,17 +785,13 @@ if (searchModal) {
   function enhance() {
     document.querySelectorAll('.project > img.project-image').forEach(image=>{
       const card=image.closest('.project');const title=card.querySelector('h3')?.textContent || 'Projet';
-      const button=document.createElement('button');button.type='button';button.className='project-media';button.setAttribute('aria-label','Agrandir l’image : '+title);button.setAttribute('aria-haspopup','dialog');
+      const button=document.createElement('button');button.type='button';button.className='project-media';button.setAttribute('aria-label','Agrandir le visuel : '+title);button.setAttribute('aria-haspopup','dialog');
       const stage=document.createElement('span');stage.className='media-stage';
       const fallback=document.createElement('span');fallback.className='media-fallback';
       const category=document.createElement('small');category.textContent=card.dataset.category || 'Publication';
       const fallbackTitle=document.createElement('strong');fallbackTitle.textContent=title;
       fallback.append(category,fallbackTitle);
-      const isPausedCard = card.classList.contains('project-paused');
-      const footer=document.createElement('span');footer.className='media-footer';
-      const kind=document.createElement('span');kind.className='media-kind';kind.textContent=isPausedCard?'En chantier · Aperçu':'Aperçu du projet';
-      const action=document.createElement('span');action.className='media-action';action.textContent='Agrandir ↗';footer.append(kind,action);
-      image.before(button);stage.append(image,fallback);button.append(stage,footer);
+      image.before(button);stage.append(image,fallback);button.append(stage);
       const copy=document.createElement('div');copy.className='media-copy';
       while(button.nextSibling)copy.append(button.nextSibling);
       button.after(copy);card.classList.add('media-ready');
@@ -828,11 +799,9 @@ if (searchModal) {
         if(!image.naturalWidth)return;
         const portrait=image.naturalHeight>image.naturalWidth*1.12;
         button.classList.toggle('is-portrait',portrait);button.classList.toggle('is-landscape',!portrait);
-        kind.textContent=isPausedCard?'En chantier · Aperçu':(portrait?'Visuel intégral':'Aperçu du projet');
-        action.hidden=false;
         button.disabled=false;button.classList.remove('image-unavailable');
       };
-      const unavailable=()=>{button.classList.add('image-unavailable');button.disabled=true;action.hidden=true;kind.textContent='Visuel indisponible';};
+      const unavailable=()=>{button.classList.add('image-unavailable');button.disabled=true;};
       image.addEventListener('load',setFormat);image.addEventListener('error',unavailable);
       if(image.complete){if(image.naturalWidth)setFormat();else unavailable();}
       button.addEventListener('click',()=>openImage(image,button,title));

@@ -259,7 +259,7 @@ def render_projects(items):
                 body_extra += f'<blockquote class="faith-quote">{ref_span}« {escape(verse_val, quote=True)} »</blockquote>'
             foi_links = []
             if ref_val:
-                foi_links.append(f'<button type="button" class="bible-chapter-btn" data-bible-ref="{escape(ref_val, quote=True)}">📖 Lire le chapitre entier (contexte) ↗</button>')
+                foi_links.append(f'<button type="button" class="bible-chapter-btn" data-bible-ref="{escape(ref_val, quote=True)}"><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5v16M8 7h8M8 11h6"></path></svg> Lire le chapitre entier</button>')
             if p.get('document'):
                 foi_links.append(f'<button type="button" class="project-doc-btn" data-doc="{e("document")}" data-doc-title="{e("title")}">Lire le partage ↗</button>')
             if foi_links:
@@ -494,6 +494,7 @@ class Handler(SimpleHTTPRequestHandler):
         # Liste blanche pour fichiers publics
         allowed = path in (
             '/index.html', '/styles.css', '/script.js',
+            '/assets/fonts.css',
             '/admin.html', '/admin.css', '/admin.js',
             '/planificateur.html', '/planificateur.css', '/planificateur.js',
             '/lectio.html', '/lectio.css', '/lectio.js',
@@ -501,7 +502,8 @@ class Handler(SimpleHTTPRequestHandler):
             '/pipstudio.html', '/pipstudio.css', '/pipstudio.js',
             '/benjamin-portrait.jpg', '/benjamin-minko.jpg', '/artwork.json',
             '/robots.txt', '/sitemap.xml'
-        ) or bool(re.fullmatch(r'/uploads/[a-zA-Z0-9_.-]+\.(png|jpg|webp|jpeg)', path))
+        ) or bool(re.fullmatch(r'/uploads/[a-zA-Z0-9_.-]+\.(png|jpg|webp|jpeg)', path)) \
+          or bool(re.fullmatch(r'/assets/fonts/[a-zA-Z0-9_.-]+\.woff2', path))
 
         if re.fullmatch(r'/rubriques/[a-z0-9-]+\.html', path):
             data, _ = read_data()

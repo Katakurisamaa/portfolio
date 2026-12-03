@@ -21,3 +21,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Artefacts temporaires Impeccable (ne pas commiter)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/reference/
+.impeccable/config.local.json

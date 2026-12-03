@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T09:20:00+01:00",
+  "title": "Design System: Benjamin Minko Portfolio",
+  "seededFrom": {
+    "world": "dubois-data-portraits",
+    "seedReference": "seed:96f490d35642825d"
+  },
+  "extensions": {
+    "colorMeta": {
+      "crimson": {
+        "role": "primary",
+        "displayName": "Du Bois Crimson",
+        "canonical": "#a82022",
+        "tonalRamp": ["#3c0b0c", "#611214", "#87191b", "#a82022", "#c63c3a", "#d94440", "#ea8a87", "#f4dfdc"]
+      },
+      "emerald": {
+        "role": "secondary",
+        "displayName": "Botanical Emerald",
+        "canonical": "#1f543d",
+        "tonalRamp": ["#0c2319", "#143728", "#1f543d", "#2c6f52", "#3a8d67", "#5aa884", "#98cdb3", "#dbe9e0"]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Mineral Gold",
+        "canonical": "#c5932c",
+        "tonalRamp": ["#443109", "#6d4c08", "#976d18", "#c5932c", "#d9a63c", "#e0ae46", "#edd08e", "#f7ebd0"]
+      },
+      "cotton-board": {
+        "role": "neutral",
+        "displayName": "Aged Cotton Board",
+        "canonical": "#efe6d5",
+        "tonalRamp": ["#161513", "#2d2b27", "#5d5549", "#948875", "#c7b99f", "#e5d9c3", "#efe6d5", "#f7f1e4"]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#161513",
+        "tonalRamp": ["#0c0b0a", "#141311", "#161513", "#26231e", "#403b32", "#5d5549", "#ada390", "#f1e8d8"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Plate", "purpose": "Monumental uppercase hero titles." },
+      "headline": { "displayName": "Section Headline", "purpose": "Section and rubric headings." },
+      "title": { "displayName": "Plate Title", "purpose": "Project plate and notebook row titles." },
+      "body": { "displayName": "Editorial Body", "purpose": "French prose, project descriptions, and PipStudio lessons." },
+      "label": { "displayName": "Data Label", "purpose": "Tabular counts, coordinates, categories, and Forex quotes." }
+    },
+    "shadows": [
+      { "name": "none", "value": "none", "purpose": "Plates and controls are flat by default; borders and pigment contrast carry depth." }
+    ],
+    "motion": [
+      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Authored hero entrance and tactile plate hover transitions." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "390px" },
+      { "name": "sm", "value": "520px" },
+      { "name": "md", "value": "760px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1320px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid Du Bois Crimson action with Mineral Gold border ring on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Découvrir mes projets →</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 2px; border: 2px solid var(--crimson, #a82022); background: var(--crimson, #a82022); color: #f7f1e4; font-family: 'Public Sans', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease; } .ds-btn-primary:hover { background: var(--crimson-hover, #87191b); border-color: var(--gold, #c5932c); transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--crimson, #a82022); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Plate Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Flat cotton plate button framed in 2px Carbon Ink, inverting on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Essayer PipStudio</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 2px; border: 2px solid var(--line, #161513); background: var(--surface, #f7f1e4); color: var(--ink, #161513); font-family: 'Public Sans', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease; } .ds-btn-secondary:hover { background: var(--ink, #161513); color: var(--paper, #efe6d5); transform: translateY(-1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--crimson, #a82022); outline-offset: 3px; }"
+    },
+    {
+      "name": "Stepped Discipline Bar",
+      "kind": "custom",
+      "description": "Signature Du Bois horizontal proportional pigment bar linking directly to portfolio disciplines.",
+      "html": "<a class=\"ds-hero-bar\" href=\"#\"><strong>Actuariat &amp; data</strong><span>Mémoire · PipStudio</span></a>",
+      "css": ".ds-hero-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; padding: 10px 18px; background: var(--emerald, #1f543d); color: #f7f1e4; border: 1.5px solid var(--emerald, #1f543d); text-decoration: none; transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-hero-bar strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; } .ds-hero-bar span { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; } .ds-hero-bar:hover { transform: translateX(4px); } .ds-hero-bar:focus-visible { outline: 2px solid var(--crimson, #a82022); outline-offset: 3px; }"
+    },
+    {
+      "name": "Paused En Chantier Notice",
+      "kind": "chip",
+      "refersTo": "paused-notice",
+      "description": "Calibrated dashed Mineral Gold status indicator for temporarily inaccessible applications.",
+      "html": "<span class=\"ds-paused-notice\" role=\"status\" aria-disabled=\"true\"><i class=\"ds-paused-dot\"></i>En chantier · Application temporairement inaccessible</span>",
+      "css": ".ds-paused-notice { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; background: var(--gold-tint, #f7ebd0); border: 1.5px dashed var(--gold, #c5932c); color: var(--gold-ink, #6d4c08); font-family: 'Public Sans', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: not-allowed; } .ds-paused-dot { width: 7px; height: 7px; background: var(--gold, #c5932c); flex: none; }"
+    },
+    {
+      "name": "Filter Tab",
+      "kind": "chip",
+      "description": "Sharp tabular category filter button inverting to Carbon Ink when active.",
+      "html": "<button type=\"button\" class=\"ds-filter ds-active\">Tout explorer · 6</button>",
+      "css": ".ds-filter { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line, #161513); border-radius: 2px; background: var(--surface, #f7f1e4); color: var(--ink, #161513); font-family: 'Public Sans', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; } .ds-filter.ds-active { background: var(--ink, #161513); color: var(--paper, #efe6d5); } .ds-filter:focus-visible { outline: 2px solid var(--crimson, #a82022); outline-offset: 3px; }"
+    },
+    {
+      "name": "Du Bois Project Plate",
+      "kind": "card",
+      "refersTo": "plate-card",
+      "description": "Flat 2px ink-bordered statistical plate housing project metadata, description, and actions.",
+      "html": "<article class=\"ds-plate\"><div class=\"ds-plate-meta\"><span>Actuariat &amp; data</span><code>R · STAN</code></div><h3>Mémoire</h3><p>Approche de stacking bayésien hiérarchique appliquée à la mortalité belge (1970–2024).</p></article>",
+      "css": ".ds-plate { background: var(--surface, #f7f1e4); border: 2px solid var(--line, #161513); border-radius: 2px; padding: 24px; color: var(--ink, #161513); transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); } .ds-plate:hover { transform: translateY(-2px); } .ds-plate-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; } .ds-plate-meta span { padding: 3px 9px; background: var(--emerald, #1f543d); color: #f7f1e4; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; } .ds-plate-meta code { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted, #5d5549); } .ds-plate h3 { margin: 0 0 8px; font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; text-transform: uppercase; } .ds-plate p { margin: 0; font-family: 'Public Sans', sans-serif; font-size: 0.96rem; line-height: 1.62; color: var(--copy, #2d2b27); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The 1900 Statistical Data Plate",
+    "overview": "Inspired by W.E.B. Du Bois's 1900 Paris Exposition data portraits, this design system treats every portfolio surface—homepage, thematic rubrics, interactive Forex workspace (PipStudio), paused holding pages, and the Admin Studio—as a crisp hand-inked statistical plate on aged cotton board. Instead of soft SaaS cards, gradients, or glassmorphism, visual authority comes from flat mineral pigments, sharp ink framing, monumental condensed display typography, and honest structural geometry.\n\nThe system adapts cleanly across surface modes: expressive full-viewport plate compositions and stepped discipline bars lead on the portfolio homepage and rubrics, while PipStudio and L'Atelier Admin dial down spectacle in favor of scanability, tabular numerals, and calm operating precision using the exact same tokens. Both light mode (default aged cotton board) and dark mode (nocturnal carbon ink plate) are synchronized via `bm_theme`.",
+    "keyCharacteristics": [
+      "Aged cotton rag board paired with hand-inked carbon black rules and four flat pigments (Crimson, Mineral Gold, Emerald, Ink Black).",
+      "Zero gradients, zero glass blur, zero violet/lavender, and zero captions beneath photographs or charts.",
+      "Self-hosted WOFF2 typography combining uppercase `Barlow Condensed` display plates, `Public Sans` body copy, and `JetBrains Mono` for data and measurements.",
+      "Explicit state grammar: solid `2px` ink borders for active tools, dashed Mineral Gold borders for paused \"En chantier\" works."
+    ],
+    "rules": [
+      { "name": "The Flat Pigment Rule", "body": "Every accent color is laid down flat—never as a CSS gradient, neon glow, or backdrop-blurred glass tint.", "section": "colors" },
+      { "name": "The Dashed Threshold Rule", "body": "Solid `2px` Carbon Ink borders denote active, accessible works; dashed `2px` Mineral Gold borders denote paused (\"En chantier\") works across cards and holding pages.", "section": "colors" },
+      { "name": "The No-Kicker Rule", "body": "Never place an eyebrow or kicker label above a heading; headings stand on their own typographic weight.", "section": "typography" },
+      { "name": "The Floor Legibility Rule", "body": "Functional UI labels and metadata never drop below `0.78rem` (`12.5px`).", "section": "typography" },
+      { "name": "The Zero-Shadow Plate Rule", "body": "Static cards, inputs, and headers never carry ambient drop shadows or zero-offset colored halos; borders and pigment contrast carry all structure.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep all four pigments flat and deliberate: Crimson for primary actions, Emerald for actuarial/positive signals, Mineral Gold for thresholds/paused states, Carbon Ink for structural frames and dark bands.",
+      "Do render every photograph and Canvas chart border-to-border inside its plate with zero captions or explanatory bars underneath.",
+      "Do use self-hosted `Barlow Condensed`, `Public Sans`, and `JetBrains Mono` with `tabular-nums` on counts, dates, and financial figures.",
+      "Do keep paused applications (`Verbum`, `Lectio`, `Rythme`) visibly documented with dashed Mineral Gold plates and non-clickable status notices."
+    ],
+    "donts": [
+      "Don't introduce gradients, `backdrop-filter` glass blur, soft ambient card shadows, or hard offset drop shadows (`4px 4px 0`).",
+      "Don't use violet or lavender anywhere in UI chrome, accents, or chart series.",
+      "Don't add eyebrow kickers above headings, decorative `01 / 02 / 03` section numbers, emoji icons, or scroll-hiding opacity reveals.",
+      "Don't place one-sided thick accent borders on rounded boxes; use full uniform borders or flat geometric emblems."
+    ]
+  }
+}

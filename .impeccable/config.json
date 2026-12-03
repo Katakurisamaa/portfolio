@@ -1,0 +1,27 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-03T08:29:16.095Z",
+        "reason": "user confirmed: selected dubois-data-portraits aged cotton board (#efe6d5) on decision board"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "rubriques/*.html"
+        ],
+        "createdAt": "2026-12-03T08:29:16.216Z",
+        "reason": "user confirmed: selected dubois-data-portraits aged cotton board (#efe6d5) on decision board"
+      }
+    ]
+  }
+}
