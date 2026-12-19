@@ -398,9 +398,9 @@ body.dark .lec-header {
 }
 .lec-mode:hover { border-color: var(--lec-ink); }
 .lec-mode.active {
-  background: var(--lec-ink);
-  color: var(--lec-paper);
-  border-color: var(--lec-ink);
+  background: var(--lec-accent);
+  color: var(--lec-accent-ink);
+  border-color: var(--lec-accent);
 }
 
 /* Quick Samples */
@@ -835,7 +835,14 @@ body.dark .lec-concept-tag { background: var(--lec-hover-bg); }
     gap: 10px;
   }
   .lec-nav-center { display: none; }
-  .lec-back-link { display: none; }
+  .lec-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    min-height: 38px;
+    white-space: nowrap;
+  }
 
   .lec-hero { padding: 40px 0 24px; }
   .lec-hero-inner { width: calc(100% - 40px); }

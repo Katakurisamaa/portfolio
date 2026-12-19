@@ -2370,6 +2370,10 @@ dialog::backdrop {
   .bento-tile {
     padding: 20px;
   }
+  .filter {
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2359,3 +2359,6 @@ kbd {
 }
 
 input::placeholder, textarea::placeholder { color: var(--planner-muted); opacity: 1; }
+@media (max-width: 520px) {
+  .badge-app-tag { display: none; }
+}

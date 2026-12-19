@@ -2162,6 +2162,8 @@ body.dark {
   .ps-nav .ps-back-link { padding-inline: .5rem; font-size: .78rem; }
   .ps-brand { font-size: 1.15rem; }
   .pg-header-links { font-size: .85rem; }
+  .pg-actions { flex-direction: column; }
+  .pg-actions .pg-button { width: 100%; justify-content: center; }
   .pg-metrics.pg-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pg-glossary-grid { grid-template-columns: minmax(0, 1fr); }
   .pg-workshops .ps-btn { max-width: 100%; white-space: normal; text-align: center; }
