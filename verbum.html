@@ -52,7 +52,7 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080c12'/%3E%3Cpath d='M22 72V28l28 24 28-24v44' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="verbum.css?v=20261219-glacial">
+<link rel="stylesheet" href="verbum.css?v=20261219-arch">
 </head>
 <body class="dark">
 <script>
@@ -62,10 +62,7 @@
 <!-- Header -->
 <header class="vb-header">
   <nav class="vb-nav">
-    <a class="vb-brand" href="index.html#projets" aria-label="Retour au portfolio">
-      <span class="vb-brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h6v15.5H6a2.5 2.5 0 0 0-2.5 2V6.5Z" stroke="var(--vb-gold)"/><path d="M20.5 6.5A2.5 2.5 0 0 0 18 4h-6v15.5h6a2.5 2.5 0 0 1 2.5 2V6.5Z" stroke="var(--vb-accent)"/></svg></span>
-      <span>Verbum<b>.</b></span>
-    </a>
+    <a class="vb-brand" href="index.html#projets" aria-label="Retour au portfolio">Verbum<b>.</b></a>
     <div class="vb-nav-center">
       <span class="vb-tagline">Mémorisation &amp; Maîtrise des Écritures</span>
     </div>
@@ -80,38 +77,34 @@
 
 <main id="contenu">
 
-  <!-- Hero Banner -->
+  <!-- Compact Architectural Workspace Header -->
   <section class="vb-hero" id="hero-section">
     <div class="vb-hero-inner">
-      <h1 class="vb-title">
-        Mémoriser un verset,<br>
-        <em>un mot à la fois.</em>
-      </h1>
-      <p class="vb-subtitle">
-        <em>« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »</em> (Psaume 119:105).
-        Choisis un passage, entraîne-toi à le restituer et repère précisément tes oublis. Explore aussi les références et révise les textes du corpus.
-      </p>
+      <div class="vb-hero-copy">
+        <h1 class="vb-title">Mémoriser un verset, <em>un mot à la fois.</em></h1>
+        <p class="vb-subtitle">« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. » — Psaume 119:105</p>
+      </div>
 
-      <!-- Quick Metrics Ribbon -->
+      <!-- Architectural Inline Metrics -->
       <div class="vb-stats-ribbon" id="stats-ribbon">
         <div class="vb-stat-item">
           <span class="vb-stat-num" id="ribbon-count">0</span>
-          <span class="vb-stat-lbl">Versets pratiqués</span>
+          <span class="vb-stat-lbl">Pratiqués</span>
         </div>
         <div class="vb-stat-divider" aria-hidden="true"></div>
         <div class="vb-stat-item">
           <span class="vb-stat-num" id="ribbon-accuracy">0%</span>
-          <span class="vb-stat-lbl">Précision en dictée</span>
+          <span class="vb-stat-lbl">Précision</span>
         </div>
         <div class="vb-stat-divider" aria-hidden="true"></div>
         <div class="vb-stat-item vb-stat-item-action" id="ribbon-due-wrap" role="button" tabindex="0" title="Lancer la révision des versets arrivés à échéance">
           <span class="vb-stat-num" id="ribbon-due">0</span>
-          <span class="vb-stat-lbl">À réviser (SRS)</span>
+          <span class="vb-stat-lbl">À réviser</span>
         </div>
         <div class="vb-stat-divider" aria-hidden="true"></div>
         <div class="vb-stat-item">
           <span class="vb-stat-num" id="ribbon-streak">0 j</span>
-          <span class="vb-stat-lbl">Série actuelle</span>
+          <span class="vb-stat-lbl">Série</span>
         </div>
       </div>
     </div>
@@ -121,41 +114,35 @@
   <section class="vb-tabs-section">
     <div class="vb-tabs-wrapper" role="tablist" aria-label="Modes d'entraînement Verbum">
       <button type="button" class="vb-tab" id="tab-flashcards" role="tab" aria-selected="false" aria-controls="panel-flashcards" tabindex="-1">
-        <span class="vb-tab-icon" aria-hidden="true">01</span>
-        <span class="vb-tab-text">Cartes Flash <em>(recto-verso)</em></span>
+        <span class="vb-tab-text">Cartes Flash</span>
       </button>
       <button type="button" class="vb-tab active" id="tab-graver" role="tab" aria-selected="true" aria-controls="panel-graver" tabindex="0">
-        <span class="vb-tab-icon" aria-hidden="true">02</span>
-        <span class="vb-tab-text">Mémoriser <em>(4 étapes)</em></span>
+        <span class="vb-tab-text">Mémoriser</span>
       </button>
       <button type="button" class="vb-tab" id="tab-my-sets" role="tab" aria-selected="false" aria-controls="panel-my-sets" tabindex="-1">
-        <span class="vb-tab-icon" aria-hidden="true">03</span>
-        <span class="vb-tab-text">Mes Listes <em>(mes versets)</em></span>
+        <span class="vb-tab-text">Mes Listes</span>
       </button>
       <button type="button" class="vb-tab" id="tab-detective" role="tab" aria-selected="false" aria-controls="panel-detective" tabindex="-1">
-        <span class="vb-tab-icon" aria-hidden="true">04</span>
-        <span class="vb-tab-text">Références <em>(enquête)</em></span>
+        <span class="vb-tab-text">Références</span>
       </button>
       <button type="button" class="vb-tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" tabindex="-1">
-        <span class="vb-tab-icon" aria-hidden="true">05</span>
-        <span class="vb-tab-text">Quiz <em>(QCM)</em></span>
+        <span class="vb-tab-text">Quiz</span>
       </button>
       <button type="button" class="vb-tab" id="tab-biblio" role="tab" aria-selected="false" aria-controls="panel-biblio" tabindex="-1">
-        <span class="vb-tab-icon" aria-hidden="true">06</span>
-        <span class="vb-tab-text">Corpus <em>(index &amp; SRS)</em></span>
+        <span class="vb-tab-text">Corpus</span>
       </button>
     </div>
 
-    <!-- Global Study Deck Bar (Façon Quizlet : choisir quel paquet étudier partout) -->
+    <!-- Global Study Deck Bar -->
     <div class="vb-deck-bar" id="global-deck-bar">
       <div class="vb-deck-bar-inner">
         <div class="vb-deck-pills-wrap" role="group" aria-label="Paquet de versets actif">
-          <span class="vb-deck-bar-label">Paquet étudié :</span>
+          <span class="vb-deck-bar-label">Paquet</span>
           <div class="vb-deck-pills" id="global-deck-pills">
             <button type="button" class="vb-deck-pill active" data-deck="all">Tout le corpus</button>
             <button type="button" class="vb-deck-pill" data-deck="custom" id="deck-pill-custom">Mes versets (0)</button>
             <button type="button" class="vb-deck-pill" data-deck="due" id="deck-pill-due">À réviser (0)</button>
-            <button type="button" class="vb-deck-pill" data-deck="favorites" id="deck-pill-fav">★ Favoris</button>
+            <button type="button" class="vb-deck-pill" data-deck="favorites" id="deck-pill-fav">Favoris</button>
           </div>
         </div>
         <button type="button" class="vb-btn vb-btn-primary vb-btn-sm vb-deck-create-btn" id="open-my-sets-btn">
