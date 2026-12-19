@@ -81,9 +81,9 @@ const pipStudioMath = (function () {
 
   function readTheme() {
     try {
-      return localStorage.getItem('bm_theme') || localStorage.getItem('ps_theme') || 'light';
+      return localStorage.getItem('bm_theme') || localStorage.getItem('ps_theme') || 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   }
 
@@ -2258,6 +2258,7 @@ const pipStudioMath = (function () {
     document.getElementById('theme-toggle')?.addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       try {
+        localStorage.setItem('bm_theme', state.theme);
         localStorage.setItem('ps_theme', state.theme);
       } catch { /* Keep the chosen theme for the current page. */ }
       applyTheme();

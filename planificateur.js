@@ -37,12 +37,12 @@ function changeWeek(offset) {
 }
 
 const ENERGIES = {
-  deepwork: { label: 'Concentration & création', color: '#a7422d', darkColor: '#e87c64', weight: 'Création' },
-  data:     { label: 'Analyse & organisation', color: '#20576e', darkColor: '#5db6db', weight: 'Rigueur' },
-  reading:  { label: 'Apprentissage', color: '#7a5028', darkColor: '#e2ad6c', weight: 'Apprentissage' },
-  faith:    { label: 'Temps personnel', color: '#285e2f', darkColor: '#65de81', weight: 'Équilibre' },
-  vitality: { label: 'Santé & mouvement', color: '#854d0e', darkColor: '#f6a623', weight: 'Énergie' },
-  social:   { label: 'Relations & vie sociale', color: '#583e73', darkColor: '#bfa1eb', weight: 'Relations' }
+  deepwork: { label: 'Concentration & création', color: '#0f766e', darkColor: '#2dd4bf', weight: 'Création' },
+  data:     { label: 'Analyse & organisation', color: '#0284c7', darkColor: '#38bdf8', weight: 'Rigueur' },
+  reading:  { label: 'Apprentissage', color: '#047857', darkColor: '#34d399', weight: 'Apprentissage' },
+  faith:    { label: 'Temps personnel', color: '#1d4ed8', darkColor: '#60a5fa', weight: 'Équilibre' },
+  vitality: { label: 'Santé & mouvement', color: '#0e7490', darkColor: '#22d3ee', weight: 'Énergie' },
+  social:   { label: 'Relations & vie sociale', color: '#475569', darkColor: '#94a3b8', weight: 'Relations' }
 };
 
 const DAY_NAMES = [
@@ -1105,7 +1105,7 @@ function exportPNG() {
   canvas.height = height;
 
   // Couleurs de fond et de lignes
-  const bgColor = isDark ? '#141712' : '#f6f3eb';
+  const bgColor = isDark ? '#080c12' : '#f8f9fb';
   const cardColor = isDark ? '#1f241c' : '#ffffff';
   const inkColor = isDark ? '#f7f4ec' : '#1e221b';
   const mutedColor = isDark ? '#a8ad9d' : '#6e7365';
@@ -1116,7 +1116,7 @@ function exportPNG() {
   ctx.fillRect(0, 0, width, height);
 
   // En-tête éditorial
-  ctx.fillStyle = isDark ? '#e87c64' : '#a7422d';
+  ctx.fillStyle = isDark ? '#2dd4bf' : '#0f766e';
   ctx.font = 'bold 22px Segoe UI, sans-serif';
   ctx.fillText('RYTHME · PLANIFICATEUR HEBDOMADAIRE', 80, 75);
 
@@ -1245,20 +1245,20 @@ function applyTheme(theme) {
   if (themeText) themeText.textContent = theme === 'dark' ? 'Clair' : 'Sombre';
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#141712' : '#f6f3eb');
+  if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#080c12' : '#f8f9fb');
 }
 
 function initTheme() {
-  let theme = 'light';
+  let theme = 'dark';
   try {
-    theme = localStorage.getItem('bm_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    theme = localStorage.getItem('bm_theme') || 'dark';
   } catch {}
   applyTheme(theme);
 
   const toggleBtn = document.getElementById('theme-toggle');
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
       applyTheme(cur === 'dark' ? 'light' : 'dark');
       renderAnalytics(); // Réactualiser les contrastes de dashboard
     });

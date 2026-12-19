@@ -2,105 +2,282 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#efe6d5">
-<title>Lectio — En chantier | Benjamin Minko</title>
-<meta name="description" content="Lectio — Synthétiseur Intelligent est actuellement en chantier et temporairement en pause.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161513'/%3E%3Crect x='14' y='18' width='18' height='64' fill='%23a82022'/%3E%3Crect x='41' y='18' width='18' height='64' fill='%23c5932c'/%3E%3Crect x='68' y='18' width='18' height='64' fill='%231f543d'/%3E%3C/svg%3E">
-<script>
-(function(){try{var t=localStorage.getItem('bm_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
-<link rel="stylesheet" href="assets/fonts.css">
-<style>
-:root{color-scheme:light;--paper:#efe6d5;--surface:#f7f1e4;--surface-soft:#e5d9c3;--ink:#161513;--copy:#2d2b27;--muted:#5d5549;--line:#161513;--line-soft:#c7b99f;--crimson:#a82022;--crimson-hover:#87191b;--gold:#c5932c;--gold-ink:#6d4c08;--gold-tint:#f7ebd0;--emerald:#1f543d;--display:'Barlow Condensed','Arial Narrow',sans-serif;--sans:'Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#141311;--surface:#1d1b18;--surface-soft:#26231e;--ink:#f1e8d8;--copy:#d7cdba;--muted:#ada390;--line:#5b5347;--line-soft:#3a342c;--crimson:#d94440;--crimson-hover:#ea5b57;--gold:#e0ae46;--gold-ink:#f3cc7a;--gold-tint:#2e2514;--emerald:#3a8d67}
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased}
-::selection{background:var(--gold);color:#161513}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--crimson);outline-offset:3px}
-.frieze{display:grid;grid-template-columns:2fr 1.1fr 1.6fr .8fr 1.3fr;height:10px;border-bottom:2px solid var(--line)}
-.f1{background:var(--crimson)}.f2{background:var(--gold)}.f3{background:var(--emerald)}.f4{background:var(--ink)}
-.topbar{border-bottom:2px solid var(--line);background:var(--paper)}
-.topbar-inner{width:min(1320px,calc(100% - 2 * clamp(16px,3.6vw,56px)));margin-inline:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.03em;text-transform:uppercase}
-.brand b{color:var(--crimson)}
-.brand svg{width:20px;height:20px;flex:none}
-.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.theme-btn:hover{background:var(--ink);color:var(--paper)}
-.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-main{flex:1;display:grid;place-items:center;padding:clamp(28px,6vw,72px) 16px}
-.plate{width:min(740px,100%);background:var(--surface);border:2px dashed var(--gold);padding:clamp(24px,4.5vw,44px)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
-.pill-warn{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;background:var(--gold-tint);border:1.5px dashed var(--gold);color:var(--gold-ink);font-family:var(--mono);font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.pill-dot{width:8px;height:8px;background:var(--gold);flex:none}
-.pill-cat{display:inline-flex;align-items:center;padding:4px 10px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:.96;text-transform:uppercase;margin:0 0 14px}
-.rule{width:140px;height:4px;background:var(--gold);margin-bottom:18px}
-.lead{margin:0 0 22px;color:var(--copy);font-size:1rem;line-height:1.66}
-.notice-box{padding:16px 18px;background:var(--paper);border:1.5px solid var(--line);margin-bottom:26px}
-.notice-box strong{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px;color:var(--ink)}
-.notice-box p{margin:0;font-size:.93rem;color:var(--copy)}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid transparent;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--crimson);border-color:var(--crimson);color:#f7f1e4}
-.btn-primary:hover{background:var(--crimson-hover);border-color:var(--gold)}
-.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.btn-secondary:hover{background:var(--ink);color:var(--paper)}
-footer{text-align:center;padding:18px 16px;font-family:var(--mono);font-size:.78rem;color:var(--muted);border-top:2px solid var(--line)}
-</style>
-</head>
-<body>
-<div class="frieze" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f1"></i></div>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="./index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="2" width="6" height="20" fill="var(--crimson)"/><rect x="9" y="2" width="6" height="20" fill="var(--gold)"/><rect x="17" y="2" width="6" height="20" fill="var(--emerald)"/></svg>
-      <span>Benjamin Minko<b>.</b></span>
-    </a>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Passer au mode sombre" title="Passer au mode sombre"></button>
-  </div>
-</header>
-<main>
-  <article class="plate">
-    <div class="meta">
-      <span class="pill-warn"><span class="pill-dot" aria-hidden="true"></span>En chantier · Temporairement en pause</span>
-      <span class="pill-cat">IA</span>
-    </div>
-    <h1>Lectio — Synthétiseur Intelligent</h1>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead">Lectio transforme vos lectures, articles et documents d’étude en synthèses vivantes grâce à l’intelligence artificielle. Résumé exécutif, questions critiques, carte de concepts et connexions transversales en un clic.</p>
-    <div class="notice-box" role="status">
-      <strong>Application temporairement inaccessible</strong>
-      <p>Lectio est actuellement en chantier afin de retravailler son moteur et son expérience utilisateur. L’accès direct est mis en pause le temps des travaux.</p>
-    </div>
-    <div class="actions">
-      <a class="btn btn-primary" href="./index.html#projets">← Retour au portfolio</a>
-      <a class="btn btn-secondary" href="./pipstudio.html">Découvrir PipStudio →</a>
-    </div>
-  </article>
-</main>
-<footer>Benjamin Minko · Portfolio</footer>
-<script>
-(function(){
-  var btn=document.getElementById('theme-toggle');
-  var sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>';
-  var moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"></path></svg>';
-  function sync(t){
-    document.documentElement.setAttribute('data-theme',t);
-    btn.innerHTML=t==='dark'?sun:moon;
-    btn.setAttribute('aria-label',t==='dark'?'Passer au mode clair':'Passer au mode sombre');
-    btn.setAttribute('title',t==='dark'?'Passer au mode clair':'Passer au mode sombre');
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#080c12">
+<title>Lectio — Synthétiseur Intelligent de Documents | Benjamin Minko</title>
+<meta name="description" content="Lectio transforme vos lectures et documents d'étude en synthèses vivantes grâce à l'IA. Résumé exécutif, questions critiques et carte de concepts par Benjamin Minko.">
+<meta name="author" content="Benjamin Minko">
+<meta name="keywords" content="Lectio, synthétiseur de documents, IA, intelligence artificielle, lecture augmentée, Benjamin Minko, Gemini, résumé automatique, synthèse structurée">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://benjaminminko.com/lectio.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lectio — Synthétiseur Intelligent de Documents | Benjamin Minko">
+<meta property="og:description" content="Déposez un texte, l'essentiel émerge. Synthèse structurée, questions clés et cartographie conceptuelle par IA.">
+<meta property="og:url" content="https://benjaminminko.com/lectio.html">
+<meta property="og:site_name" content="Benjamin Minko">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/lectio-hero.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lectio — Synthétiseur Intelligent de Documents">
+<meta name="twitter:description" content="Déposez un texte, l'essentiel émerge. Extraction intelligente de concepts et connexions d'idées.">
+<meta name="twitter:image" content="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/lectio-hero.jpg">
+
+<!-- Structured Data JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lectio — Synthétiseur Intelligent de Documents",
+  "url": "https://benjaminminko.com/lectio.html",
+  "description": "Application d'intelligence artificielle pour analyser et synthétiser des documents académiques, généraux ou spirituels.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "creator": {
+    "@type": "Person",
+    "name": "Benjamin Minko",
+    "url": "https://benjaminminko.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
   }
-  sync(document.documentElement.getAttribute('data-theme')||'light');
-  btn.addEventListener('click',function(){
-    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    sync(next);
-    try{localStorage.setItem('bm_theme',next);}catch(e){}
-  });
-})();
+}
 </script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080c12'/%3E%3Cpath d='M22 72V28l28 24 28-24v44' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="lectio.css?v=20261219-glacial">
+</head>
+<body class="dark">
+<script>
+(function(){try{var t=localStorage.getItem('bm_theme')||localStorage.getItem('lectio-theme')||'dark';document.body.classList.toggle('dark',t==='dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f8f9fb':'#080c12');}catch(e){}})();
+</script>
+
+<!-- Header -->
+<header class="lec-header">
+  <nav class="lec-nav">
+    <a class="lec-brand" href="index.html#projets" aria-label="Retour au portfolio">
+      <span class="lec-brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h9l5 5v10a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19.5V6A1.5 1.5 0 0 1 5.5 4.5Z" stroke="var(--lec-gold)"/><path d="M14 4.5v5h5M8 13h8m-8 4h5" stroke="var(--lec-accent)"/></svg></span>
+      <span>Lectio<b>.</b></span>
+    </a>
+    <div class="lec-nav-center">
+      <span class="lec-tagline">Synthétiseur Intelligent de Documents</span>
+    </div>
+    <div class="lec-nav-actions">
+      <button type="button" id="theme-toggle" class="lec-icon-btn" title="Basculer thème sombre / clair" aria-label="Thème sombre">
+        <span id="theme-icon" class="lec-theme-icon" aria-hidden="true"></span>
+      </button>
+      <a href="index.html#projets" class="lec-back-link"><span aria-hidden="true">←</span> Portfolio</a>
+    </div>
+  </nav>
+</header>
+
+<main id="contenu">
+
+  <!-- Hero / Drop Zone -->
+  <section class="lec-hero" id="hero-section">
+    <div class="lec-hero-inner">
+      <h1 class="lec-title">
+        Dépose un texte.<br>
+        <em>L'essentiel émerge.</em>
+      </h1>
+      <p class="lec-subtitle">Lectio analyse vos documents et en extrait un résumé structuré, les questions clés, les concepts principaux et les connexions entre idées.</p>
+
+      <!-- Drop Zone -->
+      <div class="lec-drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="Déposer ou coller un texte à analyser">
+        <div class="lec-drop-content" id="drop-content">
+          <div class="lec-drop-icon" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <rect x="4" y="8" width="48" height="40" rx="6" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M28 18v20M18 28h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="lec-drop-label">Glisse un fichier <strong>.txt</strong> ou <strong>.pdf</strong> ici</p>
+          <p class="lec-drop-or">— ou —</p>
+          <div class="lec-drop-actions">
+            <button type="button" class="lec-btn lec-btn-primary" id="paste-btn">
+              <svg class="lec-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8zM6 7H5v13h14V7h-1M9 12h6m-6 4h6"></path></svg> Coller un texte
+            </button>
+            <label class="lec-btn lec-btn-secondary" for="file-input">
+              <svg class="lec-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3zM3 10h18"></path></svg> Parcourir
+            </label>
+            <input type="file" id="file-input" accept=".txt,.pdf,.md" class="sr-only">
+          </div>
+          <p class="lec-drop-hint">Le texte est analysé localement. Seule la synthèse passe par l'IA.</p>
+        </div>
+        <!-- Paste textarea (hidden by default) -->
+        <div class="lec-paste-area" id="paste-area" hidden>
+          <textarea id="paste-textarea" class="lec-textarea" placeholder="Collez votre texte ici..." rows="10"></textarea>
+          <div class="lec-paste-actions">
+            <button type="button" class="lec-btn lec-btn-secondary" id="cancel-paste">Annuler</button>
+            <button type="button" class="lec-btn lec-btn-primary" id="confirm-paste">Analyser ce texte</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode selector -->
+      <div class="lec-modes" id="mode-selector">
+        <span class="lec-modes-label">Mode d'analyse :</span>
+        <div class="lec-mode-pills" role="radiogroup" aria-label="Mode d'analyse">
+          <button type="button" class="lec-mode active" data-mode="academic" role="radio" aria-checked="true">
+            Académique
+          </button>
+          <button type="button" class="lec-mode" data-mode="general" role="radio" aria-checked="false">
+            Général
+          </button>
+          <button type="button" class="lec-mode" data-mode="meditation" role="radio" aria-checked="false">
+            Méditation
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick interactive samples -->
+      <div class="lec-samples" id="samples-selector">
+        <span class="lec-samples-label">Ou explorer un exemple interactif sans clé API :</span>
+        <div class="lec-samples-list">
+          <button type="button" class="lec-sample-btn" data-sample="actuariat">
+            <span>Mortalité & Stacking (Actuariat)</span>
+          </button>
+          <button type="button" class="lec-sample-btn" data-sample="philosophie">
+            <span>Architecture du Temps (Sénèque)</span>
+          </button>
+          <button type="button" class="lec-sample-btn" data-sample="foi">
+            <span>Compter nos jours (Psaume 90)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Processing State -->
+  <section class="lec-processing" id="processing-section" hidden>
+    <div class="lec-processing-inner">
+      <div class="lec-spinner-ring" aria-hidden="true">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" stroke-width="3" fill="none" stroke="#d7d5ca" />
+          <circle cx="40" cy="40" r="34" stroke-width="3" fill="none" stroke="#a7422d" stroke-dasharray="60 154" stroke-linecap="round" class="lec-spinner-arc"/>
+        </svg>
+      </div>
+      <h2 class="lec-processing-title">Lectio analyse votre document...</h2>
+      <p class="lec-processing-sub" id="processing-status">Extraction du contenu en cours</p>
+      <div class="lec-progress-bar">
+        <div class="lec-progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="lec-results" id="results-section" hidden>
+    <div class="lec-results-inner">
+
+      <!-- Document Info Bar -->
+      <div class="lec-doc-bar">
+        <div class="lec-doc-info">
+          <div>
+            <strong id="doc-name">Document</strong>
+            <span id="doc-stats" class="lec-doc-stats"></span>
+          </div>
+        </div>
+        <div class="lec-doc-actions">
+          <button type="button" class="lec-btn lec-btn-ghost" id="copy-all-btn">
+            <svg class="lec-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v13H8zM5 16H4V3h11v2"></path></svg> Copier tout
+          </button>
+          <button type="button" class="lec-btn lec-btn-ghost" id="new-analysis-btn">
+            Nouvelle analyse
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="lec-tabs" role="tablist" aria-label="Sections de l'analyse">
+        <button type="button" class="lec-tab active" role="tab" data-tab="summary" aria-selected="true" id="tab-summary">Synthèse</button>
+        <button type="button" class="lec-tab" role="tab" data-tab="questions" aria-selected="false" id="tab-questions">Questions clés</button>
+        <button type="button" class="lec-tab" role="tab" data-tab="concepts" aria-selected="false" id="tab-concepts">Concepts</button>
+        <button type="button" class="lec-tab" role="tab" data-tab="connections" aria-selected="false" id="tab-connections">Connexions</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="lec-panel active" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+        <div class="lec-card">
+          <div class="lec-card-header">
+            <span class="lec-card-badge">SYNTHÈSE STRUCTURÉE</span>
+            <button type="button" class="lec-copy-section" data-section="summary" title="Copier la synthèse" aria-label="Copier la synthèse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v13H8zM5 16H4V3h11v2"></path></svg></button>
+          </div>
+          <div class="lec-card-body" id="summary-content">
+            <!-- AI generated content -->
+          </div>
+        </div>
+      </div>
+
+      <div class="lec-panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
+        <div class="lec-card">
+          <div class="lec-card-header">
+            <span class="lec-card-badge">QUESTIONS CLÉS</span>
+            <button type="button" class="lec-copy-section" data-section="questions" title="Copier les questions" aria-label="Copier les questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v13H8zM5 16H4V3h11v2"></path></svg></button>
+          </div>
+          <div class="lec-card-body" id="questions-content">
+          </div>
+        </div>
+      </div>
+
+      <div class="lec-panel" id="panel-concepts" role="tabpanel" aria-labelledby="tab-concepts" hidden>
+        <div class="lec-card">
+          <div class="lec-card-header">
+            <span class="lec-card-badge">CONCEPTS PRINCIPAUX</span>
+            <button type="button" class="lec-copy-section" data-section="concepts" title="Copier les concepts" aria-label="Copier les concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v13H8zM5 16H4V3h11v2"></path></svg></button>
+          </div>
+          <div class="lec-card-body" id="concepts-content">
+          </div>
+        </div>
+      </div>
+
+      <div class="lec-panel" id="panel-connections" role="tabpanel" aria-labelledby="tab-connections" hidden>
+        <div class="lec-card">
+          <div class="lec-card-header">
+            <span class="lec-card-badge">CONNEXIONS ENTRE IDÉES</span>
+            <button type="button" class="lec-copy-section" data-section="connections" title="Copier les connexions" aria-label="Copier les connexions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v13H8zM5 16H4V3h11v2"></path></svg></button>
+          </div>
+          <div class="lec-card-body" id="connections-content">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div class="lec-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- API Key Dialog -->
+<dialog id="api-key-dialog" class="lec-dialog">
+  <div class="lec-dialog-body">
+    <h2 class="lec-dialog-title">Clé API Gemini</h2>
+    <p class="lec-dialog-desc">Pour analyser vos documents, Lectio utilise l'API Gemini (gratuite). Votre clé est stockée uniquement dans votre navigateur.</p>
+    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="lec-dialog-link">Obtenir une clé gratuite sur AI Studio</a>
+    <input type="password" id="api-key-input" class="lec-input" placeholder="Collez votre clé API ici..." autocomplete="off">
+    <div class="lec-dialog-actions">
+      <button type="button" class="lec-btn lec-btn-secondary" id="cancel-api-key">Annuler</button>
+      <button type="button" class="lec-btn lec-btn-secondary" id="dialog-sample-btn">Tester un exemple sans clé</button>
+      <button type="button" class="lec-btn lec-btn-primary" id="save-api-key">Enregistrer</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Footer -->
+<footer class="lec-footer">
+  <a class="lec-footer-brand" href="index.html">bm.</a>
+  <span>© <span id="year">2026</span> Benjamin Minko · Lectio — Synthétiseur Intelligent</span>
+  <a href="index.html#contact">Contact</a>
+</footer>
+
+<script src="lectio.js"></script>
 </body>
 </html>

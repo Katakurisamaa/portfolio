@@ -36,8 +36,24 @@ def generate_sitemap(projects):
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>""",
-        # Applications en chantier (temporairement en pause) :
-        # /planificateur.html, /lectio.html, /verbum.html
+        f"""  <url>
+    <loc>{base}/planificateur.html</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>""",
+        f"""  <url>
+    <loc>{base}/lectio.html</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>""",
+        f"""  <url>
+    <loc>{base}/verbum.html</loc>
+    <lastmod>{today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>""",
         f"""  <url>
     <loc>{base}/pipstudio.html</loc>
     <lastmod>{today}</lastmod>

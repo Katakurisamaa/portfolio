@@ -1,66 +1,49 @@
-"""Public sections, generated alongside the static portfolio (Du Bois Data Portraits system)."""
+"""Public sections, generated alongside the static portfolio (Nocturne Glacial System)."""
 from html import escape
 import hashlib, re, unicodedata
 
 EMBLEMS = {
     '__all__': (
-        '<svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true">'
-        '<rect x="3" y="3" width="19" height="19" fill="var(--crimson)"/>'
-        '<rect x="26" y="3" width="19" height="19" fill="var(--emerald)"/>'
-        '<rect x="3" y="26" width="19" height="19" fill="var(--gold)"/>'
-        '<rect x="26" y="26" width="19" height="19" fill="var(--ink)"/>'
+        '<svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<rect x="3.5" y="3.5" width="7" height="7" rx="2" stroke="var(--teal)"/>'
+        '<rect x="13.5" y="3.5" width="7" height="7" rx="2" stroke="var(--blue)"/>'
+        '<rect x="3.5" y="13.5" width="7" height="7" rx="2" stroke="var(--slate)"/>'
+        '<rect x="13.5" y="13.5" width="7" height="7" rx="2" stroke="var(--teal)"/>'
         '</svg>'
     ),
     'Actuariat & data': (
-        '<svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true">'
-        '<circle cx="24" cy="24" r="20" fill="none" stroke="var(--crimson)" stroke-width="4.2"/>'
-        '<circle cx="24" cy="24" r="13" fill="none" stroke="var(--emerald)" stroke-width="4.2"/>'
-        '<circle cx="24" cy="24" r="6" fill="none" stroke="var(--gold)" stroke-width="4"/>'
-        '<circle cx="24" cy="24" r="2.2" fill="var(--ink)"/>'
+        '<svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M3.5 18.5h17" stroke="var(--muted)"/>'
+        '<path d="M4.5 16.5c2.2 0 3.2-10 7.5-10s5.3 10 7.5 10" stroke="var(--teal)"/>'
+        '<path d="M12 6.5v12" stroke="var(--blue)" stroke-dasharray="2 2.5"/>'
         '</svg>'
     ),
     'Web': (
-        '<svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true">'
-        '<rect x="4" y="6" width="40" height="7" fill="var(--ink)"/>'
-        '<rect x="4" y="16" width="31" height="7" fill="var(--crimson)"/>'
-        '<rect x="4" y="26" width="23" height="7" fill="var(--gold)"/>'
-        '<rect x="4" y="36" width="14" height="7" fill="var(--emerald)"/>'
+        '<svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M8.5 8 4 12l4.5 4" stroke="var(--teal)"/>'
+        '<path d="M15.5 8 20 12l-4.5 4" stroke="var(--blue)"/>'
+        '<path d="M13.5 6 10.5 18" stroke="var(--slate)"/>'
         '</svg>'
     ),
     'IA': (
-        '<svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true">'
-        '<rect x="4" y="4" width="8" height="8" fill="var(--emerald)"/>'
-        '<rect x="15" y="4" width="8" height="8" fill="var(--emerald)"/>'
-        '<rect x="26" y="4" width="8" height="8" fill="var(--gold)"/>'
-        '<rect x="37" y="4" width="8" height="8" fill="var(--crimson)"/>'
-        '<rect x="4" y="15" width="8" height="8" fill="var(--emerald)"/>'
-        '<rect x="15" y="15" width="8" height="8" fill="var(--ink)"/>'
-        '<rect x="26" y="15" width="8" height="8" fill="var(--gold)"/>'
-        '<rect x="37" y="15" width="8" height="8" fill="var(--ink)"/>'
-        '<rect x="4" y="26" width="8" height="8" fill="var(--gold)"/>'
-        '<rect x="15" y="26" width="8" height="8" fill="var(--crimson)"/>'
-        '<rect x="26" y="26" width="8" height="8" fill="var(--emerald)"/>'
-        '<rect x="37" y="26" width="8" height="8" fill="var(--gold)"/>'
-        '<rect x="4" y="37" width="8" height="8" fill="var(--ink)"/>'
-        '<rect x="15" y="37" width="8" height="8" fill="var(--emerald)"/>'
-        '<rect x="26" y="37" width="8" height="8" fill="var(--crimson)"/>'
-        '<rect x="37" y="37" width="8" height="8" fill="var(--emerald)"/>'
+        '<svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="12" cy="5.5" r="2.2" stroke="var(--teal)"/>'
+        '<circle cx="6" cy="17" r="2.2" stroke="var(--blue)"/>'
+        '<circle cx="18" cy="17" r="2.2" stroke="var(--blue)"/>'
+        '<path d="M10.9 7.4 7.1 15.1m6-7.7 3.8 7.7M8.2 17h7.6" stroke="var(--slate)"/>'
         '</svg>'
     ),
     'Lectures': (
-        '<svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true">'
-        '<rect x="4" y="18" width="8" height="26" fill="var(--crimson)"/>'
-        '<rect x="15" y="8" width="8" height="36" fill="var(--gold)"/>'
-        '<rect x="26" y="14" width="8" height="30" fill="var(--emerald)"/>'
-        '<rect x="37" y="24" width="8" height="20" fill="var(--ink)"/>'
+        '<svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h6v15.5H6a2.5 2.5 0 0 0-2.5 2V6.5Z" stroke="var(--blue)"/>'
+        '<path d="M20.5 6.5A2.5 2.5 0 0 0 18 4h-6v15.5h6a2.5 2.5 0 0 1 2.5 2V6.5Z" stroke="var(--teal)"/>'
         '</svg>'
     ),
     'Foi': (
-        '<svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true">'
-        '<path d="M24 4 A20 20 0 0 1 44 24 L34 24 A10 10 0 0 0 24 14 Z" fill="var(--crimson)"/>'
-        '<path d="M44 24 A20 20 0 0 1 24 44 L24 34 A10 10 0 0 0 34 24 Z" fill="var(--gold)"/>'
-        '<path d="M24 44 A20 20 0 0 1 4 24 L14 24 A10 10 0 0 0 24 34 Z" fill="var(--emerald)"/>'
-        '<path d="M4 24 A20 20 0 0 1 24 4 L24 14 A10 10 0 0 0 14 24 Z" fill="var(--ink)"/>'
+        '<svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="8.5" stroke="var(--line-strong)"/>'
+        '<path d="M12 6.5v11" stroke="var(--teal)"/>'
+        '<path d="M8.5 10.5h7" stroke="var(--blue)"/>'
         '</svg>'
     ),
 }

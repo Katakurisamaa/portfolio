@@ -976,8 +976,8 @@
     quizSessionPool: [],
     quizAnswerLocked: false,
 
-    // Audio, Voice Dictation & Theme
-    theme: localStorage.getItem('vb_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+    // Audio, Voice Dictation & Theme (Nocturne default, synced with bm_theme)
+    theme: localStorage.getItem('bm_theme') || localStorage.getItem('vb_theme') || 'dark',
     audioPlaying: false,
     audioLoop: false,
     audioLoopCount: 0,
@@ -1512,10 +1512,12 @@
   function initTheme() {
     const isDark = state.theme === 'dark';
     document.body.classList.toggle('dark', isDark);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#080c12' : '#f8f9fb');
     const icon = document.getElementById('theme-icon');
     if (icon) {
       icon.innerHTML = isDark
-        ? '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+        ? '<svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2m0 15v2M5.28 5.28l1.42 1.42m10.6 10.6 1.42 1.42M2.5 12h2m15 0h2M5.28 18.72l1.42-1.42m10.6-10.6 1.42-1.42"></path></svg>'
         : '<svg viewBox="0 0 24 24" focusable="false"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 8.7 8.7 0 1 0 20.5 15.4Z"></path></svg>';
     }
     const themeBtn = document.getElementById('theme-toggle');
@@ -1524,7 +1526,10 @@
 
   function toggleTheme() {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('vb_theme', state.theme);
+    try {
+      localStorage.setItem('bm_theme', state.theme);
+      localStorage.setItem('vb_theme', state.theme);
+    } catch {}
     initTheme();
   }
 

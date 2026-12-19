@@ -1,106 +1,581 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#efe6d5">
-<title>Rythme — En chantier | Benjamin Minko</title>
-<meta name="description" content="Rythme — Architecture de la Semaine est actuellement en chantier et temporairement en pause.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161513'/%3E%3Crect x='14' y='18' width='18' height='64' fill='%23a82022'/%3E%3Crect x='41' y='18' width='18' height='64' fill='%23c5932c'/%3E%3Crect x='68' y='18' width='18' height='64' fill='%231f543d'/%3E%3C/svg%3E">
-<script>
-(function(){try{var t=localStorage.getItem('bm_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
-<link rel="stylesheet" href="assets/fonts.css">
-<style>
-:root{color-scheme:light;--paper:#efe6d5;--surface:#f7f1e4;--surface-soft:#e5d9c3;--ink:#161513;--copy:#2d2b27;--muted:#5d5549;--line:#161513;--line-soft:#c7b99f;--crimson:#a82022;--crimson-hover:#87191b;--gold:#c5932c;--gold-ink:#6d4c08;--gold-tint:#f7ebd0;--emerald:#1f543d;--display:'Barlow Condensed','Arial Narrow',sans-serif;--sans:'Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#141311;--surface:#1d1b18;--surface-soft:#26231e;--ink:#f1e8d8;--copy:#d7cdba;--muted:#ada390;--line:#5b5347;--line-soft:#3a342c;--crimson:#d94440;--crimson-hover:#ea5b57;--gold:#e0ae46;--gold-ink:#f3cc7a;--gold-tint:#2e2514;--emerald:#3a8d67}
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased}
-::selection{background:var(--gold);color:#161513}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--crimson);outline-offset:3px}
-.frieze{display:grid;grid-template-columns:2fr 1.1fr 1.6fr .8fr 1.3fr;height:10px;border-bottom:2px solid var(--line)}
-.f1{background:var(--crimson)}.f2{background:var(--gold)}.f3{background:var(--emerald)}.f4{background:var(--ink)}
-.topbar{border-bottom:2px solid var(--line);background:var(--paper)}
-.topbar-inner{width:min(1320px,calc(100% - 2 * clamp(16px,3.6vw,56px)));margin-inline:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.03em;text-transform:uppercase}
-.brand b{color:var(--crimson)}
-.brand svg{width:20px;height:20px;flex:none}
-.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.theme-btn:hover{background:var(--ink);color:var(--paper)}
-.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-main{flex:1;display:grid;place-items:center;padding:clamp(28px,6vw,72px) 16px}
-.plate{width:min(740px,100%);background:var(--surface);border:2px dashed var(--gold);padding:clamp(24px,4.5vw,44px)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
-.pill-warn{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;background:var(--gold-tint);border:1.5px dashed var(--gold);color:var(--gold-ink);font-family:var(--mono);font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.pill-dot{width:8px;height:8px;background:var(--gold);flex:none}
-.pill-cat{display:inline-flex;align-items:center;padding:4px 10px;background:var(--crimson);color:#f7f1e4;font-family:var(--mono);font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:.96;text-transform:uppercase;margin:0 0 14px}
-.rule{width:140px;height:4px;background:var(--gold);margin-bottom:18px}
-.lead{margin:0 0 22px;color:var(--copy);font-size:1rem;line-height:1.66}
-.notice-box{padding:16px 18px;background:var(--paper);border:1.5px solid var(--line);margin-bottom:26px}
-.notice-box strong{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px;color:var(--ink)}
-.notice-box p{margin:0;font-size:.93rem;color:var(--copy)}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid transparent;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--crimson);border-color:var(--crimson);color:#f7f1e4}
-.btn-primary:hover{background:var(--crimson-hover);border-color:var(--gold)}
-.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.btn-secondary:hover{background:var(--ink);color:var(--paper)}
-footer{text-align:center;padding:18px 16px;font-family:var(--mono);font-size:.78rem;color:var(--muted);border-top:2px solid var(--line)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#080c12">
+  <title>Rythme — Planificateur hebdomadaire</title>
+  <meta name="description" content="Planificateur hebdomadaire pour organiser ses études, son travail, ses projets, ses activités personnelles et son repos. Modèles adaptables et exports PDF, calendrier ou image.">
+  <meta name="author" content="Benjamin Minko">
+  <meta name="keywords" content="Rythme, planificateur hebdomadaire, agenda, organisation, études, travail, projets, équilibre, calendrier">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://benjaminminko.com/planificateur.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rythme — Planificateur hebdomadaire">
+  <meta property="og:description" content="Organisez votre semaine selon vos priorités, vos activités personnelles et votre besoin de repos. Personnalisez votre planning et exportez-le.">
+  <meta property="og:url" content="https://benjaminminko.com/planificateur.html">
+  <meta property="og:site_name" content="Rythme">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/rythme-planner.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rythme — Planificateur hebdomadaire">
+  <meta name="twitter:description" content="Un planning hebdomadaire adaptable pour organiser vos priorités, vos activités et vos temps de repos.">
+  <meta name="twitter:image" content="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/rythme-planner.jpg">
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rythme — Architecture de la Semaine",
+    "url": "https://benjaminminko.com/planificateur.html",
+    "description": "Planificateur hebdomadaire interactif pour organiser les priorités, les activités personnelles et les temps de repos.",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "creator": {
+      "@type": "Person",
+      "name": "Benjamin Minko",
+      "url": "https://benjaminminko.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080c12'/%3E%3Cpath d='M22 72V28l28 24 28-24v44' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+  
+  <!-- Polices et styles globaux du portfolio -->
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=20261219-glacial">
+  <link rel="stylesheet" href="planificateur.css?v=20261219-glacial">
+
+  <!-- Script d'initialisation du thème sans scintillement -->
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('bm_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8f9fb' : '#080c12');
+      } catch (e) {}
+    })();
+  </script>
+  <script src="planificateur.js?v=20261219-glacial" defer></script>
 </head>
 <body>
-<div class="frieze" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f1"></i></div>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="./index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="2" width="6" height="20" fill="var(--crimson)"/><rect x="9" y="2" width="6" height="20" fill="var(--gold)"/><rect x="17" y="2" width="6" height="20" fill="var(--emerald)"/></svg>
-      <span>Benjamin Minko<b>.</b></span>
-    </a>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Passer au mode sombre" title="Passer au mode sombre"></button>
-  </div>
-</header>
-<main>
-  <article class="plate">
-    <div class="meta">
-      <span class="pill-warn"><span class="pill-dot" aria-hidden="true"></span>En chantier · Temporairement en pause</span>
-      <span class="pill-cat">Web</span>
+
+  <!-- Navigation Principale -->
+  <header class="header">
+    <nav class="nav wrap" aria-label="Navigation Rythme">
+      <div class="brand-group">
+        <a class="brand" href="#contenu" aria-label="Rythme, revenir au début du planificateur">
+          <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" stroke="var(--teal)"/><path d="M8 3.5v3m8-3v3M4 9.5h16M8.5 14h3m2.5 0h1.5" stroke="var(--blue)"/></svg></span>
+          <span>Rythme<b>.</b></span>
+        </a>
+        <span class="badge-app-tag">Planificateur<span class="badge-studio-suffix"> · hebdomadaire</span></span>
+      </div>
+
+      <div class="planner-nav-actions">
+        <a class="top-pill-link" href="index.html#projets" title="Retourner aux projets du portfolio">
+          <span aria-hidden="true">←</span> 
+          <span class="nav-portfolio-text"><span class="desktop-only-inline">Retour au </span>portfolio</span>
+        </a>
+        <button type="button" id="theme-toggle" class="top-pill-link theme-toggle-btn" aria-label="Basculer le thème">
+          <span id="theme-icon" class="theme-icon" aria-hidden="true"></span> <span id="theme-text" class="desktop-only-inline">Thème</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap planner-main" id="contenu">
+
+    <!-- En-tête éditorial du projet -->
+    <section class="planner-hero">
+      <div class="hero-left">
+        <h1 class="planner-title">Rythme<br><em>Une semaine à ta mesure.</em></h1>
+        <p class="planner-subtitle">
+          Organise tes études, ton travail, tes projets et tes activités personnelles.
+          Choisis tes priorités, planifie tes créneaux et garde de la place pour l’imprévu.
+        </p>
+      </div>
+
+      <!-- Carte d'instructions & points forts -->
+      <aside class="hero-card-guide">
+        <div class="guide-header">
+          <span class="guide-badge">COMMENT ÇA MARCHE</span>
+        </div>
+        <ul class="guide-list">
+          <li><strong>Organise par activité :</strong> Concentration, analyse, apprentissage, temps personnel, santé ou relations.</li>
+          <li><strong>Pars d’un modèle :</strong> Choisis un planning d’étude, de projet, équilibré ou allégé, puis adapte-le.</li>
+          <li><strong>Télécharge et emporte :</strong> Exporte en PDF haute résolution, fichier calendrier (.ics) ou image.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Barre d'outils & Contrôles de la Semaine -->
+    <section class="planner-toolbar-card" aria-label="Gestion de la semaine" id="ma-semaine">
+      <div class="toolbar-top">
+        
+        <!-- Navigation temporelle -->
+        <div class="week-selector-group">
+          <div class="week-nav-row">
+            <button type="button" id="prev-week" class="tool-btn-icon" aria-label="Semaine précédente" title="Semaine précédente">‹</button>
+            <div class="week-display">
+              <span class="week-label-sub" id="week-sublabel">Semaine actuelle</span>
+              <strong class="week-dates" id="week-dates-display">12 — 18 Octobre 2026</strong>
+            </div>
+            <button type="button" id="next-week" class="tool-btn-icon" aria-label="Semaine suivante" title="Semaine suivante">›</button>
+          </div>
+          <div class="week-meta-bar">
+            <button type="button" id="today-btn" class="tool-btn-subtle">Aujourd'hui</button>
+            <span class="week-total-badge" id="week-total-hours" hidden></span>
+          </div>
+        </div>
+
+        <!-- Presets et Actions -->
+        <div class="toolbar-actions">
+          <!-- Bouton Ajouter créneau (Action Principale) -->
+          <button type="button" id="add-slot-btn" class="button primary-cta toolbar-main-cta">
+            <span>＋</span> Nouveau créneau
+          </button>
+
+          <!-- Groupe d'actions secondaires -->
+          <div class="toolbar-secondary-group">
+            <!-- Dropdown Presets -->
+            <div class="dropdown-wrapper dropdown-flex">
+              <button type="button" id="preset-btn" class="tool-btn-outline" aria-expanded="false" aria-haspopup="true">
+                <span class="action-btn-text">Modèles</span> ▾
+              </button>
+              <div id="preset-menu" class="dropdown-popover" hidden>
+                <div class="popover-title">Choisis ton point de départ</div>
+                <p class="preset-menu-intro">Un planning prêt à adapter : tu pourras modifier les créneaux après l’avoir choisi.</p>
+                <button type="button" class="preset-option" data-preset="etudes">
+                  <strong>Études &amp; apprentissage</strong>
+                  <small>Pour organiser tes cours, tes révisions et un travail à rendre, tout en gardant du temps pour souffler.</small>
+                  <span class="preset-meta">23 créneaux · toute la semaine</span>
+                </button>
+                <button type="button" class="preset-option" data-preset="projet">
+                  <strong>Projet &amp; création</strong>
+                  <small>Pour faire avancer un projet : planifier, créer, vérifier le résultat et prévoir des pauses.</small>
+                  <span class="preset-meta">17 créneaux · toute la semaine</span>
+                </button>
+                <button type="button" class="preset-option" data-preset="equilibre">
+                  <strong>Travail &amp; équilibre personnel</strong>
+                  <small>Pour répartir travail, activités personnelles, mouvement, relations et repos.</small>
+                  <span class="preset-meta">21 créneaux · toute la semaine</span>
+                </button>
+                <button type="button" class="preset-option" data-preset="essentiel">
+                  <strong>Semaine allégée</strong>
+                  <small>Pour alléger ton agenda : une ou deux priorités par jour et de vrais temps libres.</small>
+                  <span class="preset-meta">11 créneaux · toute la semaine</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bouton Télécharger Dropdown -->
+            <div class="dropdown-wrapper dropdown-flex">
+              <button type="button" id="export-dropdown-btn" class="button export-cta" aria-expanded="false" aria-haspopup="true">
+                <span class="action-btn-text">Exporter</span> ▾
+              </button>
+              <div id="export-menu" class="dropdown-popover" hidden>
+                <div class="popover-title">Formater et exporter la semaine :</div>
+                <button type="button" class="export-item" id="export-pdf">
+                  <span class="export-icon" aria-hidden="true">PDF</span>
+                  <div>
+                    <strong>Imprimer ou Enregistrer en PDF A4</strong>
+                    <small>Mise en page éditoriale prête pour le papier ou tablette.</small>
+                  </div>
+                </button>
+                <button type="button" class="export-item" id="export-png">
+                  <span class="export-icon" aria-hidden="true">PNG</span>
+                  <div>
+                    <strong>Télécharger une image (PNG)</strong>
+                    <small>Enregistrer une vue de la semaine en haute résolution.</small>
+                  </div>
+                </button>
+                <button type="button" class="export-item" id="export-ics">
+                  <span class="export-icon" aria-hidden="true">ICS</span>
+                  <div>
+                    <strong>Exporter vers un calendrier (.ics)</strong>
+                    <small>Compatible avec Google Calendar, Apple Calendar et Outlook.</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bouton Raccourcis (Desktop uniquement) -->
+            <button type="button" id="shortcuts-btn" class="tool-btn-subtle desktop-only-inline" title="Raccourcis clavier (touche ?)">Raccourcis clavier</button>
+
+            <!-- Bouton Réinitialiser -->
+            <button type="button" id="reset-week-btn" class="tool-btn-icon reset-btn" title="Réinitialiser la semaine" aria-label="Réinitialiser la semaine">✕</button>
+          </div>
+        </div>
+
+      </div>
+
+      </div>
+
+      <div class="week-storage-row">
+        <p id="storage-status" role="status">Sauvegarde locale dans ce navigateur · chaque semaine est indépendante.</p>
+        <button type="button" id="copy-previous-week" class="tool-btn-subtle">Copier la semaine précédente</button>
+        <button type="button" id="undo-delete" class="tool-btn-subtle" hidden>Annuler la suppression</button>
+      </div>
+      <!-- Les 3 Intentions majeures de la semaine -->
+      <div class="week-intentions-block">
+        <div class="intentions-header">
+          <span class="intentions-label">3 INTENTIONS MAÎTRESSES POUR CETTE SEMAINE :</span>
+          <span class="intentions-hint">Qu'est-ce qui fera de cette semaine une réussite essentielle ?</span>
+        </div>
+        <div class="intentions-inputs">
+          <div class="intention-input-wrap">
+            <span class="intention-num">1</span>
+            <input type="text" id="intention-1" class="intention-input" placeholder="Ex. Terminer un travail important cette semaine...">
+          </div>
+          <div class="intention-input-wrap">
+            <span class="intention-num">2</span>
+            <input type="text" id="intention-2" class="intention-input" placeholder="Ex. Réserver deux plages pour avancer sans interruption...">
+          </div>
+          <div class="intention-input-wrap">
+            <span class="intention-num">3</span>
+            <input type="text" id="intention-3" class="intention-input" placeholder="Ex. Garder du temps pour bouger et me reposer...">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catégories de temps -->
+    <section class="energy-legend-bar" aria-label="Catégories de temps">
+      <span class="legend-title">CATÉGORIES :</span>
+      <div class="legend-pills">
+        <span class="energy-pill tone-deepwork"><i class="energy-dot"></i> Concentration &amp; création</span>
+        <span class="energy-pill tone-data"><i class="energy-dot"></i> Analyse &amp; organisation</span>
+        <span class="energy-pill tone-reading"><i class="energy-dot"></i> Apprentissage</span>
+        <span class="energy-pill tone-faith"><i class="energy-dot"></i> Temps personnel</span>
+        <span class="energy-pill tone-vitality"><i class="energy-dot"></i> Santé &amp; mouvement</span>
+        <span class="energy-pill tone-social"><i class="energy-dot"></i> Relations &amp; vie sociale</span>
+      </div>
+    </section>
+
+    <!-- GRILLE PRINCIPALE DE LA SEMAINE (Lundi à Dimanche) -->
+    <nav id="day-navigation" class="day-navigation" aria-label="Aller à un jour"></nav>
+    <p class="grid-help">Sélectionne un créneau pour le modifier. Sur ordinateur, tu peux aussi le déplacer vers un autre jour.</p>
+    <section class="planner-grid-wrapper" aria-label="Grille de la semaine">
+      <div class="planner-grid" id="planner-grid">
+        <!-- Rendu dynamique en JS : 7 colonnes pour les 7 jours de la semaine -->
+      </div>
+    </section>
+
+    <!-- Tableau de bord : répartition du temps -->
+    <section class="planner-analytics-section" aria-labelledby="analytics-heading">
+      <div class="analytics-card">
+        <div class="analytics-top">
+          <div>
+            <p class="eyebrow">UNE VUE D’ENSEMBLE</p>
+            <h2 id="analytics-heading">Où va ton temps ?</h2>
+            <p class="analytics-sub">Durée prévue par activité et chevauchements à vérifier.</p>
+          </div>
+          <div class="harmony-badge-box" id="harmony-badge-container">
+            <div class="harmony-ring-wrap">
+              <svg class="harmony-ring-svg" viewBox="0 0 100 100" width="84" height="84" aria-hidden="true">
+                <circle class="harmony-ring-bg" cx="50" cy="50" r="38" stroke-width="7" fill="none" />
+                <circle id="harmony-ring-progress" class="harmony-ring-progress" cx="50" cy="50" r="38" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="23.87" />
+              </svg>
+              <div class="harmony-ring-center">
+                <span class="harmony-score" id="harmony-score">0</span>
+              </div>
+            </div>
+            <div class="harmony-status" id="harmony-status">créneaux planifiés</div>
+          </div>
+        </div>
+
+        <!-- Barres de répartition des énergies -->
+        <div class="analytics-bars" id="analytics-bars">
+          <!-- Injecté dynamiquement en JavaScript -->
+        </div>
+
+        <!-- Analyse qualitative & maxime -->
+        <div class="analytics-footer">
+          <div class="analytics-insight" id="analytics-insight">
+            <span>Ajoute un créneau pour découvrir la répartition de ta semaine.</span>
+          </div>
+          <blockquote class="planner-quote" id="planner-quote">
+            « Une semaine bien pensée laisse de la place à l’essentiel et à l’imprévu. »
+            <cite>— Rythme</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALE : AJOUTER OU MODIFIER UN CRÉNEAU -->
+  <dialog id="slot-dialog" class="planner-dialog" aria-labelledby="slot-dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="slot-dialog-title">Nouveau bloc de temps</h2>
+        <button type="button" id="close-slot-dialog" class="dialog-close-btn" aria-label="Fermer la boîte de dialogue">✕</button>
+      </div>
+
+      <form id="slot-form">
+        <input type="hidden" id="slot-id">
+
+        <!-- Sélection du jour personnalisée -->
+        <label id="slot-day-label">Jour de la semaine</label>
+        <div class="custom-select-wrapper" id="custom-day-select">
+          <button type="button" class="custom-select-trigger" id="day-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="slot-day-label day-select-trigger">
+            <span class="custom-select-value" id="day-select-value">Lundi</span>
+            <span class="custom-select-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="custom-select-dropdown" id="day-select-dropdown" role="listbox" aria-labelledby="slot-day-label" hidden>
+            <div class="custom-select-option is-selected" role="option" data-value="1" aria-selected="true" tabindex="0">
+              <span class="day-opt-name">Lundi</span>
+              <span class="day-opt-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="custom-select-option" role="option" data-value="2" aria-selected="false" tabindex="0">
+              <span class="day-opt-name">Mardi</span>
+              <span class="day-opt-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="custom-select-option" role="option" data-value="3" aria-selected="false" tabindex="0">
+              <span class="day-opt-name">Mercredi</span>
+              <span class="day-opt-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="custom-select-option" role="option" data-value="4" aria-selected="false" tabindex="0">
+              <span class="day-opt-name">Jeudi</span>
+              <span class="day-opt-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="custom-select-option" role="option" data-value="5" aria-selected="false" tabindex="0">
+              <span class="day-opt-name">Vendredi</span>
+              <span class="day-opt-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="custom-select-option" role="option" data-value="6" aria-selected="false" tabindex="0">
+              <span class="day-opt-name">Samedi</span>
+              <span class="day-opt-check" aria-hidden="true">✓</span>
+            </div>
+            <div class="custom-select-option" role="option" data-value="0" aria-selected="false" tabindex="0">
+              <span class="day-opt-name">Dimanche</span>
+              <span class="day-opt-check" aria-hidden="true">✓</span>
+            </div>
+          </div>
+          <select id="slot-day" name="slot-day" hidden aria-hidden="true" tabindex="-1">
+            <option value="1">Lundi</option>
+            <option value="2">Mardi</option>
+            <option value="3">Mercredi</option>
+            <option value="4">Jeudi</option>
+            <option value="5">Vendredi</option>
+            <option value="6">Samedi</option>
+            <option value="0">Dimanche</option>
+          </select>
+        </div>
+
+        <!-- Titre du bloc -->
+        <label for="slot-title">Intention ou Activité <span>*</span></label>
+        <input type="text" id="slot-title" required maxlength="120" placeholder="Ex. Préparer un cours, avancer un projet, prendre une pause...">
+
+        <!-- Horaires (Début & Fin) -->
+        <div class="dialog-two-fields">
+          <div>
+            <label for="slot-start">Heure de début <span>*</span></label>
+            <input type="time" id="slot-start" required value="09:00">
+          </div>
+          <div>
+            <label for="slot-end">Heure de fin <span>*</span></label>
+            <input type="time" id="slot-end" required value="12:00">
+          </div>
+        </div>
+
+        <!-- Choix de l'énergie / catégorie -->
+        <label>Type d’activité</label>
+        <p class="field-help category-help">Choisis la catégorie qui décrit le mieux ce créneau.</p>
+        <div class="energy-selector-grid" role="radiogroup" aria-label="Catégorie de temps">
+          <label class="energy-radio-card tone-deepwork">
+            <input type="radio" name="energy-type" value="deepwork" checked>
+            <span class="radio-custom"></span>
+            <div class="energy-card-info">
+              <strong>Concentration &amp; création</strong>
+              <small>Travail exigeant, projet, rédaction</small>
+            </div>
+          </label>
+
+          <label class="energy-radio-card tone-data">
+            <input type="radio" name="energy-type" value="data">
+            <span class="radio-custom"></span>
+            <div class="energy-card-info">
+              <strong>Analyse &amp; organisation</strong>
+              <small>Étude, planification, tâches pratiques</small>
+            </div>
+          </label>
+
+          <label class="energy-radio-card tone-reading">
+            <input type="radio" name="energy-type" value="reading">
+            <span class="radio-custom"></span>
+            <div class="energy-card-info">
+              <strong>Apprentissage</strong>
+              <small>Lecture, cours, recherche d’information</small>
+            </div>
+          </label>
+
+          <label class="energy-radio-card tone-faith">
+            <input type="radio" name="energy-type" value="faith">
+            <span class="radio-custom"></span>
+            <div class="energy-card-info">
+              <strong>Temps personnel</strong>
+              <small>Pause, réflexion, activité calme ou temps pour soi</small>
+            </div>
+          </label>
+
+          <label class="energy-radio-card tone-vitality">
+            <input type="radio" name="energy-type" value="vitality">
+            <span class="radio-custom"></span>
+            <div class="energy-card-info">
+              <strong>Santé &amp; mouvement</strong>
+              <small>Sport, marche, récupération</small>
+            </div>
+          </label>
+
+          <label class="energy-radio-card tone-social">
+            <input type="radio" name="energy-type" value="social">
+            <span class="radio-custom"></span>
+            <div class="energy-card-info">
+              <strong>Relations &amp; vie sociale</strong>
+              <small>Famille, proches, activités collectives</small>
+            </div>
+          </label>
+        </div>
+
+        <!-- Note complémentaire -->
+        <label for="slot-notes">Précision ou objectif du créneau <small>(facultatif)</small></label>
+        <textarea id="slot-notes" rows="2" maxlength="300" placeholder="Ex. Prévoir une pause et éviter les notifications..."></textarea>
+
+        <!-- Actions -->
+        <div class="dialog-actions">
+          <button type="button" id="delete-slot-btn" class="button danger-btn" hidden>Supprimer</button>
+          <div class="dialog-right-actions">
+            <button type="button" id="cancel-slot-dialog" class="tool-btn-subtle">Annuler</button>
+            <button type="submit" class="button primary-cta">Valider le créneau</button>
+          </div>
+        </div>
+      </form>
     </div>
-    <h1>Rythme — Architecture de la Semaine</h1>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead">Un planificateur hebdomadaire interactif, épuré et sophistiqué. Conçu pour équilibrer travail profond (deep work), modélisation, lectures et foi. Teste en direct et télécharge ton planning en PDF d’art, en fichier calendrier (.ics) ou en image haute définition.</p>
-    <div class="notice-box" role="status">
-      <strong>Application temporairement inaccessible</strong>
-      <p>Rythme est actuellement en chantier afin de repenser son interface et ses fonctionnalités. L’accès direct est mis en pause le temps des travaux.</p>
+  </dialog>
+
+  <!-- MODALE : RACCOURCIS CLAVIER -->
+  <dialog id="shortcuts-dialog" class="planner-dialog" aria-labelledby="shortcuts-dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="shortcuts-dialog-title">Raccourcis clavier</h2>
+        <button type="button" id="close-shortcuts-dialog" class="dialog-close-btn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item"><kbd>N</kbd> <span>Nouveau créneau</span></div>
+        <div class="shortcut-item"><kbd>P</kbd> <span>Ouvrir les Presets d'inspiration</span></div>
+        <div class="shortcut-item"><kbd>T</kbd> <span>Revenir à Aujourd'hui</span></div>
+        <div class="shortcut-item"><kbd>←</kbd> <span>Semaine précédente</span></div>
+        <div class="shortcut-item"><kbd>→</kbd> <span>Semaine suivante</span></div>
+        <div class="shortcut-item"><kbd>?</kbd> <span>Afficher cette aide</span></div>
+        <div class="shortcut-item"><kbd>Échap</kbd> <span>Fermer la boîte active</span></div>
+      </div>
+      <div class="dialog-actions" style="margin-top:20px; justify-content: flex-end;">
+        <button type="button" id="ok-shortcuts-dialog" class="button primary-cta">Fermer</button>
+      </div>
     </div>
-    <div class="actions">
-      <a class="btn btn-primary" href="./index.html#projets">← Retour au portfolio</a>
-      <a class="btn btn-secondary" href="./pipstudio.html">Découvrir PipStudio →</a>
+  </dialog>
+
+  <!-- MODALE PERSONNALISÉE : CONFIRMATION DE RÉINITIALISATION -->
+  <dialog id="reset-confirm-dialog" class="planner-dialog" aria-labelledby="reset-dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="reset-dialog-title">Réinitialiser la semaine</h2>
+        <button type="button" id="close-reset-dialog" class="dialog-close-btn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="confirm-dialog-body">
+        <div class="confirm-dialog-icon" aria-hidden="true">!</div>
+        <div class="confirm-dialog-message">
+          <p class="confirm-main-question">Effacer tous les créneaux et réinitialiser la semaine ?</p>
+          <p class="confirm-sub-text">
+            Cette action supprimera tous les créneaux planifiés ainsi que vos 3 intentions pour cette semaine. 
+            Cette opération est irréversible.
+          </p>
+        </div>
+      </div>
+      <div class="dialog-actions confirm-dialog-actions">
+        <button type="button" id="cancel-reset-dialog" class="tool-btn-subtle">Annuler</button>
+        <button type="button" id="confirm-reset-btn" class="button danger-cta">
+          <span>✕</span> Effacer et réinitialiser
+        </button>
+      </div>
     </div>
-  </article>
-</main>
-<footer>Benjamin Minko · Portfolio</footer>
-<script>
-(function(){
-  var btn=document.getElementById('theme-toggle');
-  var sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>';
-  var moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"></path></svg>';
-  function sync(t){
-    document.documentElement.setAttribute('data-theme',t);
-    btn.innerHTML=t==='dark'?sun:moon;
-    btn.setAttribute('aria-label',t==='dark'?'Passer au mode clair':'Passer au mode sombre');
-    btn.setAttribute('title',t==='dark'?'Passer au mode clair':'Passer au mode sombre');
-  }
-  sync(document.documentElement.getAttribute('data-theme')||'light');
-  btn.addEventListener('click',function(){
-    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    sync(next);
-    try{localStorage.setItem('bm_theme',next);}catch(e){}
-  });
-})();
-</script>
+  </dialog>
+
+  <!-- MODALE PERSONNALISÉE : CONFIRMATION DE SUPPRESSION D'UN CRÉNEAU -->
+  <dialog id="delete-slot-confirm-dialog" class="planner-dialog" aria-labelledby="delete-slot-dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="delete-slot-dialog-title">Supprimer le créneau</h2>
+        <button type="button" id="close-delete-slot-dialog" class="dialog-close-btn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="confirm-dialog-body">
+        <div class="confirm-dialog-icon" aria-hidden="true">!</div>
+        <div class="confirm-dialog-message">
+          <p class="confirm-main-question" id="delete-slot-question">Supprimer définitivement ce créneau ?</p>
+          <p class="confirm-sub-text">
+            Ce bloc de temps sera retiré de votre planning hebdomadaire.
+          </p>
+        </div>
+      </div>
+      <div class="dialog-actions confirm-dialog-actions">
+        <button type="button" id="cancel-delete-slot-dialog" class="tool-btn-subtle">Annuler</button>
+        <button type="button" id="confirm-delete-slot-btn" class="button danger-cta">
+          <span>✕</span> Supprimer le créneau
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODALE PERSONNALISÉE : CONFIRMATION GÉNÉRALE (Presets, Import, Duplication) -->
+  <dialog id="generic-confirm-dialog" class="planner-dialog" aria-labelledby="generic-confirm-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="generic-confirm-title">Confirmation</h2>
+        <button type="button" id="close-generic-confirm-dialog" class="dialog-close-btn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="confirm-dialog-body">
+        <div class="confirm-dialog-icon" id="generic-confirm-icon" aria-hidden="true">i</div>
+        <div class="confirm-dialog-message">
+          <p class="confirm-main-question" id="generic-confirm-question">Êtes-vous sûr ?</p>
+          <p class="confirm-sub-text" id="generic-confirm-sub">
+            Cette action va modifier vos créneaux actuels.
+          </p>
+        </div>
+      </div>
+      <div class="dialog-actions confirm-dialog-actions">
+        <button type="button" id="cancel-generic-confirm-btn" class="tool-btn-subtle">Annuler</button>
+        <button type="button" id="confirm-generic-confirm-btn" class="button primary-cta">
+          <span id="generic-confirm-btn-text">Confirmer</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast de confirmation -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Zone invisible pour impression A4 vectorielle -->
+  <div id="print-area" class="print-only" aria-hidden="true"></div>
+
+  <!-- Pied de page -->
+  <footer class="footer wrap">
+    <div class="brand">Rythme<b>.</b></div>
+    <span>Un espace pour organiser la semaine à sa façon.</span>
+    <a class="text-link" href="/">Retour au portfolio</a>
+  </footer>
+
 </body>
 </html>

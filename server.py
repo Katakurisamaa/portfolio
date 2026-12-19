@@ -189,12 +189,8 @@ def validate_projects(items):
         result.append(p)
     return result
 
-PAUSED_APP_IDS = {
-    '7f1a6c80-4521-4f30-80a9-1c9f4d71e21b',  # Rythme — Architecture de la Semaine
-    'a2c7e3f1-8b4d-4e9a-b1f6-d5a8c3e7f2b9',  # Lectio — Synthétiseur Intelligent
-    'c4e1a8b2-5f3d-4c7e-9a6b-8d1e2f3a4b5c',  # Verbum — Mémorisation des Écritures
-}
-PAUSED_APP_URLS = {'/planificateur.html', '/lectio.html', '/verbum.html'}
+PAUSED_APP_IDS = set()
+PAUSED_APP_URLS = set()
 
 def is_paused_project(p):
     if p.get('paused') is True:

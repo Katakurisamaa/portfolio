@@ -2,105 +2,976 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#efe6d5">
-<title>Verbum — En chantier | Benjamin Minko</title>
-<meta name="description" content="Verbum — Mémorisation des Écritures est actuellement en chantier et temporairement en pause.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161513'/%3E%3Crect x='14' y='18' width='18' height='64' fill='%23a82022'/%3E%3Crect x='41' y='18' width='18' height='64' fill='%23c5932c'/%3E%3Crect x='68' y='18' width='18' height='64' fill='%231f543d'/%3E%3C/svg%3E">
-<script>
-(function(){try{var t=localStorage.getItem('bm_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
-<link rel="stylesheet" href="assets/fonts.css">
-<style>
-:root{color-scheme:light;--paper:#efe6d5;--surface:#f7f1e4;--surface-soft:#e5d9c3;--ink:#161513;--copy:#2d2b27;--muted:#5d5549;--line:#161513;--line-soft:#c7b99f;--crimson:#a82022;--crimson-hover:#87191b;--gold:#c5932c;--gold-ink:#6d4c08;--gold-tint:#f7ebd0;--emerald:#1f543d;--display:'Barlow Condensed','Arial Narrow',sans-serif;--sans:'Public Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#141311;--surface:#1d1b18;--surface-soft:#26231e;--ink:#f1e8d8;--copy:#d7cdba;--muted:#ada390;--line:#5b5347;--line-soft:#3a342c;--crimson:#d94440;--crimson-hover:#ea5b57;--gold:#e0ae46;--gold-ink:#f3cc7a;--gold-tint:#2e2514;--emerald:#3a8d67}
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased}
-::selection{background:var(--gold);color:#161513}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--crimson);outline-offset:3px}
-.frieze{display:grid;grid-template-columns:2fr 1.1fr 1.6fr .8fr 1.3fr;height:10px;border-bottom:2px solid var(--line)}
-.f1{background:var(--crimson)}.f2{background:var(--gold)}.f3{background:var(--emerald)}.f4{background:var(--ink)}
-.topbar{border-bottom:2px solid var(--line);background:var(--paper)}
-.topbar-inner{width:min(1320px,calc(100% - 2 * clamp(16px,3.6vw,56px)));margin-inline:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.03em;text-transform:uppercase}
-.brand b{color:var(--crimson)}
-.brand svg{width:20px;height:20px;flex:none}
-.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.theme-btn:hover{background:var(--ink);color:var(--paper)}
-.theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-main{flex:1;display:grid;place-items:center;padding:clamp(28px,6vw,72px) 16px}
-.plate{width:min(740px,100%);background:var(--surface);border:2px dashed var(--gold);padding:clamp(24px,4.5vw,44px)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
-.pill-warn{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;background:var(--gold-tint);border:1.5px dashed var(--gold);color:var(--gold-ink);font-family:var(--mono);font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.pill-dot{width:8px;height:8px;background:var(--gold);flex:none}
-.pill-cat{display:inline-flex;align-items:center;padding:4px 10px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:.96;text-transform:uppercase;margin:0 0 14px}
-.rule{width:140px;height:4px;background:var(--gold);margin-bottom:18px}
-.lead{margin:0 0 22px;color:var(--copy);font-size:1rem;line-height:1.66}
-.notice-box{padding:16px 18px;background:var(--paper);border:1.5px solid var(--line);margin-bottom:26px}
-.notice-box strong{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px;color:var(--ink)}
-.notice-box p{margin:0;font-size:.93rem;color:var(--copy)}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:2px solid transparent;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--crimson);border-color:var(--crimson);color:#f7f1e4}
-.btn-primary:hover{background:var(--crimson-hover);border-color:var(--gold)}
-.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.btn-secondary:hover{background:var(--ink);color:var(--paper)}
-footer{text-align:center;padding:18px 16px;font-family:var(--mono);font-size:.78rem;color:var(--muted);border-top:2px solid var(--line)}
-</style>
-</head>
-<body>
-<div class="frieze" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f1"></i></div>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="./index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="2" width="6" height="20" fill="var(--crimson)"/><rect x="9" y="2" width="6" height="20" fill="var(--gold)"/><rect x="17" y="2" width="6" height="20" fill="var(--emerald)"/></svg>
-      <span>Benjamin Minko<b>.</b></span>
-    </a>
-    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Passer au mode sombre" title="Passer au mode sombre"></button>
-  </div>
-</header>
-<main>
-  <article class="plate">
-    <div class="meta">
-      <span class="pill-warn"><span class="pill-dot" aria-hidden="true"></span>En chantier · Temporairement en pause</span>
-      <span class="pill-cat">IA</span>
-    </div>
-    <h1>Verbum — Mémorisation des Écritures</h1>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead">Un atelier biblique interactif pour graver la Parole dans son cœur. Mémorisation mot à mot avec analyse intelligente des écarts, jeu d’enquête pour identifier la référence d’un texte et flash quiz interactifs pour tester sa maîtrise des Écritures.</p>
-    <div class="notice-box" role="status">
-      <strong>Application temporairement inaccessible</strong>
-      <p>Verbum est actuellement en chantier afin d’affiner l’expérience et de préparer de futures améliorations. L’accès direct est mis en pause le temps des travaux.</p>
-    </div>
-    <div class="actions">
-      <a class="btn btn-primary" href="./index.html#projets">← Retour au portfolio</a>
-      <a class="btn btn-secondary" href="./pipstudio.html">Découvrir PipStudio →</a>
-    </div>
-  </article>
-</main>
-<footer>Benjamin Minko · Portfolio</footer>
-<script>
-(function(){
-  var btn=document.getElementById('theme-toggle');
-  var sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>';
-  var moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"></path></svg>';
-  function sync(t){
-    document.documentElement.setAttribute('data-theme',t);
-    btn.innerHTML=t==='dark'?sun:moon;
-    btn.setAttribute('aria-label',t==='dark'?'Passer au mode clair':'Passer au mode sombre');
-    btn.setAttribute('title',t==='dark'?'Passer au mode clair':'Passer au mode sombre');
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#080c12">
+<title>Verbum — Mémorisation & Maîtrise des Écritures | Benjamin Minko</title>
+<meta name="description" content="Verbum accompagne la mémorisation biblique avec comparaison mot à mot, exercices de références, quiz et suivi des progrès.">
+<meta name="author" content="Benjamin Minko">
+<meta name="keywords" content="Verbum, mémorisation biblique, verset biblique, méditation chrétienne, Louis Segond, Parole de Vie, quizz biblique, Benjamin Minko, IA chrétienne, étude biblique">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://benjaminminko.com/verbum.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verbum — Mémorisation & Maîtrise des Écritures | Benjamin Minko">
+<meta property="og:description" content="Un espace de mémorisation biblique avec comparaison mot à mot, exercices de références, quiz et suivi des progrès.">
+<meta property="og:url" content="https://benjaminminko.com/verbum.html">
+<meta property="og:site_name" content="Benjamin Minko">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/verbum-hero.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Verbum — Mémorisation & Maîtrise des Écritures">
+<meta name="twitter:description" content="Mémorisation guidée, exercices de références bibliques, quiz et suivi des progrès.">
+<meta name="twitter:image" content="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/verbum-hero.jpg">
+
+<!-- Structured Data JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Verbum — Mémorisation & Maîtrise des Écritures",
+  "url": "https://benjaminminko.com/verbum.html",
+  "description": "Application interactive d'étude et de mémorisation des textes bibliques avec analyse sémantique, modes d'entraînement progressifs et quiz.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "creator": {
+    "@type": "Person",
+    "name": "Benjamin Minko",
+    "url": "https://benjaminminko.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
   }
-  sync(document.documentElement.getAttribute('data-theme')||'light');
-  btn.addEventListener('click',function(){
-    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-    sync(next);
-    try{localStorage.setItem('bm_theme',next);}catch(e){}
-  });
-})();
+}
 </script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080c12'/%3E%3Cpath d='M22 72V28l28 24 28-24v44' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="verbum.css?v=20261219-glacial">
+</head>
+<body class="dark">
+<script>
+(function(){try{var t=localStorage.getItem('bm_theme')||localStorage.getItem('vb_theme')||'dark';document.body.classList.toggle('dark',t==='dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f8f9fb':'#080c12');}catch(e){}})();
+</script>
+
+<!-- Header -->
+<header class="vb-header">
+  <nav class="vb-nav">
+    <a class="vb-brand" href="index.html#projets" aria-label="Retour au portfolio">
+      <span class="vb-brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h6v15.5H6a2.5 2.5 0 0 0-2.5 2V6.5Z" stroke="var(--vb-gold)"/><path d="M20.5 6.5A2.5 2.5 0 0 0 18 4h-6v15.5h6a2.5 2.5 0 0 1 2.5 2V6.5Z" stroke="var(--vb-accent)"/></svg></span>
+      <span>Verbum<b>.</b></span>
+    </a>
+    <div class="vb-nav-center">
+      <span class="vb-tagline">Mémorisation &amp; Maîtrise des Écritures</span>
+    </div>
+    <div class="vb-nav-actions">
+      <button type="button" id="theme-toggle" class="vb-icon-btn" title="Basculer thème sombre / clair" aria-label="Thème sombre">
+        <span id="theme-icon" class="vb-theme-icon" aria-hidden="true"></span>
+      </button>
+      <a href="index.html#projets" class="vb-back-link"><span aria-hidden="true">←</span> Portfolio</a>
+    </div>
+  </nav>
+</header>
+
+<main id="contenu">
+
+  <!-- Hero Banner -->
+  <section class="vb-hero" id="hero-section">
+    <div class="vb-hero-inner">
+      <h1 class="vb-title">
+        Mémoriser un verset,<br>
+        <em>un mot à la fois.</em>
+      </h1>
+      <p class="vb-subtitle">
+        <em>« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »</em> (Psaume 119:105).
+        Choisis un passage, entraîne-toi à le restituer et repère précisément tes oublis. Explore aussi les références et révise les textes du corpus.
+      </p>
+
+      <!-- Quick Metrics Ribbon -->
+      <div class="vb-stats-ribbon" id="stats-ribbon">
+        <div class="vb-stat-item">
+          <span class="vb-stat-num" id="ribbon-count">0</span>
+          <span class="vb-stat-lbl">Versets pratiqués</span>
+        </div>
+        <div class="vb-stat-divider" aria-hidden="true"></div>
+        <div class="vb-stat-item">
+          <span class="vb-stat-num" id="ribbon-accuracy">0%</span>
+          <span class="vb-stat-lbl">Précision en dictée</span>
+        </div>
+        <div class="vb-stat-divider" aria-hidden="true"></div>
+        <div class="vb-stat-item vb-stat-item-action" id="ribbon-due-wrap" role="button" tabindex="0" title="Lancer la révision des versets arrivés à échéance">
+          <span class="vb-stat-num" id="ribbon-due">0</span>
+          <span class="vb-stat-lbl">À réviser (SRS)</span>
+        </div>
+        <div class="vb-stat-divider" aria-hidden="true"></div>
+        <div class="vb-stat-item">
+          <span class="vb-stat-num" id="ribbon-streak">0 j</span>
+          <span class="vb-stat-lbl">Série actuelle</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Navigation Tabs -->
+  <section class="vb-tabs-section">
+    <div class="vb-tabs-wrapper" role="tablist" aria-label="Modes d'entraînement Verbum">
+      <button type="button" class="vb-tab" id="tab-flashcards" role="tab" aria-selected="false" aria-controls="panel-flashcards" tabindex="-1">
+        <span class="vb-tab-icon" aria-hidden="true">01</span>
+        <span class="vb-tab-text">Cartes Flash <em>(recto-verso)</em></span>
+      </button>
+      <button type="button" class="vb-tab active" id="tab-graver" role="tab" aria-selected="true" aria-controls="panel-graver" tabindex="0">
+        <span class="vb-tab-icon" aria-hidden="true">02</span>
+        <span class="vb-tab-text">Mémoriser <em>(4 étapes)</em></span>
+      </button>
+      <button type="button" class="vb-tab" id="tab-my-sets" role="tab" aria-selected="false" aria-controls="panel-my-sets" tabindex="-1">
+        <span class="vb-tab-icon" aria-hidden="true">03</span>
+        <span class="vb-tab-text">Mes Listes <em>(mes versets)</em></span>
+      </button>
+      <button type="button" class="vb-tab" id="tab-detective" role="tab" aria-selected="false" aria-controls="panel-detective" tabindex="-1">
+        <span class="vb-tab-icon" aria-hidden="true">04</span>
+        <span class="vb-tab-text">Références <em>(enquête)</em></span>
+      </button>
+      <button type="button" class="vb-tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" tabindex="-1">
+        <span class="vb-tab-icon" aria-hidden="true">05</span>
+        <span class="vb-tab-text">Quiz <em>(QCM)</em></span>
+      </button>
+      <button type="button" class="vb-tab" id="tab-biblio" role="tab" aria-selected="false" aria-controls="panel-biblio" tabindex="-1">
+        <span class="vb-tab-icon" aria-hidden="true">06</span>
+        <span class="vb-tab-text">Corpus <em>(index &amp; SRS)</em></span>
+      </button>
+    </div>
+
+    <!-- Global Study Deck Bar (Façon Quizlet : choisir quel paquet étudier partout) -->
+    <div class="vb-deck-bar" id="global-deck-bar">
+      <div class="vb-deck-bar-inner">
+        <div class="vb-deck-pills-wrap" role="group" aria-label="Paquet de versets actif">
+          <span class="vb-deck-bar-label">Paquet étudié :</span>
+          <div class="vb-deck-pills" id="global-deck-pills">
+            <button type="button" class="vb-deck-pill active" data-deck="all">Tout le corpus</button>
+            <button type="button" class="vb-deck-pill" data-deck="custom" id="deck-pill-custom">Mes versets (0)</button>
+            <button type="button" class="vb-deck-pill" data-deck="due" id="deck-pill-due">À réviser (0)</button>
+            <button type="button" class="vb-deck-pill" data-deck="favorites" id="deck-pill-fav">★ Favoris</button>
+          </div>
+        </div>
+        <button type="button" class="vb-btn vb-btn-primary vb-btn-sm vb-deck-create-btn" id="open-my-sets-btn">
+          + Ajouter mes versets
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 0 : MODE CARTES FLASH (Recto-Verso 3D façon Quizlet)
+       ========================================================================= -->
+  <section class="vb-panel" id="panel-flashcards" role="tabpanel" aria-labelledby="tab-flashcards" hidden>
+    <div class="vb-container">
+
+      <div class="vb-fc-shell">
+        <!-- Top Controls of Flashcard Deck -->
+        <div class="vb-fc-topbar">
+          <div class="vb-fc-counters">
+            <span class="vb-fc-badge-known" id="fc-known-badge" title="Cartes maîtrisées dans cette session">✓ Connus : <strong id="fc-known-count">0</strong></span>
+            <span class="vb-fc-badge-learning" id="fc-review-badge" title="Cartes encore à revoir">↻ À revoir : <strong id="fc-review-count">0</strong></span>
+          </div>
+          <div class="vb-fc-progress-text" id="fc-progress-label">Carte 1 / 45</div>
+          <div class="vb-fc-tools">
+            <button type="button" class="vb-tool-btn" id="fc-flip-dir-btn" title="Choisir quelle face afficher en premier">
+              Recto : Référence
+            </button>
+            <button type="button" class="vb-tool-btn" id="fc-shuffle-btn" title="Mélanger l'ordre des cartes">
+              Mélanger
+            </button>
+          </div>
+        </div>
+
+        <!-- Thin Progress Bar -->
+        <div class="vb-fc-progress-track" aria-hidden="true">
+          <div class="vb-fc-progress-fill" id="fc-progress-fill" style="width: 5%;"></div>
+        </div>
+
+        <!-- 3D Flip Card Stage -->
+        <div class="vb-fc-stage" id="fc-stage-wrap">
+          <div class="vb-fc-card" id="fc-card" tabindex="0" role="button" aria-label="Carte flash biblique — cliquez ou appuyez sur Espace pour retourner la carte">
+            <div class="vb-fc-inner" id="fc-card-inner">
+              <!-- Front Face -->
+              <div class="vb-fc-face vb-fc-front">
+                <div class="vb-fc-face-top">
+                  <span class="vb-fc-side-tag" id="fc-front-tag">RECTO · RÉFÉRENCE</span>
+                  <span class="vb-badge vb-badge-soft" id="fc-front-list-badge">Paix &amp; Protection</span>
+                </div>
+                <div class="vb-fc-face-body">
+                  <div class="vb-fc-main-text" id="fc-front-text">Psaumes 91:1</div>
+                  <p class="vb-fc-sub-hint" id="fc-front-hint">Récite le verset dans ta tête, puis touche la carte pour vérifier.</p>
+                </div>
+                <div class="vb-fc-face-bottom">
+                  <span class="vb-fc-tap-hint">Cliquer ou appuyer sur Espace pour retourner ↻</span>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="vb-fc-face vb-fc-back">
+                <div class="vb-fc-face-top">
+                  <span class="vb-fc-side-tag" id="fc-back-tag">VERSO · TEXTE DU VERSET</span>
+                  <div class="vb-fc-back-tools">
+                    <button type="button" class="vb-tool-btn" id="fc-audio-btn" title="Écouter ce verset">Écouter</button>
+                    <button type="button" class="vb-tool-btn" id="fc-fav-btn" title="Ajouter aux favoris">☆</button>
+                  </div>
+                </div>
+                <div class="vb-fc-face-body">
+                  <div class="vb-fc-ref-small" id="fc-back-ref">Psaumes 91:1</div>
+                  <blockquote class="vb-fc-verse-text" id="fc-back-text">
+                    « Celui qui demeure sous l'abri du Très-Haut repose à l'ombre du Tout-Puissant. »
+                  </blockquote>
+                  <p class="vb-fc-context-note" id="fc-back-note"></p>
+                </div>
+                <div class="vb-fc-face-bottom">
+                  <span class="vb-fc-tap-hint">Cliquer pour revenir au recto ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quizlet-style Bottom Action Controls -->
+        <div class="vb-fc-actions-bar" id="fc-actions-bar">
+          <button type="button" class="vb-btn vb-btn-outline" id="fc-prev-btn" title="Carte précédente">
+            ← Préc.
+          </button>
+          <button type="button" class="vb-btn vb-fc-btn-review" id="fc-mark-review-btn" title="Marquer comme encore à revoir (Flèche gauche ou 1)">
+            ✗ À revoir
+          </button>
+          <button type="button" class="vb-btn vb-fc-btn-known" id="fc-mark-known-btn" title="Marquer comme connu (Flèche droite ou 2)">
+            ✓ Je connais
+          </button>
+          <button type="button" class="vb-btn vb-btn-outline" id="fc-next-btn" title="Carte suivante">
+            Suiv. →
+          </button>
+        </div>
+
+        <div class="vb-fc-secondary-cta">
+          <button type="button" class="vb-btn vb-btn-ghost vb-btn-sm" id="fc-to-graver-btn">
+            S'entraîner par écrit sur ce verset (Mode Mémoriser) ➔
+          </button>
+        </div>
+
+        <!-- End of Deck Summary Screen (Quizlet style) -->
+        <div class="vb-fc-complete-card" id="fc-complete-card" hidden>
+          <h2 class="vb-section-heading">Paquet terminé !</h2>
+          <p class="vb-section-sub" id="fc-complete-summary">Vous avez parcouru toutes les cartes de cette liste.</p>
+          <div class="vb-fc-complete-actions">
+            <button type="button" class="vb-btn vb-btn-primary" id="fc-retry-missed-btn">
+              Revoir uniquement les cartes « À revoir »
+            </button>
+            <button type="button" class="vb-btn vb-btn-outline" id="fc-restart-all-btn">
+              Recommencer tout le paquet
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 1 : MODE GRAVER (Dictée & Mémorisation mot à mot)
+       ========================================================================= -->
+  <section class="vb-panel active" id="panel-graver" role="tabpanel" aria-labelledby="tab-graver">
+    <div class="vb-container">
+      
+      <!-- Selection Bar -->
+      <div class="vb-filter-bar">
+        <div class="vb-filter-group">
+          <label id="vb-book-select-label">Livre :</label>
+          <div class="vb-custom-select" id="custom-book-select">
+            <button type="button" class="vb-custom-trigger" id="book-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vb-book-select-label book-select-trigger">
+              <span class="vb-custom-value" id="book-select-value">Tous les livres</span>
+              <span class="vb-custom-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="vb-custom-dropdown" id="book-select-dropdown" role="listbox" aria-labelledby="vb-book-select-label" hidden>
+              <!-- Dynamically populated in JS -->
+            </div>
+            <select id="graver-book-select" hidden aria-hidden="true" tabindex="-1">
+              <option value="all">Tous les livres</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="vb-filter-group">
+          <label id="vb-theme-select-label">Thématique :</label>
+          <div class="vb-custom-select" id="custom-theme-select">
+            <button type="button" class="vb-custom-trigger" id="theme-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vb-theme-select-label theme-select-trigger">
+              <span class="vb-custom-value" id="theme-select-value">Toutes les thématiques</span>
+              <span class="vb-custom-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="vb-custom-dropdown" id="theme-select-dropdown" role="listbox" aria-labelledby="vb-theme-select-label" hidden>
+              <!-- Dynamically populated in JS -->
+            </div>
+            <select id="graver-theme-select" hidden aria-hidden="true" tabindex="-1">
+              <option value="all">Toutes les thématiques</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="vb-filter-group">
+          <label id="vb-version-select-label">Version :</label>
+          <div class="vb-custom-select" id="custom-version-select">
+            <button type="button" class="vb-custom-trigger" id="version-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vb-version-select-label version-select-trigger">
+              <span class="vb-custom-value" id="version-select-value">Louis Segond 1910</span>
+              <span class="vb-custom-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="vb-custom-dropdown" id="version-select-dropdown" role="listbox" aria-labelledby="vb-version-select-label" hidden>
+              <div class="vb-custom-option is-selected" role="option" data-value="lsg" aria-selected="true" tabindex="0">
+                <span>Louis Segond 1910</span>
+                <span class="vb-opt-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="vb-custom-option" role="option" data-value="pdv" aria-selected="false" tabindex="0">
+                <span>Parole de Vie (Français courant)</span>
+                <span class="vb-opt-check" aria-hidden="true">✓</span>
+              </div>
+            </div>
+            <select id="graver-version-select" hidden aria-hidden="true" tabindex="-1">
+              <option value="lsg">Louis Segond 1910</option>
+              <option value="pdv">Parole de Vie (Français courant)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="graver-random-btn" class="vb-btn vb-btn-outline" title="Proposer un autre verset">
+          Proposer un verset
+        </button>
+        <button type="button" id="graver-due-btn" class="vb-btn vb-btn-outline vb-btn-due" title="Réviser les versets arrivés à échéance SRS">
+          À réviser <span class="vb-due-pill" id="due-count-badge">0</span>
+        </button>
+        <button type="button" id="graver-custom-toggle-btn" class="vb-btn vb-btn-ghost" title="Ajouter ou coller mon propre verset personnalisé">
+          + Mon verset
+        </button>
+      </div>
+
+      <!-- Custom Verse Collapse -->
+      <div class="vb-custom-box" id="custom-verse-box" hidden>
+        <div class="vb-custom-box-inner">
+          <p class="vb-custom-box-title">Ajouter un verset personnel à mémoriser :</p>
+          <div class="vb-custom-inputs">
+            <div class="vb-custom-inputs-row">
+              <input type="text" id="custom-ref-input" class="vb-input" placeholder="Référence (ex: Jérémie 33:3)" aria-label="Référence du verset personnalisé">
+              <input type="text" id="custom-theme-input" class="vb-input" placeholder="Thématique (ex: Prière &amp; Espérance)" aria-label="Thématique du verset personnalisé">
+            </div>
+            <textarea id="custom-text-input" class="vb-textarea" rows="2" placeholder="Collez ici le texte exact du verset (Louis Segond ou votre traduction)..." aria-label="Texte du verset personnalisé"></textarea>
+            <input type="text" id="custom-context-input" class="vb-input" placeholder="Note personnelle ou méditation (optionnel)" aria-label="Note ou contexte du verset personnalisé">
+          </div>
+          <div class="vb-custom-actions">
+            <button type="button" id="custom-apply-btn" class="vb-btn vb-btn-primary">Enregistrer et pratiquer</button>
+            <button type="button" id="custom-cancel-btn" class="vb-btn vb-btn-ghost">Annuler</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Verse Card -->
+      <div class="vb-verse-card" id="verse-card">
+        <!-- Quick Deck Navigation Bar (Quizlet style Prev / Counter / Next) -->
+        <div class="vb-card-deck-nav">
+          <button type="button" class="vb-btn vb-btn-ghost vb-btn-sm" id="graver-prev-btn" title="Verset précédent">
+            ← Précédent
+          </button>
+          <span class="vb-card-deck-counter" id="graver-deck-counter">Verset 1 / 45</span>
+          <button type="button" class="vb-btn vb-btn-ghost vb-btn-sm" id="graver-next-top-btn" title="Verset suivant">
+            Suivant →
+          </button>
+        </div>
+
+        <div class="vb-verse-header">
+          <div class="vb-verse-meta">
+            <span class="vb-badge vb-badge-accent" id="verse-ref">Psaumes 91:1</span>
+            <span class="vb-badge vb-badge-neutral" id="verse-theme-tag">Paix &amp; Protection</span>
+            <span class="vb-badge vb-badge-soft" id="verse-version-tag">Louis Segond 1910</span>
+            <span class="vb-badge vb-badge-srs" id="verse-srs-badge" title="Niveau de maîtrise par répétition espacée (SRS)">SRS 0/5 · Nouveau</span>
+          </div>
+          <div class="vb-verse-tools">
+            <button type="button" id="verse-fav-btn" class="vb-tool-btn" title="Ajouter ou retirer des favoris" aria-label="Favori" aria-pressed="false">
+              ☆ Favori
+            </button>
+            <button type="button" id="audio-speak-btn" class="vb-tool-btn" title="Écouter la récitation audio" aria-label="Écouter le verset">
+              Écouter
+            </button>
+            <button type="button" id="audio-loop-btn" class="vb-tool-btn" title="Activer la répétition audio en boucle pour s'imprégner du verset" aria-label="Boucle audio" aria-pressed="false">
+              Boucle
+            </button>
+            <button type="button" id="audio-rate-btn" class="vb-tool-btn" title="Changer la cadence de lecture vocale" aria-label="Vitesse audio">
+              0.95×
+            </button>
+            <button type="button" id="segment-toggle-btn" class="vb-tool-btn" title="Découper le verset en segments progressifs" aria-label="Découper en segments" aria-pressed="false">
+              Par segments
+            </button>
+            <button type="button" id="copy-ref-btn" class="vb-tool-btn" title="Copier la référence et le verset" aria-label="Copier le verset">
+              Copier
+            </button>
+          </div>
+        </div>
+
+        <!-- Parcours de Maîtrise Progressif en 4 Étapes -->
+        <div class="vb-journey-box">
+          <div class="vb-assistance-levels" role="group" aria-label="Parcours de maîtrise progressif en 4 étapes">
+            <span class="vb-assist-label">Parcours :</span>
+            <button type="button" class="vb-pill active" data-assist="open" data-step="1" aria-pressed="true" title="Étape 1 : Lecture attentive et imprégnation (préparatoire)">
+              <span class="vb-step-num">1</span> Lecture <span class="vb-step-check" id="step-check-open" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vb-pill" data-assist="cloze" data-step="2" aria-pressed="false" title="Étape 2 : Texte à trous progressif 25% à 75% (préparatoire)">
+              <span class="vb-step-num">2</span> Texte à trous <span class="vb-step-check" id="step-check-cloze" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vb-pill" data-assist="first-letters" data-step="3" aria-pressed="false" title="Étape 3 : Premières lettres ou frappe des initiales (préparatoire)">
+              <span class="vb-step-num">3</span> Premières lettres <span class="vb-step-check" id="step-check-first-letters" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vb-pill vb-pill-mastery" data-assist="blank" data-step="4" aria-pressed="false" title="Étape 4 : Restitution libre sans aide — valide et fait monter le niveau SRS">
+              <span class="vb-step-num">4</span> Restitution libre <span class="vb-step-check" id="step-check-blank" aria-hidden="true">★</span>
+            </button>
+          </div>
+
+          <!-- Sous-barre d'options contextuelles (Densité des trous, Mode Initiales, Segments, Règle SRS) -->
+          <div class="vb-step-subtoolbar" id="step-subtoolbar">
+            <div class="vb-step-rule-notice" id="step-rule-notice">
+              <strong>Étape 1/4 (Préparation) :</strong> Lis, écoute en boucle et saisis le texte pour t'en imprégner. <em>(Seule l'étape 4 sans aide fait monter le niveau SRS)</em>
+            </div>
+
+            <!-- Options Texte à trous (Étape 2) -->
+            <div class="vb-subtool-group" id="cloze-options-group" hidden>
+              <span class="vb-subtool-label">Mots masqués :</span>
+              <button type="button" class="vb-mini-pill" data-cloze-ratio="0.3">30%</button>
+              <button type="button" class="vb-mini-pill active" data-cloze-ratio="0.5">50%</button>
+              <button type="button" class="vb-mini-pill" data-cloze-ratio="0.75">75%</button>
+              <span class="vb-subtool-hint">(Clique sur un mot masqué pour le dévoiler)</span>
+            </div>
+
+            <!-- Options Premières lettres (Étape 3) -->
+            <div class="vb-subtool-group" id="first-letters-options-group" hidden>
+              <span class="vb-subtool-label">Méthode :</span>
+              <button type="button" class="vb-mini-pill active" data-fl-mode="hint" id="fl-mode-hint-btn">Indice visuel</button>
+              <button type="button" class="vb-mini-pill" data-fl-mode="interactive" id="fl-mode-interactive-btn" title="Tapez uniquement la première lettre de chaque mot pour dévoiler le verset en temps réel">Frappe des initiales (interactif)</button>
+            </div>
+
+            <!-- Sélecteur de Segments (quand le découpage est actif) -->
+            <div class="vb-subtool-group" id="segment-selector-group" hidden>
+              <span class="vb-subtool-label">Segment :</span>
+              <div class="vb-segment-pills" id="segment-pills-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verse Prompt Display (adapts according to assistance level) -->
+        <div class="vb-verse-prompt" id="verse-prompt-container">
+          <blockquote id="verse-prompt-text" class="vb-prompt-text">
+            « Celui qui demeure sous l'abri du Très-Haut repose à l'ombre du Tout-Puissant. »
+          </blockquote>
+          <!-- Interactive Initial-Letter Trainer Controls (shown when fl-mode = interactive) -->
+          <div class="vb-initial-trainer" id="initial-trainer-bar" hidden>
+            <div class="vb-initial-trainer-info">
+              <span id="initial-trainer-status">Tape la <strong>1<sup>re</sup> lettre</strong> de chaque mot au clavier : <strong id="initial-progress-count">0 / 0</strong> mots dévoilés</span>
+              <div class="vb-initial-trainer-actions">
+                <button type="button" id="initial-hint-btn" class="vb-btn vb-btn-outline vb-btn-sm">Dévoiler un mot</button>
+                <button type="button" id="initial-reset-btn" class="vb-btn vb-btn-ghost vb-btn-sm">Recommencer</button>
+              </div>
+            </div>
+            <input type="text" id="initial-hidden-input" class="vb-initial-input" placeholder="Clique ici et tape la 1re lettre de chaque mot..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Zone de frappe des initiales">
+          </div>
+        </div>
+
+        <div class="vb-verse-context" id="verse-context">
+          <small id="verse-context-text">Un psaume de refuge inébranlable et de confiance absolue en la protection divine.</small>
+        </div>
+      </div>
+
+      <!-- Practice Typing Area -->
+      <div class="vb-typing-area" id="typing-area-card">
+        <div class="vb-typing-header">
+          <label for="practice-input" class="vb-typing-label">
+            <strong id="typing-area-title">Votre restitution mot à mot :</strong>
+            <span class="vb-typing-hint" id="typing-area-hint">Écrivez ou dictez le verset fidèlement de mémoire, puis cliquez sur Analyser.</span>
+          </label>
+          <div class="vb-typing-header-right">
+            <button type="button" id="voice-dictation-btn" class="vb-btn vb-btn-outline vb-btn-sm vb-voice-btn" title="Réciter le verset à voix haute via le microphone" aria-pressed="false">
+              <span class="vb-mic-dot" aria-hidden="true"></span> <span id="voice-btn-label">Dicter au micro</span>
+            </button>
+            <div class="vb-typing-counter">
+              <span id="char-count">0</span> car. · <span id="word-count">0</span> mots
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Voice Dictation Banner -->
+        <div class="vb-voice-banner" id="voice-status-banner" hidden aria-live="polite">
+          <span class="vb-voice-pulse" aria-hidden="true"></span>
+          <span id="voice-status-text">Écoute vocale active… Récitez le verset posément à voix haute.</span>
+        </div>
+
+        <!-- Optional Reference Recall in Blank Mastery Mode -->
+        <div class="vb-ref-recall-bar" id="blank-ref-verify-wrap" hidden>
+          <label for="blank-ref-input">Référence du passage (bonus de maîtrise) :</label>
+          <input type="text" id="blank-ref-input" class="vb-input" placeholder="Ex: Psaumes 91:1" autocomplete="off">
+        </div>
+
+        <textarea id="practice-input" class="vb-input-box" rows="4" placeholder="Tapez ou dictez ici le verset de mémoire mot pour mot... (Ctrl+Entrée pour analyser)" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+
+        <div class="vb-typing-actions">
+          <button type="button" id="analyze-btn" class="vb-btn vb-btn-primary vb-btn-lg">
+            Analyser ma réponse
+          </button>
+          <button type="button" id="clear-input-btn" class="vb-btn vb-btn-ghost">
+            Effacer
+          </button>
+          <button type="button" id="show-solution-btn" class="vb-btn vb-btn-outline">
+            Voir le modèle
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis & Diff Results Section -->
+      <div class="vb-analysis-card" id="analysis-card" hidden>
+        <div class="vb-analysis-header">
+          <div class="vb-analysis-score-wrap">
+            <div class="vb-score-circle" id="score-circle">
+              <span class="vb-score-percent" id="score-percent">100%</span>
+            </div>
+            <div>
+              <h2 class="vb-analysis-title" id="score-verdict">Parfaitement gravé !</h2>
+              <p class="vb-analysis-sub" id="score-summary">Aucune faute, exactitude mot à mot remarquable.</p>
+            </div>
+          </div>
+          <div class="vb-analysis-badges" id="score-badges">
+            <span class="vb-tag-badge vb-tag-success" id="stat-exact-words">0 mots exacts</span>
+            <span class="vb-tag-badge vb-tag-warning" id="stat-typos">0 coquilles</span>
+            <span class="vb-tag-badge vb-tag-danger" id="stat-missing">0 oublis / erreurs</span>
+          </div>
+        </div>
+
+        <!-- SRS & Step Progression Notice inside Analysis -->
+        <div class="vb-analysis-srs-banner" id="analysis-srs-banner"></div>
+
+        <!-- Legend -->
+        <div class="vb-diff-legend">
+          <span class="vb-legend-item"><span class="vb-dot vb-dot-ok"></span> Mot exact</span>
+          <span class="vb-legend-item"><span class="vb-dot vb-dot-warn"></span> Coquille / accent</span>
+          <span class="vb-legend-item"><span class="vb-dot vb-dot-err"></span> Manquant ou différent</span>
+        </div>
+
+        <!-- Word-by-word diff output -->
+        <div class="vb-diff-container">
+          <div class="vb-diff-box">
+            <p class="vb-diff-label">Votre texte annoté :</p>
+            <div class="vb-diff-content" id="diff-user-output"></div>
+          </div>
+          <div class="vb-diff-box">
+            <p class="vb-diff-label">Texte authentique de référence (mots omis surlignés) :</p>
+            <div class="vb-diff-content vb-diff-canonical" id="diff-canonical-output"></div>
+          </div>
+        </div>
+
+        <!-- Next Verse / Next Step / Re-practice CTA -->
+        <div class="vb-analysis-cta">
+          <button type="button" id="retry-verse-btn" class="vb-btn vb-btn-outline">
+            Recommencer cette étape
+          </button>
+          <button type="button" id="next-step-btn" class="vb-btn vb-btn-primary" hidden>
+            Étape suivante ➔
+          </button>
+          <button type="button" id="next-verse-btn" class="vb-btn vb-btn-primary">
+            Verset suivant ➔
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL MES LISTES & VERSETS (Studio Personnel façon Quizlet)
+       ========================================================================= -->
+  <section class="vb-panel" id="panel-my-sets" role="tabpanel" aria-labelledby="tab-my-sets" hidden>
+    <div class="vb-container">
+
+      <div class="vb-mysets-header">
+        <div>
+          <span class="vb-detective-badge">Mon Espace Personnel · Façon Quizlet</span>
+          <h2 class="vb-section-heading">Mes Listes &amp; Versets Bibliques</h2>
+          <p class="vb-section-sub">Crée tes propres fiches et listes thématiques, garde-les durablement et révise-les en <strong>Cartes Flash</strong>, en <strong>Mémorisation écrite</strong> ou en <strong>Quiz</strong>.</p>
+        </div>
+        <div class="vb-mysets-top-actions">
+          <button type="button" class="vb-btn vb-btn-outline vb-btn-sm" id="mysets-export-btn" title="Télécharger une sauvegarde de toutes mes listes">
+            Exporter (.json)
+          </button>
+          <button type="button" class="vb-btn vb-btn-outline vb-btn-sm" id="mysets-import-btn" title="Importer une sauvegarde de listes">
+            Importer (.json)
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Barre de mes Listes / Dossiers (Decks Quizlet) -->
+      <div class="vb-sets-shelf">
+        <div class="vb-sets-shelf-top">
+          <span class="vb-sets-shelf-title">Mes Listes d'étude :</span>
+          <div class="vb-new-list-inline">
+            <input type="text" id="new-list-name-input" class="vb-input vb-input-sm" placeholder="Nouvelle liste (ex: Versets du matin, Paix...)" maxlength="50">
+            <button type="button" class="vb-btn vb-btn-outline vb-btn-sm" id="create-list-btn">+ Créer la liste</button>
+          </div>
+        </div>
+        <div class="vb-sets-chips" id="my-lists-chips">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- 2. Actions rapides d'étude sur la liste sélectionnée -->
+      <div class="vb-study-launcher-banner" id="my-sets-study-launcher">
+        <div class="vb-study-launcher-info">
+          <strong id="active-list-title">Tous mes versets personnels</strong>
+          <span id="active-list-count-sub">0 carte enregistrée sur cet appareil</span>
+        </div>
+        <div class="vb-study-launcher-btns">
+          <button type="button" class="vb-btn vb-btn-primary vb-btn-sm" id="study-list-flashcards-btn">
+            Étudier en Cartes Flash
+          </button>
+          <button type="button" class="vb-btn vb-btn-outline vb-btn-sm" id="study-list-graver-btn">
+            Mémoriser par écrit
+          </button>
+          <button type="button" class="vb-btn vb-btn-outline vb-btn-sm" id="study-list-quiz-btn">
+            Tester en Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Créateur / Éditeur de Cartes (Carte par carte ou Import multiple Quizlet) -->
+      <div class="vb-card-creator">
+        <div class="vb-card-creator-tabs">
+          <button type="button" class="vb-creator-tab active" id="creator-tab-single" data-creator-mode="single">
+            <span id="creator-form-heading">+ Ajouter ou modifier une carte</span>
+          </button>
+          <button type="button" class="vb-creator-tab" id="creator-tab-bulk" data-creator-mode="bulk">
+            Import rapide (coller plusieurs versets d'un coup)
+          </button>
+        </div>
+
+        <!-- Mode A : Ajout / Édition unitaire façon fiche Quizlet -->
+        <div class="vb-creator-body" id="creator-single-pane">
+          <input type="hidden" id="qcard-edit-id" value="">
+          <div class="vb-qcard-form-grid">
+            <div class="vb-qcard-col">
+              <label for="qcard-ref-input">RECTO · Référence biblique *</label>
+              <input type="text" id="qcard-ref-input" class="vb-input" placeholder="Ex : Psaumes 16:8 ou Jean 15:7">
+              <label for="qcard-list-input" style="margin-top:0.65rem;">Liste / Thématique :</label>
+              <input type="text" id="qcard-list-input" class="vb-input" placeholder="Ex : Mes versets du matin, Foi, Paix..." list="existing-lists-datalist">
+              <datalist id="existing-lists-datalist"></datalist>
+            </div>
+            <div class="vb-qcard-col">
+              <label for="qcard-text-input">VERSO · Texte du verset à retenir *</label>
+              <textarea id="qcard-text-input" class="vb-textarea" rows="3" placeholder="Collez ou écrivez ici le texte exact du verset..."></textarea>
+              <label for="qcard-note-input" style="margin-top:0.5rem;">Note personnelle / Moyen mnémotechnique (optionnel) :</label>
+              <input type="text" id="qcard-note-input" class="vb-input" placeholder="Ex : Verset reçu dimanche, à réciter chaque matin...">
+            </div>
+          </div>
+          <div class="vb-qcard-form-actions">
+            <button type="button" class="vb-btn vb-btn-primary" id="qcard-save-btn">
+              + Enregistrer dans mes cartes
+            </button>
+            <button type="button" class="vb-btn vb-btn-ghost" id="qcard-cancel-edit-btn" hidden>
+              Annuler la modification
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode B : Import rapide par copier-coller (Façon Quizlet) -->
+        <div class="vb-creator-body" id="creator-bulk-pane" hidden>
+          <p class="vb-bulk-instructions">
+            Collez plusieurs versets (<strong>un par ligne</strong>) au format <code>Référence - Texte du verset</code> ou <code>Référence : Texte du verset</code> :
+          </p>
+          <div class="vb-bulk-row">
+            <label for="qcard-bulk-list-input">Ranger dans la liste :</label>
+            <input type="text" id="qcard-bulk-list-input" class="vb-input vb-input-sm" placeholder="Ex : Mes versets favoris" list="existing-lists-datalist">
+          </div>
+          <textarea id="qcard-bulk-textarea" class="vb-textarea" rows="5" placeholder="Jean 11:35 - Jésus pleura.&#10;Romains 8:31 - Si Dieu est pour nous, qui sera contre nous ?&#10;Psaumes 119:11 - Je serre ta parole dans mon cœur, afin de ne pas pécher contre toi."></textarea>
+          <div class="vb-qcard-form-actions">
+            <button type="button" class="vb-btn vb-btn-primary" id="qcard-bulk-import-btn">
+              Importer ces cartes dans ma liste
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Liste de mes cartes personnelles (Fiches Recto / Verso modifiables) -->
+      <div class="vb-mycards-section">
+        <div class="vb-mycards-toolbar">
+          <h3 class="vb-mycards-title" id="mycards-section-title">Mes cartes enregistrées</h3>
+          <input type="search" id="mycards-search-input" class="vb-input vb-input-sm" placeholder="Filtrer mes cartes...">
+        </div>
+        <div class="vb-mycards-grid" id="mycards-list-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 2 : MODE DÉTECTIVE (Deviner la référence d'un verset)
+       ========================================================================= -->
+  <section class="vb-panel" id="panel-detective" role="tabpanel" aria-labelledby="tab-detective" hidden>
+    <div class="vb-container">
+
+      <div class="vb-detective-intro">
+        <div class="vb-detective-badge">Épreuve de Maîtrise</div>
+        <h2 class="vb-section-heading">Quel est ce verset ? Retrouve sa référence exacte.</h2>
+        <p class="vb-section-sub">Lis le passage ci-dessous et identifie le <strong>Livre</strong>, le <strong>Chapitre</strong> et le <strong>Verset</strong>. Utilise les indices si nécessaire.</p>
+      </div>
+
+      <!-- Detective Verse Display -->
+      <div class="vb-mystery-card">
+        <span class="vb-mystery-mark" aria-hidden="true">« »</span>
+        <blockquote class="vb-mystery-quote" id="detective-quote">
+          « Car je connais les projets que j'ai formés sur vous, dit l'Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l'espérance. »
+        </blockquote>
+        <div class="vb-mystery-tags">
+          <span class="vb-badge vb-badge-soft" id="detective-version-tag">Louis Segond 1910</span>
+          <span class="vb-badge vb-badge-neutral" id="detective-theme-tag">Espérance</span>
+        </div>
+      </div>
+
+      <!-- Clues System (Progressive) -->
+      <div class="vb-clues-section">
+        <div class="vb-clues-header">
+          <span>Besoin d'un coup de pouce ?</span>
+          <button type="button" id="detective-clue-btn" class="vb-btn vb-btn-ghost vb-btn-sm">
+            Demander un indice (<span id="clues-left-count">3 restants</span>)
+          </button>
+        </div>
+        <div class="vb-clues-list" id="detective-clues-list"></div>
+      </div>
+
+      <!-- Guess Input Form -->
+      <div class="vb-guess-card">
+        <h3 class="vb-guess-title">Votre réponse :</h3>
+
+        <!-- Mode de saisie : Deux options intuitives -->
+        <div class="vb-guess-inputs-grid">
+          <div class="vb-field-group">
+            <label for="detective-book-input">Livre :</label>
+            <div class="vb-autocomplete-wrapper" id="detective-book-wrapper">
+              <input type="text" id="detective-book-input" class="vb-input" placeholder="Ex: Psaumes, Romains, Jérémie..." autocomplete="off">
+              <div class="vb-autocomplete-dropdown" id="detective-book-dropdown" role="listbox" hidden></div>
+            </div>
+          </div>
+
+          <div class="vb-field-group">
+            <label for="detective-chapter-input">Chapitre :</label>
+            <input type="number" id="detective-chapter-input" class="vb-input" min="1" max="150" placeholder="Ex. 91" aria-label="Chapitre">
+          </div>
+
+          <div class="vb-field-group">
+            <label for="detective-verse-input">Verset ou plage :</label>
+            <input type="text" id="detective-verse-input" class="vb-input" inputmode="numeric" placeholder="Ex. 16 ou 16-18">
+          </div>
+        </div>
+
+        <div class="vb-guess-direct-bar">
+          <span class="vb-or-separator">Ou saisis la référence complète :</span>
+          <input type="text" id="detective-direct-input" class="vb-input" placeholder="Ex. Jean 3:16 ou Psaumes 91:1" aria-label="Saisie rapide de la référence">
+        </div>
+
+        <div class="vb-guess-actions">
+          <button type="button" id="detective-validate-btn" class="vb-btn vb-btn-primary vb-btn-lg">
+            Vérifier la référence
+          </button>
+          <button type="button" id="detective-giveup-btn" class="vb-btn vb-btn-outline">
+            Donner ma langue au chat
+          </button>
+          <button type="button" id="detective-next-btn" class="vb-btn vb-btn-ghost" hidden>
+            Verset suivant ➔
+          </button>
+        </div>
+
+        <!-- Detective Feedback Banner -->
+        <div class="vb-feedback-banner" id="detective-feedback" hidden></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 3 : FLASH QUIZZ (4 propositions de versets pour une référence)
+       ========================================================================= -->
+  <section class="vb-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div class="vb-container">
+
+      <div class="vb-quiz-wrapper">
+        <div class="vb-quiz-header">
+          <div class="vb-quiz-progress-wrap">
+            <div class="vb-quiz-progress-bar">
+              <div class="vb-quiz-progress-fill" id="quiz-progress-fill" style="width: 10%;"></div>
+            </div>
+            <div class="vb-quiz-stats">
+              <span>Question <strong id="quiz-current-q">1</strong> / 10</span>
+              <span>Score : <strong id="quiz-current-score">0</strong> pts</span>
+              <span>Réponses justes à la suite : <strong id="quiz-streak">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Question Card -->
+        <div class="vb-quiz-card">
+          <p class="vb-quiz-prompt-label">À quel texte correspond cette référence biblique ?</p>
+          <div class="vb-quiz-target-ref" id="quiz-target-ref">Romains 8:28</div>
+          <div class="vb-quiz-theme-hint" id="quiz-theme-hint">Thématique : Souveraineté &amp; Bienveillance</div>
+        </div>
+
+        <!-- 4 Options Grid -->
+        <div class="vb-quiz-options" id="quiz-options-container" role="radiogroup" aria-label="Choix de verset">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Quiz Explanation / Next Button -->
+        <div class="vb-quiz-footer" id="quiz-footer" hidden>
+          <div class="vb-quiz-explanation" id="quiz-explanation-text"></div>
+          <button type="button" id="quiz-next-btn" class="vb-btn vb-btn-primary vb-btn-lg">
+            Question suivante ➔
+          </button>
+        </div>
+
+        <!-- Quiz Results Modal / Card -->
+        <div class="vb-quiz-results-card" id="quiz-results-card" hidden>
+          <div class="vb-quiz-trophy" id="quiz-trophy" aria-hidden="true">—</div>
+          <h2 class="vb-quiz-results-title" id="quiz-final-title">Session terminée !</h2>
+          <p class="vb-quiz-results-score" id="quiz-final-score">Score final : 8 / 10 (800 pts)</p>
+          <p class="vb-quiz-results-msg" id="quiz-final-msg">Excellente connaissance des Écritures !</p>
+          <div class="vb-quiz-results-actions">
+            <button type="button" id="quiz-restart-btn" class="vb-btn vb-btn-primary vb-btn-lg">
+              Relancer une série de 10
+            </button>
+            <button type="button" class="vb-btn vb-btn-outline" onclick="document.getElementById('tab-graver').click();">
+              Passer en mode Graver
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PANEL 4 : BIBLIOTHÈQUE & STATISTIQUES
+       ========================================================================= -->
+  <section class="vb-panel" id="panel-biblio" role="tabpanel" aria-labelledby="tab-biblio" hidden>
+    <div class="vb-container">
+
+      <!-- Stats Overview Cards -->
+      <div class="vb-stats-grid">
+        <div class="vb-overview-card">
+          <span class="vb-card-icon" aria-hidden="true">01</span>
+          <div class="vb-overview-num" id="stat-total-practiced">0</div>
+          <div class="vb-overview-label">Versets pratiqués</div>
+        </div>
+        <div class="vb-overview-card">
+          <span class="vb-card-icon" aria-hidden="true">02</span>
+          <div class="vb-overview-num" id="stat-mastered-count">0</div>
+          <div class="vb-overview-label">Versets maîtrisés (SRS ≥ 3)</div>
+        </div>
+        <div class="vb-overview-card">
+          <span class="vb-card-icon" aria-hidden="true">03</span>
+          <div class="vb-overview-num" id="stat-avg-accuracy">0%</div>
+          <div class="vb-overview-label">Précision sans aide</div>
+        </div>
+        <div class="vb-overview-card">
+          <span class="vb-card-icon" aria-hidden="true">04</span>
+          <div class="vb-overview-num" id="stat-best-streak">0</div>
+          <div class="vb-overview-label">Meilleure série quotidienne</div>
+        </div>
+        <div class="vb-overview-card">
+          <span class="vb-card-icon" aria-hidden="true">05</span>
+          <div class="vb-overview-num" id="stat-mastery-level">0</div>
+          <div class="vb-overview-label">Quiz terminés</div>
+        </div>
+      </div>
+
+      <!-- Verses Directory -->
+      <div class="vb-biblio-header">
+        <div>
+          <h2 class="vb-section-heading">Index &amp; Suivi SRS des Versets</h2>
+          <p class="vb-section-sub">Seules les restitutions sans aide (Étape 4) font monter le niveau SRS et planifient la révision espacée (+1j, +3j, +7j, +14j, +30j).</p>
+        </div>
+        <div class="vb-biblio-search-wrap">
+          <div class="vb-biblio-top-actions">
+            <button type="button" id="biblio-review-toggle" class="vb-btn vb-btn-outline vb-btn-sm vb-review-toggle" aria-pressed="false">À réviser</button>
+            <button type="button" id="biblio-export-btn" class="vb-btn vb-btn-ghost vb-btn-sm" title="Sauvegarder mes versets et ma progression SRS en fichier JSON">Exporter</button>
+            <button type="button" id="biblio-import-btn" class="vb-btn vb-btn-ghost vb-btn-sm" title="Restaurer une sauvegarde JSON">Importer</button>
+            <input type="file" id="biblio-import-input" accept=".json" hidden>
+          </div>
+          <input type="search" id="biblio-search" class="vb-input" placeholder="Rechercher un mot, un livre, un thème ou une référence...">
+        </div>
+      </div>
+
+      <!-- Biblio Quick Filter Pills -->
+      <div class="vb-biblio-filters" role="group" aria-label="Filtrer le corpus par statut de maîtrise">
+        <button type="button" class="vb-pill active" data-biblio-filter="all">Tout le corpus</button>
+        <button type="button" class="vb-pill" data-biblio-filter="due">À réviser aujourd'hui</button>
+        <button type="button" class="vb-pill" data-biblio-filter="learning">En apprentissage</button>
+        <button type="button" class="vb-pill" data-biblio-filter="mastered">Maîtrisés (SRS ≥ 3)</button>
+        <button type="button" class="vb-pill" data-biblio-filter="favorites">★ Favoris</button>
+        <button type="button" class="vb-pill" data-biblio-filter="custom">Mes versets ajoutés</button>
+      </div>
+
+      <p id="biblio-result-count" class="vb-biblio-result-count" aria-live="polite"></p>
+
+      <!-- Verses Table / Cards List -->
+      <div class="vb-verses-list" id="biblio-verses-list">
+        <!-- Dynamically populated -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODALE PERSONNALISÉE VERBUM : DIALOGUE D'ALERTE & CONFIRMATION -->
+  <dialog id="vb-custom-dialog" class="vb-modal" aria-labelledby="vb-dialog-title">
+    <div class="vb-modal-container">
+      <div class="vb-modal-header">
+        <div class="vb-modal-header-left">
+          <span class="vb-modal-icon" id="vb-dialog-icon" aria-hidden="true">i</span>
+          <h2 id="vb-dialog-title" class="vb-modal-title">Attention</h2>
+        </div>
+        <button type="button" id="close-vb-dialog" class="vb-modal-close" aria-label="Fermer la boîte de dialogue">✕</button>
+      </div>
+      <div class="vb-modal-body">
+        <p id="vb-dialog-message" class="vb-modal-message"></p>
+      </div>
+      <div class="vb-modal-footer">
+        <button type="button" id="ok-vb-dialog" class="vb-btn vb-btn-primary vb-btn-lg">Compris</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notifications Flottantes -->
+  <div id="vb-toast-container" class="vb-toast-container" aria-live="polite"></div>
+
+</main>
+
+<!-- Footer -->
+<footer class="vb-footer">
+  <div class="vb-footer-inner">
+    <div class="vb-footer-brand">
+      <span><strong>Verbum</strong> — Mémorisation biblique</span>
+    </div>
+    <div class="vb-footer-copy">
+      Conçu et développé par <a href="index.html">Benjamin Minko</a> · Actuariat, Data, Web &amp; IA.
+    </div>
+    <div class="vb-footer-links">
+      <a href="index.html#projets">Tous les projets</a>
+      <a href="rubriques/intelligence-artificielle.html">Rubrique IA</a>
+      <a href="planificateur.html">Rythme Planner</a>
+      <a href="lectio.html">Lectio</a>
+      <a href="pipstudio.html">PipStudio</a>
+    </div>
+  </div>
+</footer>
+
+<script src="verbum.js"></script>
 </body>
 </html>

@@ -37,46 +37,74 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Filtres de catégories
+// Filtres de catégories (Sliding Pill Emil Kowalski)
 let projects = [];
+let updateFilterClip = null;
+
 function initFilters() {
   const filters = document.querySelector('.filters');
   projects = [...document.querySelectorAll('.project')];
   if (!filters) return;
 
   filters.replaceChildren();
-  const categories = [...new Set(projects.map(project => project.dataset.category).filter(Boolean))];
-  const allFilter = document.createElement('button');
-  allFilter.type = 'button';
-  allFilter.className = 'filter active';
-  allFilter.textContent = `Tout explorer · ${projects.length}`;
-  allFilter.dataset.filter = '';
-  allFilter.setAttribute('aria-pressed', 'true');
-  filters.append(allFilter);
+  filters.removeAttribute('data-ready');
 
-  categories.forEach(category => {
+  const categories = [...new Set(projects.map(project => project.dataset.category).filter(Boolean))];
+  const items = [{ label: `Tout · ${projects.length}`, value: '' }, ...categories.map(c => ({ label: c, value: c }))];
+
+  const list = document.createElement('div');
+  list.className = 'filters-list';
+
+  const pill = document.createElement('span');
+  pill.className = 'filters-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  list.append(pill);
+
+  items.forEach((item, idx) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'filter';
-    button.dataset.filter = category;
-    button.textContent = category;
-    button.setAttribute('aria-pressed', 'false');
-    filters.append(button);
+    button.className = 'filter' + (idx === 0 ? ' active' : '');
+    button.dataset.filter = item.value;
+    button.textContent = item.label;
+    button.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+    list.append(button);
   });
 
+  filters.append(list);
   filters.hidden = projects.length === 0 || !!document.body.dataset.rubrique;
+
+  updateFilterClip = (activeBtn) => {
+    if (!activeBtn || filters.hidden) return;
+    pill.style.width = `${activeBtn.offsetWidth}px`;
+    pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  };
+
+  requestAnimationFrame(() => {
+    updateFilterClip(list.querySelector('.filter.active'));
+    requestAnimationFrame(() => {
+      filters.setAttribute('data-ready', '');
+    });
+  });
 }
+
+window.addEventListener('resize', () => {
+  if (updateFilterClip) {
+    const active = document.querySelector('.filters .filter.active');
+    if (active) updateFilterClip(active);
+  }
+});
 
 const filtersContainer = document.querySelector('.filters');
 if (filtersContainer) {
   filtersContainer.addEventListener('click', event => {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
-    filtersContainer.querySelectorAll('button').forEach(item => {
+    filtersContainer.querySelectorAll('button.filter').forEach(item => {
       const active = item === button;
       item.classList.toggle('active', active);
       item.setAttribute('aria-pressed', String(active));
     });
+    if (updateFilterClip) updateFilterClip(button);
     projects.forEach(project => {
       project.hidden = !!button.dataset.filter && project.dataset.category !== button.dataset.filter;
       project.classList.remove('is-pending');
@@ -87,6 +115,86 @@ if (filtersContainer) {
   });
 }
 initFilters();
+
+// Pointer-Tracking Specular Spotlight (strictly hover-capable fine pointers)
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('pointermove', event => {
+    const target = event.target.closest('.spotlight, .project, .section-card');
+    if (!target) return;
+    if (!target.classList.contains('spotlight')) target.classList.add('spotlight');
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    target.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  }, { passive: true });
+}
+
+// Hero PipStudio Live Sparkline Canvas
+function drawHeroSparkline() {
+  const cv = document.getElementById('hero-sparkline');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const rect = cv.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(rect.width * dpr);
+  cv.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const w = rect.width;
+  const h = rect.height;
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const strokeColor = isLight ? '#0d9488' : '#2dd4bf';
+  const gridColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+  const pts = [0.64, 0.58, 0.63, 0.49, 0.55, 0.42, 0.46, 0.34, 0.38, 0.25, 0.30, 0.18];
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = gridColor;
+  ctx.lineWidth = 1;
+  for (let i = 1; i <= 3; i++) {
+    const y = Math.round((h / 4) * i) + 0.5;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, isLight ? 'rgba(13, 148, 136, 0.24)' : 'rgba(45, 212, 191, 0.28)');
+  grad.addColorStop(1, isLight ? 'rgba(13, 148, 136, 0.0)' : 'rgba(45, 212, 191, 0.0)');
+
+  const padX = 12;
+  const usableW = w - padX * 2;
+  const step = usableW / (pts.length - 1);
+
+  ctx.beginPath();
+  pts.forEach((p, i) => {
+    const x = padX + i * step;
+    const y = p * (h - 24) + 12;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = 2.2;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  ctx.lineTo(padX + (pts.length - 1) * step, h);
+  ctx.lineTo(padX, h);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  const lastX = padX + (pts.length - 1) * step;
+  const lastY = pts[pts.length - 1] * (h - 24) + 12;
+  ctx.beginPath();
+  ctx.arc(lastX, lastY, 3.5, 0, Math.PI * 2);
+  ctx.fillStyle = strokeColor;
+  ctx.fill();
+}
+requestAnimationFrame(drawHeroSparkline);
+window.addEventListener('resize', drawHeroSparkline);
 
 // Copie d'email
 const copyButton = document.querySelector('#copy-email');
@@ -121,12 +229,8 @@ function escapeHTML(str) {
 }
 
 // --- Applications mises en pause ("En chantier") ---
-const PAUSED_APP_IDS = new Set([
-  '7f1a6c80-4521-4f30-80a9-1c9f4d71e21b', // Rythme — Architecture de la Semaine
-  'a2c7e3f1-8b4d-4e9a-b1f6-d5a8c3e7f2b9', // Lectio — Synthétiseur Intelligent
-  'c4e1a8b2-5f3d-4c7e-9a6b-8d1e2f3a4b5c'  // Verbum — Mémorisation des Écritures
-]);
-const PAUSED_APP_URLS = new Set(['/planificateur.html', '/lectio.html', '/verbum.html']);
+const PAUSED_APP_IDS = new Set();
+const PAUSED_APP_URLS = new Set();
 
 function isPausedProject(p) {
   if (!p) return false;
@@ -427,7 +531,7 @@ if (docModal) {
 }
 
 // ==========================================================================
-// Mode Sombre Éditorial (Dark Mode)
+// Thème Nocturne (Sombre par défaut) & Compagnon Minéral Clair
 // ==========================================================================
 const themeToggleBtn = document.querySelector('#theme-toggle');
 
@@ -435,7 +539,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try { localStorage.setItem('bm_theme', theme); } catch { /* The theme still applies for this page. */ }
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+  if (themeColor) themeColor.content = theme === 'light' ? '#f8f9fb' : '#080c12';
   if (themeToggleBtn) {
     const themeIcon = themeToggleBtn.querySelector('.theme-icon');
     if (themeIcon) themeIcon.innerHTML = theme === 'dark'
@@ -445,15 +549,16 @@ function applyTheme(theme) {
     themeToggleBtn.setAttribute('title', theme === 'dark' ? 'Passer au mode clair' : 'Passer au mode sombre');
     themeToggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Passer au mode clair' : 'Passer au mode sombre');
   }
+  drawHeroSparkline();
 }
 
 let savedTheme;
-try { savedTheme = localStorage.getItem('bm_theme'); } catch { /* Use the default Du Bois board theme. */ }
-applyTheme(savedTheme || 'light');
+try { savedTheme = localStorage.getItem('bm_theme'); } catch { /* Use default Nocturne theme. */ }
+applyTheme(savedTheme || 'dark');
 
 if (themeToggleBtn) {
   themeToggleBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
 }

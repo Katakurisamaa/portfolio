@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#efe6d5">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#080c12">
 <title>Benjamin Minko — Portfolio | Actuariat, Data, Web &amp; IA</title>
 <meta name="description" content="Portfolio officiel de Benjamin Minko. Étudiant en sciences actuarielles, modélisation des risques, développement web et applications d'intelligence artificielle.">
 <meta name="author" content="Benjamin Minko">
@@ -89,27 +89,23 @@
 }
 </script>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161513'/%3E%3Crect x='14' y='18' width='18' height='64' fill='%23a82022'/%3E%3Crect x='41' y='18' width='18' height='64' fill='%23c5932c'/%3E%3Crect x='68' y='18' width='18' height='64' fill='%231f543d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080c12'/%3E%3Cpath d='M22 72V28l28 24 28-24v44' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
 <script>
-(function(){try{var t=localStorage.getItem('bm_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){try{var t=localStorage.getItem('bm_theme')||'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f8f9fb':'#080c12');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20261203-dubois">
-<script src="script.js?v=20261203-dubois" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261219-glacial">
+<script src="script.js?v=20261219-glacial" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="header">
   <nav class="nav wrap" aria-label="Navigation principale">
     <a class="brand" href="#accueil" aria-label="Benjamin Minko, accueil">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="1" y="2" width="6" height="20" fill="var(--crimson)"/>
-        <rect x="9" y="2" width="6" height="20" fill="var(--gold)"/>
-        <rect x="17" y="2" width="6" height="20" fill="var(--emerald)"/>
-      </svg>
+      <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17V7l7 6 7-6v10" stroke="var(--teal)"/><circle cx="12" cy="17" r="1.6" fill="var(--blue)" stroke="none"/></svg></span>
       <span>Benjamin Minko<b>.</b></span>
     </a>
     <div class="nav-links" id="navigation">
@@ -120,11 +116,12 @@
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-tools">
-      <button type="button" class="nav-tool-btn" id="search-trigger" title="Rechercher (Ctrl+K)" aria-label="Rechercher">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.1 4.1"></path></svg>
+      <button type="button" class="nav-tool-btn" id="search-trigger" title="Rechercher (Ctrl+K)" aria-label="Rechercher dans le portfolio">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        <span class="nav-search-label">Rechercher</span>
         <kbd class="nav-kbd">Ctrl K</kbd>
       </button>
-      <button type="button" class="nav-tool-btn theme-toggle" id="theme-toggle" title="Basculer thème sombre / clair" aria-label="Thème sombre">
+      <button type="button" class="nav-tool-btn theme-toggle" id="theme-toggle" title="Basculer thème clair / sombre" aria-label="Basculer le thème">
         <span class="theme-icon" aria-hidden="true"></span>
       </button>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden aria-label="Menu">
@@ -136,54 +133,44 @@
 
 <main id="contenu">
   <section class="hero-band" id="accueil" aria-labelledby="hero-title">
-    <div class="hero wrap">
-      <div class="hero-copy">
-        <div class="hero-top">
-          <h1 id="hero-title">Benjamin<br><em>Minko.</em></h1>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <p class="intro">J’étudie les sciences actuarielles et je construis des applications web. Je partage ici mes projets de recherche, mes outils interactifs, mes lectures et ce que j’apprends en chemin.</p>
+    <div class="wrap hero-bento">
+      <div class="bento-tile hero-main-tile spotlight">
+        <div>
+          <h1 id="hero-title">Benjamin <em>Minko.</em></h1>
+          <p class="hero-intro">J’étudie les sciences actuarielles et je construis des applications web. Je partage ici mes projets de recherche, mes outils interactifs, mes lectures et ce que j’apprends en chemin.</p>
+        </div>
+        <div class="hero-bottom">
           <div class="hero-actions">
             <a class="button" href="#projets">Découvrir mes projets →</a>
-            <a class="button button-secondary" href="./pipstudio.html">Essayer PipStudio</a>
+            <a class="button button-secondary" href="./pipstudio.html">Lancer PipStudio</a>
           </div>
-        </div>
-        <div class="hero-bars" aria-label="Accès rapide par discipline">
-          <a class="hero-bar hero-bar-emerald" href="rubriques/sciences-actuarielles.html">
-            <strong>Actuariat &amp; data</strong>
-            <span>Mémoire · PipStudio</span>
-          </a>
-          <a class="hero-bar hero-bar-gold" href="#projets">
-            <strong>Web &amp; IA · En chantier</strong>
-            <span>Rythme · Lectio · Verbum</span>
-          </a>
-          <a class="hero-bar hero-bar-ink" href="rubriques/lectures.html">
-            <strong>Lectures &amp; Foi</strong>
-            <span>Carnet &amp; partages</span>
-          </a>
+          <div class="hero-disciplines" aria-label="Accès rapide par discipline">
+            <a class="chip" href="rubriques/sciences-actuarielles.html"><i></i>Actuariat &amp; data</a>
+            <a class="chip chip-blue" href="rubriques/developpement-web.html"><i></i>Web &amp; IA · 3 apps</a>
+            <a class="chip chip-blue" href="rubriques/lectures.html"><i></i>Lectures &amp; Foi</a>
+          </div>
         </div>
       </div>
 
-      <div class="hero-plate">
-        <div class="hero-visual-row">
-          <div class="hero-photo">
-            <img src="benjamin-portrait.jpg" alt="Portrait de Benjamin Minko devant un bâtiment en pierre" width="420" height="540" fetchpriority="high">
+      <div class="bento-tile hero-portrait-tile">
+        <img src="benjamin-portrait.jpg" alt="Portrait de Benjamin Minko devant un bâtiment en pierre" width="420" height="540" fetchpriority="high">
+      </div>
+
+      <div class="bento-tile hero-live-tile spotlight">
+        <div>
+          <div class="live-head">
+            <span class="live-badge"><span class="hero-dot" aria-hidden="true"></span>PIPSTUDIO · LIVE</span>
+            <span>EUR / USD</span>
           </div>
-          <div class="hero-swatches" aria-hidden="true">
-            <i class="swatch-crimson"></i>
-            <i class="swatch-gold"></i>
-            <i class="swatch-emerald"></i>
-            <i class="swatch-ink"></i>
-          </div>
+          <div class="live-price">1,0840</div>
+          <div class="live-sub">7 leçons · 12 figures · Gestion du risque</div>
         </div>
-        <div class="hero-flagship">
-          <a class="hero-flagship-item" href="./pipstudio.html">
-            <strong>PipStudio →</strong>
-            <span>7 leçons Forex · Canvas HD</span>
-          </a>
-          <a class="hero-flagship-item" href="rubriques/sciences-actuarielles.html">
-            <strong>Mémoire 2026 →</strong>
-            <span>Stacking bayésien · R &amp; Stan</span>
-          </a>
+        <div class="live-canvas-box">
+          <canvas id="hero-sparkline" aria-hidden="true"></canvas>
+        </div>
+        <div class="live-links">
+          <a class="live-row-link" href="./pipstudio.html"><span>Ouvrir l’atelier Forex</span><span aria-hidden="true">→</span></a>
+          <a class="live-row-link secondary" href="rubriques/sciences-actuarielles.html"><span>Mémoire 2026 · Stacking bayésien</span><span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -197,7 +184,9 @@
       </div>
       <a class="button button-secondary" href="#rubriques">Explorer les rubriques</a>
     </div>
-    <div class="filters" role="group" aria-label="Filtrer les projets" hidden></div>
+    <div class="filters-scroll">
+      <div class="filters" role="group" aria-label="Filtrer les projets" hidden></div>
+    </div>
     <p class="sr-only" id="filter-status" role="status"></p>
 <!-- PROJECTS:START -->
 <div class="projects"><article class="project reveal" data-category="Actuariat &amp; data"><img class="project-image" src="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/1791920222601-mp9icj.png" alt="Mémoire de fin d&#x27;étude en vue de l&#x27;obtention d&#x27;un master de spécialisation en sciences actuarielles" loading="lazy" width="800" height="500"><div class="project-meta"><span>Actuariat &amp; data</span><span>R - STAN</span></div><h3>Mémoire</h3><p class="project-description">Et si la clé d&#x27;une meilleure prévision de la mortalité ne résidait pas dans le choix d&#x27;un seul modèle ?</p><div class="project-links"><a href="https://github.com/Katakurisamaa/contextual-bayesian-mortality-stacking.git" target="_blank" rel="noopener noreferrer">Code source ↗<span class="sr-only"> (nouvel onglet)</span></a><button type="button" class="project-doc-btn" data-doc="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/doc-1791920221395-MINKO_83531900_2026.pdf" data-doc-title="Mémoire">Lire le document d’étude ↗</button></div><details class="project-overview"><summary>Lire la présentation complète <span aria-hidden="true">+</span></summary><div class="detail-body">Chaque modèle de mortalité possède ses forces et ses limites, qui peuvent varier selon l&#x27;âge et l&#x27;horizon de prévision.
@@ -213,7 +202,7 @@ La démarche a reposé sur des simulations, une validation temporelle rigoureuse
 L’un des principaux défis a été de trouver un équilibre entre flexibilité et stabilité : permettre aux modèles de s’adapter au contexte sans introduire de variations artificielles.
 
 Ce projet m’a surtout permis d’approfondir ma compréhension de l’incertitude prédictive et de réaliser qu’en modélisation, la complexité n’est pas une fin en soi : c’est la pertinence des choix méthodologiques qui fait la différence.</div></details></article>
-<article class="project project-paused reveal" data-category="Web" data-status="paused"><img class="project-image" src="uploads/rythme-planner.jpg" alt="Rythme — Planificateur hebdomadaire et architecture du temps par Benjamin Minko" loading="lazy" width="800" height="500"><div class="project-meta"><span>Web</span><span class="project-paused-pill">En chantier</span><span>JavaScript · CSS Éditorial · iCalendar RFC 5545 · Canvas HD · LocalStorage</span></div><h3>Rythme — Architecture de la Semaine</h3><p class="project-description">Un planificateur hebdomadaire interactif, épuré et sophistiqué. Conçu pour équilibrer travail profond (deep work), modélisation, lectures et foi. Teste en direct et télécharge ton planning en PDF d&#x27;art, en fichier calendrier (.ics) ou en image haute définition.</p><div class="project-links"><span class="project-paused-notice" role="status" aria-disabled="true"><span class="paused-dot" aria-hidden="true"></span>En chantier · Application temporairement inaccessible</span></div><details><summary>Dans les coulisses <span aria-hidden="true">+</span></summary><div class="detail-body">Rythme est né du désir de ne plus subir la dispersion moderne : structurer le temps non pas comme une suite de contraintes, mais comme une composition d’énergies complémentaires.
+<article class="project reveal" data-category="Web"><img class="project-image" src="uploads/rythme-planner.jpg" alt="Rythme — Planificateur hebdomadaire et architecture du temps par Benjamin Minko" loading="lazy" width="800" height="500"><div class="project-meta"><span>Web</span><span>JavaScript · CSS Éditorial · iCalendar RFC 5545 · Canvas HD · LocalStorage</span></div><h3>Rythme — Architecture de la Semaine</h3><p class="project-description">Un planificateur hebdomadaire interactif, épuré et sophistiqué. Conçu pour équilibrer travail profond (deep work), modélisation, lectures et foi. Teste en direct et télécharge ton planning en PDF d&#x27;art, en fichier calendrier (.ics) ou en image haute définition.</p><div class="project-links"><a href="./planificateur.html">Essayer l’application <span aria-hidden="true">→</span></a><a href="https://github.com/Katakurisamaa/portfolio.git" target="_blank" rel="noopener noreferrer">Code source ↗<span class="sr-only"> (nouvel onglet)</span></a></div><details><summary>Dans les coulisses <span aria-hidden="true">+</span></summary><div class="detail-body">Rythme est né du désir de ne plus subir la dispersion moderne : structurer le temps non pas comme une suite de contraintes, mais comme une composition d’énergies complémentaires.
 
 L&#x27;application propose :
 - Une catégorisation intuitive par natures d&#x27;énergie (Deep Work, Analyse &amp; Actuariat, Lectures, Alignement spirituel, Vitalité, Partage).
@@ -223,12 +212,12 @@ L&#x27;application propose :
 
 Entièrement codé en Vanilla JavaScript et CSS pur avec gestion soignée du mode sombre.</div></details></article>
 <article class="project reveal" data-category="Lectures"><img class="project-image" src="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/1791967257139-kn4es5.png" alt="Restaurez votre âme et enclenchez le changement !" loading="lazy" width="800" height="500"><div class="project-meta"><span>Lecture</span><span>JACQUES MBALANDA</span></div><h3>Restaurez votre âme et enclenchez le changement !</h3><p class="project-description">Ce livre vous invite à sortir du découragement, de l’amertume, des frustrations et des blessures intérieures qui freinent votre épanouissement. À travers des enseignements fondés sur la Parole de Dieu et des exemples pratiques, Jacques Mbalanda vous donne les clés pour restaurer votre âme, redécouvrir votre identité et transformer durablement votre manière de penser et de vivre.</p><blockquote class="reading-quote">« Le changement est possible, mais tout commence par une décision : celle de restaurer votre âme ! »</blockquote><details><summary>Note de lecture & réflexions <span aria-hidden="true">+</span></summary><div class="detail-body">Je suis encore en pleine lecture de ce livre. Une mise à jour sera faite bientôt</div></details></article>
-<article class="project project-paused reveal" data-category="IA" data-status="paused"><img class="project-image" src="uploads/lectio-hero.jpg" alt="Lectio — Synthétiseur Intelligent de Documents par Benjamin Minko" loading="lazy" width="800" height="500"><div class="project-meta"><span>IA</span><span class="project-paused-pill">En chantier</span><span>Vanilla JS · Google Gemini API · Architecture CSS Éditorial · Analyseur sémantique</span></div><h3>Lectio — Synthétiseur Intelligent</h3><p class="project-description">Lectio transforme vos lectures, articles et documents d&#x27;étude en synthèses vivantes grâce à l&#x27;intelligence artificielle. Résumé exécutif, questions critiques, carte de concepts et connexions transversales en un clic.</p><div class="project-links"><span class="project-paused-notice" role="status" aria-disabled="true"><span class="paused-dot" aria-hidden="true"></span>En chantier · Application temporairement inaccessible</span></div><details><summary>Dans les coulisses <span aria-hidden="true">+</span></summary><div class="detail-body">Conçu pour les étudiants, chercheurs et passionnés de savoir approfondi :
+<article class="project reveal" data-category="IA"><img class="project-image" src="uploads/lectio-hero.jpg" alt="Lectio — Synthétiseur Intelligent de Documents par Benjamin Minko" loading="lazy" width="800" height="500"><div class="project-meta"><span>IA</span><span>Vanilla JS · Google Gemini API · Architecture CSS Éditorial · Analyseur sémantique</span></div><h3>Lectio — Synthétiseur Intelligent</h3><p class="project-description">Lectio transforme vos lectures, articles et documents d&#x27;étude en synthèses vivantes grâce à l&#x27;intelligence artificielle. Résumé exécutif, questions critiques, carte de concepts et connexions transversales en un clic.</p><div class="project-links"><a href="./lectio.html">Essayer l’application <span aria-hidden="true">→</span></a><a href="https://github.com/Katakurisamaa/portfolio.git" target="_blank" rel="noopener noreferrer">Code source ↗<span class="sr-only"> (nouvel onglet)</span></a></div><details><summary>Dans les coulisses <span aria-hidden="true">+</span></summary><div class="detail-body">Conçu pour les étudiants, chercheurs et passionnés de savoir approfondi :
 
 - Analyse multi-angulaire : mode académique (rigueur &amp; méthodologie), général (clarté &amp; concision), ou méditation (réflexion profonde &amp; résonance biblique).
 - 4 angles d&#x27;exploration : Synthèse structurée, Questions clés stimulantes, Cartographie des concepts essentiels, Connexions transversales.
 - Respect strict de la confidentialité : analyse en mémoire, aucune donnée persistée, moteur local ou API directe.</div></details></article>
-<article class="project project-paused reveal" data-category="IA" data-status="paused"><img class="project-image" src="uploads/verbum-hero.jpg" alt="Verbum — Mémorisation et Maîtrise des Écritures par Benjamin Minko" loading="lazy" width="800" height="500"><div class="project-meta"><span>IA</span><span class="project-paused-pill">En chantier</span><span>Vanilla JS · Algorithme NLP Diff (Levenshtein/LCS) · Web Speech &amp; Audio API · LocalStorage</span></div><h3>Verbum — Mémorisation des Écritures</h3><p class="project-description">Un atelier biblique interactif pour graver la Parole dans son cœur. Mémorisation mot à mot avec analyse intelligente des écarts, jeu d&#x27;enquête pour identifier la référence d&#x27;un texte et flash quiz interactifs pour tester sa maîtrise des Écritures.</p><div class="project-links"><span class="project-paused-notice" role="status" aria-disabled="true"><span class="paused-dot" aria-hidden="true"></span>En chantier · Application temporairement inaccessible</span></div><details><summary>Dans les coulisses <span aria-hidden="true">+</span></summary><div class="detail-body">Verbum allie rigueur linguistique et foi vivante pour aider toute personne désireuse de maîtriser sa Bible :
+<article class="project reveal" data-category="IA"><img class="project-image" src="uploads/verbum-hero.jpg" alt="Verbum — Mémorisation et Maîtrise des Écritures par Benjamin Minko" loading="lazy" width="800" height="500"><div class="project-meta"><span>IA</span><span>Vanilla JS · Algorithme NLP Diff (Levenshtein/LCS) · Web Speech &amp; Audio API · LocalStorage</span></div><h3>Verbum — Mémorisation des Écritures</h3><p class="project-description">Un atelier biblique interactif pour graver la Parole dans son cœur. Mémorisation mot à mot avec analyse intelligente des écarts, jeu d&#x27;enquête pour identifier la référence d&#x27;un texte et flash quiz interactifs pour tester sa maîtrise des Écritures.</p><div class="project-links"><a href="./verbum.html">Essayer l’application <span aria-hidden="true">→</span></a><a href="https://github.com/Katakurisamaa/portfolio.git" target="_blank" rel="noopener noreferrer">Code source ↗<span class="sr-only"> (nouvel onglet)</span></a></div><details><summary>Dans les coulisses <span aria-hidden="true">+</span></summary><div class="detail-body">Verbum allie rigueur linguistique et foi vivante pour aider toute personne désireuse de maîtriser sa Bible :
 
 - Mode Graver (Dictée &amp; Mémorisation) : choix du livre et de la version (Louis Segond 1910 ou Parole de Vie), avec niveaux progressifs (découverte, premières lettres, texte à trous, page blanche). L&#x27;algorithme NLP analyse la fidélité mot à mot, isole les coquilles et affiche un diff coloré instantané.
 - Mode Détective : un verset est proposé sans contexte ; l&#x27;utilisateur mobilise sa mémoire pour en retrouver le livre, le chapitre et le verset, assisté d&#x27;indices historiques et théologiques.
@@ -243,7 +232,7 @@ Les ateliers permettent ensuite de comparer les indicateurs et les divergences, 
   </div>
   <div class="rubric-grid"><a class="section-card tone-emerald" href="rubriques/sciences-actuarielles.html">
   <div class="section-card-top">
-    <span class="card-symbol-badge" aria-hidden="true"><svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--crimson)" stroke-width="4.2"/><circle cx="24" cy="24" r="13" fill="none" stroke="var(--emerald)" stroke-width="4.2"/><circle cx="24" cy="24" r="6" fill="none" stroke="var(--gold)" stroke-width="4"/><circle cx="24" cy="24" r="2.2" fill="var(--ink)"/></svg></span>
+    <span class="card-symbol-badge" aria-hidden="true"><svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.5h17" stroke="var(--muted)"/><path d="M4.5 16.5c2.2 0 3.2-10 7.5-10s5.3 10 7.5 10" stroke="var(--teal)"/><path d="M12 6.5v12" stroke="var(--blue)" stroke-dasharray="2 2.5"/></svg></span>
     <span class="card-count-pill">2 projets</span>
   </div>
   <h3 class="card-title">Sciences actuarielles</h3>
@@ -253,7 +242,7 @@ Les ateliers permettent ensuite de comparer les indicateurs et les divergences, 
   </div>
 </a><a class="section-card tone-crimson" href="rubriques/developpement-web.html">
   <div class="section-card-top">
-    <span class="card-symbol-badge" aria-hidden="true"><svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="7" fill="var(--ink)"/><rect x="4" y="16" width="31" height="7" fill="var(--crimson)"/><rect x="4" y="26" width="23" height="7" fill="var(--gold)"/><rect x="4" y="36" width="14" height="7" fill="var(--emerald)"/></svg></span>
+    <span class="card-symbol-badge" aria-hidden="true"><svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8 4 12l4.5 4" stroke="var(--teal)"/><path d="M15.5 8 20 12l-4.5 4" stroke="var(--blue)"/><path d="M13.5 6 10.5 18" stroke="var(--slate)"/></svg></span>
     <span class="card-count-pill">1 projet</span>
   </div>
   <h3 class="card-title">Programmation</h3>
@@ -263,7 +252,7 @@ Les ateliers permettent ensuite de comparer les indicateurs et les divergences, 
   </div>
 </a><a class="section-card tone-gold" href="rubriques/intelligence-artificielle.html">
   <div class="section-card-top">
-    <span class="card-symbol-badge" aria-hidden="true"><svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="8" height="8" fill="var(--emerald)"/><rect x="15" y="4" width="8" height="8" fill="var(--emerald)"/><rect x="26" y="4" width="8" height="8" fill="var(--gold)"/><rect x="37" y="4" width="8" height="8" fill="var(--crimson)"/><rect x="4" y="15" width="8" height="8" fill="var(--emerald)"/><rect x="15" y="15" width="8" height="8" fill="var(--ink)"/><rect x="26" y="15" width="8" height="8" fill="var(--gold)"/><rect x="37" y="15" width="8" height="8" fill="var(--ink)"/><rect x="4" y="26" width="8" height="8" fill="var(--gold)"/><rect x="15" y="26" width="8" height="8" fill="var(--crimson)"/><rect x="26" y="26" width="8" height="8" fill="var(--emerald)"/><rect x="37" y="26" width="8" height="8" fill="var(--gold)"/><rect x="4" y="37" width="8" height="8" fill="var(--ink)"/><rect x="15" y="37" width="8" height="8" fill="var(--emerald)"/><rect x="26" y="37" width="8" height="8" fill="var(--crimson)"/><rect x="37" y="37" width="8" height="8" fill="var(--emerald)"/></svg></span>
+    <span class="card-symbol-badge" aria-hidden="true"><svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.2" stroke="var(--teal)"/><circle cx="6" cy="17" r="2.2" stroke="var(--blue)"/><circle cx="18" cy="17" r="2.2" stroke="var(--blue)"/><path d="M10.9 7.4 7.1 15.1m6-7.7 3.8 7.7M8.2 17h7.6" stroke="var(--slate)"/></svg></span>
     <span class="card-count-pill">2 projets</span>
   </div>
   <h3 class="card-title">Intelligence artificielle</h3>
@@ -273,7 +262,7 @@ Les ateliers permettent ensuite de comparer les indicateurs et les divergences, 
   </div>
 </a><a class="section-card tone-emerald" href="rubriques/lectures.html">
   <div class="section-card-top">
-    <span class="card-symbol-badge" aria-hidden="true"><svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="18" width="8" height="26" fill="var(--crimson)"/><rect x="15" y="8" width="8" height="36" fill="var(--gold)"/><rect x="26" y="14" width="8" height="30" fill="var(--emerald)"/><rect x="37" y="24" width="8" height="20" fill="var(--ink)"/></svg></span>
+    <span class="card-symbol-badge" aria-hidden="true"><svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h6v15.5H6a2.5 2.5 0 0 0-2.5 2V6.5Z" stroke="var(--blue)"/><path d="M20.5 6.5A2.5 2.5 0 0 0 18 4h-6v15.5h6a2.5 2.5 0 0 1 2.5 2V6.5Z" stroke="var(--teal)"/></svg></span>
     <span class="card-count-pill">1 partage</span>
   </div>
   <h3 class="card-title">Lectures &amp; découvertes</h3>
@@ -283,7 +272,7 @@ Les ateliers permettent ensuite de comparer les indicateurs et les divergences, 
   </div>
 </a><a class="section-card tone-crimson" href="rubriques/foi-bible.html">
   <div class="section-card-top">
-    <span class="card-symbol-badge" aria-hidden="true"><svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 A20 20 0 0 1 44 24 L34 24 A10 10 0 0 0 24 14 Z" fill="var(--crimson)"/><path d="M44 24 A20 20 0 0 1 24 44 L24 34 A10 10 0 0 0 34 24 Z" fill="var(--gold)"/><path d="M24 44 A20 20 0 0 1 4 24 L14 24 A10 10 0 0 0 24 34 Z" fill="var(--emerald)"/><path d="M4 24 A20 20 0 0 1 24 4 L24 14 A10 10 0 0 0 14 24 Z" fill="var(--ink)"/></svg></span>
+    <span class="card-symbol-badge" aria-hidden="true"><svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="var(--line-strong)"/><path d="M12 6.5v11" stroke="var(--teal)"/><path d="M8.5 10.5h7" stroke="var(--blue)"/></svg></span>
     <span class="card-count-pill">0 partages</span>
   </div>
   <h3 class="card-title">Foi &amp; Bible</h3>
@@ -368,9 +357,6 @@ Les ateliers permettent ensuite de comparer les indicateurs et les divergences, 
   </section>
 
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="dubois-frieze" aria-hidden="true">
-      <i class="f-crimson"></i><i class="f-gold"></i><i class="f-emerald"></i><i class="f-ink"></i><i class="f-crimson"></i><i class="f-gold"></i>
-    </div>
     <div class="wrap contact-grid">
       <div><h2 id="contact-title">Échangeons.</h2></div>
       <div class="contact-copy">

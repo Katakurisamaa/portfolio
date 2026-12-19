@@ -1,73 +1,88 @@
 @charset "UTF-8";
 
 /* ==========================================================================
-   Lectio — Design System & Variables
+   Lectio — Nocturne Glacial Design System (Zero yellow, red, or orange)
    ========================================================================== */
 :root {
-  --lec-paper: #f5f2e9;
-  --lec-ink: #292c25;
-  --lec-muted: #64665c;
-  --lec-accent: #a7422d;
-  --lec-accent-hover: #8e3726;
-  --lec-line: #d7d5ca;
+  color-scheme: light;
+  --lec-paper: #f8f9fb;
+  --lec-ink: #0f172a;
+  --lec-muted: #556377;
+  --lec-accent: #0f766e;
+  --lec-accent-hover: #115e59;
+  --lec-accent-ink: #ffffff;
+  --lec-line: #d6dee8;
   --lec-card-bg: #ffffff;
-  --lec-card-border: #e0ddd0;
-  --lec-hover-bg: #ece9de;
-  --lec-success: #5a7c52;
-  --lec-gold: #c79f58;
-  --lec-faith-bg: #f8f0e4;
-  --lec-sage: #e3e7d9;
-  --lec-sand: #ede7d5;
-  --lec-serif: Georgia, 'Times New Roman', serif;
-  --lec-sans: 'Segoe UI', Arial, sans-serif;
-  --lec-radius: 12px;
-  --lec-shadow: 0 4px 20px rgba(41, 44, 37, 0.06);
-  --lec-shadow-lg: 0 12px 40px rgba(41, 44, 37, 0.1);
+  --lec-card-border: #d6dee8;
+  --lec-hover-bg: #f1f5f9;
+  --lec-success: #0f766e;
+  --lec-gold: #0284c7;
+  --lec-faith-bg: #e0f2fe;
+  --lec-sage: #e6f7f5;
+  --lec-sand: #eef2f7;
+  --lec-serif: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lec-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lec-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --lec-radius: 14px;
+  --lec-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.12);
+  --lec-shadow-lg: 0 22px 48px -18px rgba(0, 0, 0, 0.2);
 }
 
-/* Dark Theme */
+/* Nocturne Glacial Dark Theme (Default) */
 body.dark {
-  --lec-paper: #1a1e1a;
-  --lec-ink: #e8e5dc;
-  --lec-muted: #9a9c92;
-  --lec-line: #3a3d36;
-  --lec-card-bg: #242824;
-  --lec-card-border: #3a3d36;
-  --lec-hover-bg: #2e322e;
-  --lec-faith-bg: #2a2520;
-  --lec-sage: #2a2e26;
-  --lec-sand: #2e2a22;
-  --lec-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  --lec-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+  --lec-paper: #080c12;
+  --lec-ink: #f1f5f9;
+  --lec-muted: #8a9bb3;
+  --lec-accent: #2dd4bf;
+  --lec-accent-hover: #45e3ce;
+  --lec-accent-ink: #061318;
+  --lec-line: #1f2d42;
+  --lec-card-bg: #0f1520;
+  --lec-card-border: #1f2d42;
+  --lec-hover-bg: #151e2e;
+  --lec-success: #2dd4bf;
+  --lec-gold: #38bdf8;
+  --lec-faith-bg: #0e2236;
+  --lec-sage: #0d292a;
+  --lec-sand: #101826;
+  --lec-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.55);
+  --lec-shadow-lg: 0 24px 56px -16px rgba(0, 0, 0, 0.72);
 }
 
 /* ==========================================================================
-   Reset & Base
+   Reset & Mobile-Native Base
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: var(--lec-paper); }
 body {
   margin: 0;
-  background: var(--lec-paper);
+  background-color: var(--lec-paper);
+  background-image:
+    radial-gradient(60% 45% at 14% 0%, rgba(56, 189, 248, 0.095), transparent 62%),
+    radial-gradient(50% 40% at 88% 4%, rgba(45, 212, 191, 0.075), transparent 62%);
+  background-repeat: no-repeat;
   color: var(--lec-ink);
   font-family: var(--lec-sans);
   font-size: 16px;
   line-height: 1.65;
-  min-height: 100vh;
-  transition: background 0.3s ease, color 0.3s ease;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
-button, a { -webkit-tap-highlight-color: transparent; }
+button, a, label { touch-action: manipulation; }
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; user-select: none; -webkit-user-select: none; }
+input, textarea, select { font-size: 16px; }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--lec-accent);
   outline-offset: 3px;
 }
-::selection { background: #d9b69a; color: var(--lec-ink); }
+::selection { background: var(--lec-accent); color: var(--lec-accent-ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 [hidden] { display: none !important; }
 
-em { font-style: italic; color: var(--lec-accent); }
+em { font-style: normal; color: var(--lec-accent); }
 
 /* ==========================================================================
    Header
@@ -76,39 +91,59 @@ em { font-style: italic; color: var(--lec-accent); }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(245, 242, 233, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(248, 249, 251, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--lec-line);
-  transition: background 0.3s;
+  transition: background 220ms ease;
 }
 
 body.dark .lec-header {
-  background: rgba(26, 30, 26, 0.95);
+  background: rgba(8, 12, 18, 0.86);
 }
 
 .lec-nav {
-  width: min(1180px, calc(100% - 64px));
+  width: min(1180px, calc(100% - 2 * clamp(16px, 3.6vw, 32px)));
   margin-inline: auto;
-  min-height: 72px;
+  min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .lec-brand {
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.5px;
-  display: flex;
+  font-family: var(--lec-serif);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  display: inline-flex;
   align-items: center;
-  gap: 0;
+  gap: 10px;
+}
+.lec-brand-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--lec-hover-bg);
+  border: 1px solid var(--lec-line);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.lec-brand-badge svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .lec-brand b { color: var(--lec-accent); }
 .lec-tagline {
   font-size: 11px;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.04em;
   color: var(--lec-muted);
   font-weight: 600;
 }
@@ -177,9 +212,9 @@ body.dark .lec-header {
 }
 
 .lec-eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.04em;
   color: var(--lec-muted);
   margin: 0 0 24px;
   display: flex;
@@ -226,12 +261,12 @@ body.dark .lec-header {
 .lec-drop-zone:hover,
 .lec-drop-zone:focus-visible {
   border-color: var(--lec-accent);
-  background: rgba(167, 66, 45, 0.03);
+  background: rgba(45, 212, 191, 0.03);
 }
 
 .lec-drop-zone.drag-over {
   border-color: var(--lec-accent);
-  background: rgba(167, 66, 45, 0.06);
+  background: rgba(45, 212, 191, 0.06);
   transform: scale(1.01);
 }
 
@@ -267,7 +302,7 @@ body.dark .lec-header {
   font-size: 11px;
   color: var(--lec-muted);
   margin: 20px 0 0;
-  opacity: 0.7;
+  opacity: 1;
 }
 
 /* Paste Area */
@@ -310,10 +345,11 @@ body.dark .lec-header {
 }
 
 .lec-btn-primary {
-  background: var(--lec-ink);
-  color: var(--lec-paper);
+  background: var(--lec-accent);
+  color: var(--lec-accent-ink);
+  font-weight: 700;
 }
-.lec-btn-primary:hover { background: var(--lec-accent); transform: translateY(-1px); }
+.lec-btn-primary:hover { background: var(--lec-accent-hover); transform: translateY(-1px); }
 
 .lec-btn-secondary {
   background: transparent;
@@ -564,9 +600,9 @@ body.dark .lec-header {
 }
 
 .lec-card-badge {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.04em;
   color: var(--lec-muted);
 }
 
@@ -610,17 +646,17 @@ body.dark .lec-header {
 .lec-card-body li { margin-bottom: 8px; }
 
 .lec-card-body blockquote {
-  border-left: 3px solid var(--lec-accent);
+  border: 1px solid var(--lec-card-border);
   margin: 20px 0;
   padding: 12px 20px;
-  background: rgba(167, 66, 45, 0.04);
+  background: rgba(45, 212, 191, 0.04);
   border-radius: 0 8px 8px 0;
   font-family: var(--lec-serif);
   font-style: italic;
   color: var(--lec-muted);
 }
 
-body.dark .lec-card-body blockquote { background: rgba(167, 66, 45, 0.08); }
+body.dark .lec-card-body blockquote { background: rgba(45, 212, 191, 0.08); }
 
 .lec-card-body strong { color: var(--lec-accent); font-weight: 600; }
 
@@ -776,7 +812,7 @@ body.dark .lec-concept-tag { background: var(--lec-hover-bg); }
   justify-content: space-between;
   gap: 16px;
   padding: 20px 0;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--lec-muted);
   border-top: 1px solid var(--lec-line);
 }

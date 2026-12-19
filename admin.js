@@ -37,11 +37,16 @@ let imagePath = '', imageFile = null, imageURL = '', artwork = '';
 let undo = null, pendingDelete = null;
 let searchQuery = '';
 
-// Hachage cryptographique standard dans le navigateur
+// Hachage cryptographique standard dans le navigateur (tolérant au HTTP LAN mobile)
 async function hashPassword(pw) {
-  const enc = new TextEncoder().encode(pw);
-  const buf = await crypto.subtle.digest('SHA-256', enc);
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  if (!window.crypto || !window.crypto.subtle) return '';
+  try {
+    const enc = new TextEncoder().encode(pw);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch {
+    return '';
+  }
 }
 
 // Requêtes API de secours
@@ -54,13 +59,15 @@ async function apiRequest(url, options = {}) {
   };
   const response = await fetch(url, { ...options, headers });
   if (!response.ok) {
-    if (response.status === 401) {
+    if (response.status === 401 && !url.includes('/api/auth/login')) {
       showLogin(true, 'Session expirée. Reconnecte-toi.');
     }
     const text = await response.text().catch(() => '');
     let err = `Erreur (${response.status})`;
     try { err = JSON.parse(text).error || err; } catch {}
-    throw new Error(err);
+    const error = new Error(err);
+    error.status = response.status;
+    throw error;
   }
   const text = await response.text().catch(() => '');
   return text ? JSON.parse(text) : {};
@@ -147,19 +154,24 @@ async function checkAuth() {
 $('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const pw = $('login-password').value.trim();
+  const errEl = $('login-error');
+  const submitBtn = $('login-submit-btn');
   if (!pw) return;
 
-  const hashed = await hashPassword(pw);
-  if (hashed === EXPECTED_HASH) {
-    token = hashed;
-    localStorage.setItem('bm_admin_token', token);
-    showLogin(false);
-    message('Bienvenue dans ton Atelier de création.', 'success');
-    await fetchProjectsFromSources();
-    return;
-  }
+  if (errEl) errEl.hidden = true;
+  if (submitBtn) submitBtn.disabled = true;
 
   try {
+    const hashed = await hashPassword(pw);
+    if (hashed && hashed === EXPECTED_HASH) {
+      token = hashed;
+      localStorage.setItem('bm_admin_token', token);
+      showLogin(false);
+      message('Bienvenue dans ton Atelier de création.', 'success');
+      await fetchProjectsFromSources();
+      return;
+    }
+
     const res = await apiRequest('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify({ password: pw })
@@ -172,10 +184,31 @@ $('login-form').addEventListener('submit', async (e) => {
       await fetchProjectsFromSources();
       return;
     }
+    throw new Error('Mot de passe incorrect.');
   } catch (err) {
-    $('login-error').hidden = false;
-    $('login-error').textContent = 'Mot de passe incorrect. Réessaie.';
+    if (errEl) {
+      errEl.hidden = false;
+      errEl.textContent = err?.status === 501 || err?.status === 404
+        ? 'Serveur d’authentification indisponible en mode aperçu statique. Lance server.py ou utilise le site en ligne.'
+        : (err?.message && err.status === 429 ? err.message : 'Mot de passe incorrect. Réessaie.');
+    }
     $('login-password').focus();
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
+});
+
+// Permet de fermer la modale de connexion avec Échap ou en cliquant sur le fond
+document.addEventListener('keydown', (e) => {
+  const overlay = $('login-overlay');
+  if (e.key === 'Escape' && overlay && !overlay.hidden) {
+    window.location.href = './index.html';
+  }
+});
+
+$('login-overlay')?.addEventListener('click', (e) => {
+  if (e.target === $('login-overlay')) {
+    window.location.href = './index.html';
   }
 });
 
@@ -1386,7 +1419,7 @@ function applyAdminTheme(theme) {
   try { localStorage.setItem('bm_theme', theme); } catch {}
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#141712' : '#f6f3ea');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#080c12' : '#f8f9fb');
 
   const desktopBtn = $('theme-toggle');
   const desktopIcon = $('theme-toggle-icon');
@@ -1412,14 +1445,14 @@ function applyAdminTheme(theme) {
 }
 
 function initAdminTheme() {
-  let savedTheme = 'light';
+  let savedTheme = 'dark';
   try {
-    savedTheme = localStorage.getItem('bm_theme') || 'light';
+    savedTheme = localStorage.getItem('bm_theme') || 'dark';
   } catch {}
   applyAdminTheme(savedTheme);
 
   const toggleHandler = () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
     applyAdminTheme(nextTheme);
   };

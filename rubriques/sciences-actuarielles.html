@@ -2,8 +2,8 @@
 <html lang="fr"><!-- Generated portfolio rubrique -->
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#efe6d5">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#080c12">
 <title>Sciences actuarielles — Benjamin Minko</title>
 <meta name="description" content="Probabilités, données et modélisation du risque. Mes projets pour mettre les sciences actuarielles en pratique.">
 <meta name="author" content="Benjamin Minko">
@@ -89,27 +89,23 @@
 }
 </script>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23161513'/%3E%3Crect x='14' y='18' width='18' height='64' fill='%23a82022'/%3E%3Crect x='41' y='18' width='18' height='64' fill='%23c5932c'/%3E%3Crect x='68' y='18' width='18' height='64' fill='%231f543d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080c12'/%3E%3Cpath d='M22 72V28l28 24 28-24v44' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
 <script>
-(function(){try{var t=localStorage.getItem('bm_theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){try{var t=localStorage.getItem('bm_theme')||'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f8f9fb':'#080c12');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="../assets/fonts.css">
-<link rel="stylesheet" href="../styles.css?v=20261203-dubois">
-<script src="../script.js?v=20261203-dubois" defer></script>
+<link rel="stylesheet" href="../styles.css?v=20261219-glacial">
+<script src="../script.js?v=20261219-glacial" defer></script>
 </head>
 <body data-rubrique="Actuariat &amp; data">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="header">
   <nav class="nav wrap" aria-label="Navigation principale">
     <a class="brand" href="../index.html#accueil" aria-label="Benjamin Minko, accueil">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="1" y="2" width="6" height="20" fill="var(--crimson)"/>
-        <rect x="9" y="2" width="6" height="20" fill="var(--gold)"/>
-        <rect x="17" y="2" width="6" height="20" fill="var(--emerald)"/>
-      </svg>
+      <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17V7l7 6 7-6v10" stroke="var(--teal)"/><circle cx="12" cy="17" r="1.6" fill="var(--blue)" stroke="none"/></svg></span>
       <span>Benjamin Minko<b>.</b></span>
     </a>
     <div class="nav-links" id="navigation">
@@ -120,11 +116,12 @@
       <a href="../index.html#contact">Contact</a>
     </div>
     <div class="nav-tools">
-      <button type="button" class="nav-tool-btn" id="search-trigger" title="Rechercher (Ctrl+K)" aria-label="Rechercher">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.1 4.1"></path></svg>
+      <button type="button" class="nav-tool-btn" id="search-trigger" title="Rechercher (Ctrl+K)" aria-label="Rechercher dans le portfolio">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        <span class="nav-search-label">Rechercher</span>
         <kbd class="nav-kbd">Ctrl K</kbd>
       </button>
-      <button type="button" class="nav-tool-btn theme-toggle" id="theme-toggle" title="Basculer thème sombre / clair" aria-label="Thème sombre">
+      <button type="button" class="nav-tool-btn theme-toggle" id="theme-toggle" title="Basculer thème clair / sombre" aria-label="Basculer le thème">
         <span class="theme-icon" aria-hidden="true"></span>
       </button>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden aria-label="Menu">
@@ -134,7 +131,7 @@
   </nav>
 </header>
 
-<main id="contenu"><section class="wrap rubric-page"><a class="breadcrumb" href="../index.html#rubriques">← Toutes les rubriques</a><header class="rubric-heading tone-emerald"><div class="rubric-heading-copy"><h1>Sciences actuarielles</h1><p>Probabilités, données et modélisation du risque. Mes projets pour mettre les sciences actuarielles en pratique.</p></div><div class="rubric-heading-side"><span class="rubric-count-badge">2 projets</span><span class="section-symbol" aria-hidden="true"><svg class="dubois-emblem" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--crimson)" stroke-width="4.2"/><circle cx="24" cy="24" r="13" fill="none" stroke="var(--emerald)" stroke-width="4.2"/><circle cx="24" cy="24" r="6" fill="none" stroke="var(--gold)" stroke-width="4"/><circle cx="24" cy="24" r="2.2" fill="var(--ink)"/></svg></span></div></header><nav class="rubric-navigation" aria-label="Changer de rubrique"><a href="tous-les-projets.html">Tous mes projets</a><a href="sciences-actuarielles.html" aria-current="page">Sciences actuarielles</a><a href="developpement-web.html">Programmation</a><a href="intelligence-artificielle.html">Intelligence artificielle</a><a href="lectures.html">Lectures &amp; découvertes</a><a href="foi-bible.html">Foi &amp; Bible</a></nav><div class="rubric-content"><h2>Mes projets <span>2</span></h2><div class="filters" hidden></div><p class="sr-only" id="filter-status" role="status"></p><div class="projects"><article class="project reveal" data-category="Actuariat &amp; data"><img class="project-image" src="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/1791920222601-mp9icj.png" alt="Mémoire de fin d&#x27;étude en vue de l&#x27;obtention d&#x27;un master de spécialisation en sciences actuarielles" loading="lazy" width="800" height="500"><div class="project-meta"><span>Actuariat &amp; data</span><span>R - STAN</span></div><h3>Mémoire</h3><p class="project-description">Et si la clé d&#x27;une meilleure prévision de la mortalité ne résidait pas dans le choix d&#x27;un seul modèle ?</p><div class="project-links"><a href="https://github.com/Katakurisamaa/contextual-bayesian-mortality-stacking.git" target="_blank" rel="noopener noreferrer">Code source ↗<span class="sr-only"> (nouvel onglet)</span></a><button type="button" class="project-doc-btn" data-doc="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/doc-1791920221395-MINKO_83531900_2026.pdf" data-doc-title="Mémoire">Lire le document d’étude ↗</button></div><details class="project-overview"><summary>Lire la présentation complète <span aria-hidden="true">+</span></summary><div class="detail-body">Chaque modèle de mortalité possède ses forces et ses limites, qui peuvent varier selon l&#x27;âge et l&#x27;horizon de prévision.
+<main id="contenu"><section class="wrap rubric-page"><a class="breadcrumb" href="../index.html#rubriques">← Toutes les rubriques</a><header class="rubric-heading tone-emerald"><div class="rubric-heading-copy"><h1>Sciences actuarielles</h1><p>Probabilités, données et modélisation du risque. Mes projets pour mettre les sciences actuarielles en pratique.</p></div><div class="rubric-heading-side"><span class="rubric-count-badge">2 projets</span><span class="section-symbol" aria-hidden="true"><svg class="nocturne-emblem" viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.5h17" stroke="var(--muted)"/><path d="M4.5 16.5c2.2 0 3.2-10 7.5-10s5.3 10 7.5 10" stroke="var(--teal)"/><path d="M12 6.5v12" stroke="var(--blue)" stroke-dasharray="2 2.5"/></svg></span></div></header><nav class="rubric-navigation" aria-label="Changer de rubrique"><a href="tous-les-projets.html">Tous mes projets</a><a href="sciences-actuarielles.html" aria-current="page">Sciences actuarielles</a><a href="developpement-web.html">Programmation</a><a href="intelligence-artificielle.html">Intelligence artificielle</a><a href="lectures.html">Lectures &amp; découvertes</a><a href="foi-bible.html">Foi &amp; Bible</a></nav><div class="rubric-content"><h2>Mes projets <span>2</span></h2><div class="filters" hidden></div><p class="sr-only" id="filter-status" role="status"></p><div class="projects"><article class="project reveal" data-category="Actuariat &amp; data"><img class="project-image" src="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/1791920222601-mp9icj.png" alt="Mémoire de fin d&#x27;étude en vue de l&#x27;obtention d&#x27;un master de spécialisation en sciences actuarielles" loading="lazy" width="800" height="500"><div class="project-meta"><span>Actuariat &amp; data</span><span>R - STAN</span></div><h3>Mémoire</h3><p class="project-description">Et si la clé d&#x27;une meilleure prévision de la mortalité ne résidait pas dans le choix d&#x27;un seul modèle ?</p><div class="project-links"><a href="https://github.com/Katakurisamaa/contextual-bayesian-mortality-stacking.git" target="_blank" rel="noopener noreferrer">Code source ↗<span class="sr-only"> (nouvel onglet)</span></a><button type="button" class="project-doc-btn" data-doc="https://yvrtpioalszmefypdfsy.supabase.co/storage/v1/object/public/portfolio-media/doc-1791920221395-MINKO_83531900_2026.pdf" data-doc-title="Mémoire">Lire le document d’étude ↗</button></div><details class="project-overview"><summary>Lire la présentation complète <span aria-hidden="true">+</span></summary><div class="detail-body">Chaque modèle de mortalité possède ses forces et ses limites, qui peuvent varier selon l&#x27;âge et l&#x27;horizon de prévision.
 
 Dans ce travail, j&#x27;explore une approche de stacking bayésien hiérarchique qui permet de combiner plusieurs modèles en adaptant leur importance au contexte, sans compromettre la stabilité des prévisions.
 
@@ -151,9 +148,6 @@ Ce projet m’a surtout permis d’approfondir ma compréhension de l’incertit
 
 Les ateliers permettent ensuite de comparer les indicateurs et les divergences, d’explorer 12 figures chartistes, de dérouler les deux plans du cours, de calculer une taille de position et de s’exercer sur huit scénarios simulés.</div></details></article></div>
 </div></section><section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="dubois-frieze" aria-hidden="true">
-      <i class="f-crimson"></i><i class="f-gold"></i><i class="f-emerald"></i><i class="f-ink"></i><i class="f-crimson"></i><i class="f-gold"></i>
-    </div>
     <div class="wrap contact-grid">
       <div><h2 id="contact-title">Échangeons.</h2></div>
       <div class="contact-copy">
