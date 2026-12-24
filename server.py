@@ -279,9 +279,12 @@ def render_projects(items):
                 action_links = []
                 if site_url and demo_url and site_url == demo_url:
                     action_links.append((site_url, 'Essayer l’application'))
+                elif site_url == './budget.html#methode' and demo_url:
+                    action_links.append((demo_url, 'Essayer la démo'))
+                    action_links.append((site_url, 'Voir la méthode'))
                 else:
                     if site_url:
-                        action_links.append((site_url, 'Voir le site'))
+                        action_links.append((site_url, 'Voir la méthode' if site_url == './budget.html#methode' else 'Voir le site'))
                     if demo_url:
                         action_links.append((demo_url, 'Essayer la démo'))
                 if github_url:
@@ -483,6 +486,8 @@ class Handler(SimpleHTTPRequestHandler):
             '/lectio/': '/lectio.html',
             '/verbum': '/verbum.html',
             '/verbum/': '/verbum.html',
+            '/budget': '/budget.html',
+            '/budget/': '/budget.html',
             '/pipstudio': '/pipstudio.html'
         }
         path = routes.get(path, path)
@@ -495,6 +500,7 @@ class Handler(SimpleHTTPRequestHandler):
             '/planificateur.html', '/planificateur.css', '/planificateur.js',
             '/lectio.html', '/lectio.css', '/lectio.js',
             '/verbum.html', '/verbum.css', '/verbum.js',
+            '/budget.html', '/budget.css', '/budget.js', '/budget-theme.js', '/budget-core.js', '/budget-store.js', '/budget-aide.js',
             '/pipstudio.html', '/pipstudio.css', '/pipstudio.js',
             '/benjamin-portrait.jpg', '/benjamin-minko.jpg', '/artwork.json',
             '/robots.txt', '/sitemap.xml'

@@ -383,6 +383,16 @@
     <button type="button" class="quiet mobile-cancel-btn" id="mobile-cancel-trigger">Annuler</button>
   </div>
 
+  <!-- Boîte de dialogue : Abandonner les modifications non enregistrées -->
+  <dialog id="discard-dialog" aria-labelledby="discard-title">
+    <h2 id="discard-title">Abandonner les modifications ?</h2>
+    <p>Tu as des changements non enregistrés dans l’éditeur. Si tu continues, ils seront perdus.</p>
+    <div class="dialog-actions">
+      <button type="button" class="quiet" id="discard-stay">Rester sur l’éditeur</button>
+      <button type="button" class="button danger" id="discard-confirm">Abandonner</button>
+    </div>
+  </dialog>
+
   <!-- Boîte de dialogue : Confirmation de suppression -->
   <dialog id="delete-dialog" aria-labelledby="delete-title">
     <h2 id="delete-title">Retirer cette publication ?</h2>

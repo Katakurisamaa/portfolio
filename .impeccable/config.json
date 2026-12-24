@@ -1,5 +1,26 @@
 {
   "detector": {
-    "ignoreValues": {}
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "admin.html"
+        ],
+        "createdAt": "2026-12-24T13:52:31.466Z",
+        "reason": "agent triage: pre-existing hidden live-preview <img> populated dynamically by admin.js"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "verbum.css"
+        ],
+        "createdAt": "2026-12-24T13:52:31.690Z",
+        "reason": "agent triage: pre-existing bottom-underline tab indicator (.vb-tab), not a rounded card accent bar"
+      }
+    ],
+    "ignoreRules": [],
+    "ignoreFiles": []
   }
 }

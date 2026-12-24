@@ -645,3 +645,24 @@ main { flex: 1; }
   .lec-paste-actions { flex-direction: column; }
   .lec-paste-actions .lec-btn { width: 100%; }
 }
+
+/* Browser Surfaces & Custom Controls (Nocturne Glacial) */
+@supports not selector(::-webkit-scrollbar) {
+  html, body, * { scrollbar-width: thin; scrollbar-color: var(--lec-line) transparent; }
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: var(--lec-paper); }
+::-webkit-scrollbar-thumb { background: var(--lec-line); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--lec-accent); border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+::selection { background: var(--lec-accent); color: var(--lec-accent-ink); }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23556377' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 16px 16px;
+}
+body.dark select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+select option { background: var(--lec-surface); color: var(--lec-ink); }

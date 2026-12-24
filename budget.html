@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#080c12">
+<meta name="description" content="Répartissez vos revenus, vérifiez vos engagements et suivez votre budget au quotidien. Essayez un exemple étudiant, solo ou familial, puis créez votre budget sans inscription.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Mon budget · Benjamin Minko</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080c12'/%3E%3Cpath d='M22 72V28l28 24 28-24v44' fill='none' stroke='%232dd4bf' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='72' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+<script src="budget-theme.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="budget.css">
+<script defer src="budget-core.js"></script>
+<script defer src="budget-store.js"></script>
+<script defer src="budget-aide.js"></script>
+<script defer src="budget.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Aller au contenu</a>
+<aside class="sidebar" aria-label="Navigation de l’application">
+  <a class="brand" href="#accueil">
+    <span class="brand-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 17V7l7 6 7-6v10" stroke="var(--teal)"/>
+        <circle cx="12" cy="17" r="1.7" fill="var(--blue)" stroke="none"/>
+      </svg>
+    </span>
+    <span class="brand-text">Mon budget<b>.</b></span>
+  </a>
+  <nav id="app-nav" aria-label="Sections principales"></nav>
+  <a class="back" href="./index.html#projets">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+    <span>Portfolio</span>
+  </a>
+</aside>
+<div id="shell">
+  <header class="topbar"></header>
+  <div id="sync-banner" class="sync-banner" role="alert" hidden></div>
+  <main id="main-content" tabindex="-1"></main>
+</div>
+<dialog id="modal" aria-modal="true"></dialog>
+<dialog id="guide" aria-modal="true"></dialog>
+<dialog id="confirm-dialog" aria-modal="true"></dialog>
+<dialog id="mobile-menu" class="sheet-dialog" aria-modal="true"></dialog>
+<div role="status" aria-live="polite" id="status"></div>
+</body>
+</html>

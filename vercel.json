@@ -48,6 +48,14 @@
     {
       "source": "/pipstudio",
       "destination": "/pipstudio.html"
+    },
+    {
+      "source": "/budget",
+      "destination": "/budget.html"
+    },
+    {
+      "source": "/budget/",
+      "destination": "/budget.html"
     }
   ]
 }

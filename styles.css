@@ -2066,6 +2066,7 @@ dialog::backdrop {
   padding: 14px 16px;
   background: var(--surface-hi);
   border-bottom: 1px solid var(--line);
+  flex: none;
 }
 
 .search-palette-input {
@@ -2095,6 +2096,7 @@ dialog::backdrop {
 .search-palette-filters {
   display: flex;
   flex-wrap: nowrap;
+  flex: none;
   overflow-x: auto;
   scrollbar-width: none;
   gap: 6px;
@@ -2341,15 +2343,44 @@ dialog::backdrop {
     padding: 0 18px 20px 18px;
   }
 
-  /* Mobile Bottom Sheet Presentation for Search Palette */
-  .search-palette {
+  /* Mobile Bottom Sheet Presentation for All Modals */
+  .search-palette,
+  .doc-viewer-modal,
+  .bible-modal,
+  .image-viewer {
     width: 100vw;
     max-width: 100vw;
-    max-height: 88dvh;
     margin: auto 0 0 0;
-    border-radius: 20px 20px 0 0;
+    border-radius: 18px 18px 0 0;
     border-bottom: 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .search-palette {
+    max-height: 88dvh;
+  }
+
+  .doc-viewer-modal,
+  .bible-modal {
+    height: 92dvh;
+    max-height: 92dvh;
+  }
+
+  .image-viewer {
+    max-height: 92dvh;
+  }
+
+  .doc-viewer-header,
+  .bible-modal-header,
+  .image-viewer-head {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .bible-chapter-content {
+    padding: 18px 16px;
+    font-size: 0.96rem;
   }
 
   .search-palette-footer {
@@ -2376,12 +2407,122 @@ dialog::backdrop {
   }
 }
 
+@media (max-width: 420px) {
+  .nav {
+    gap: 6px;
+  }
+  .brand {
+    gap: 7px;
+    font-size: 0.9rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .brand > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-badge {
+    width: 26px;
+    height: 26px;
+  }
+  .nav-tools {
+    gap: 4px;
+  }
+  .nav-tool-btn,
+  #search-trigger,
+  .menu-toggle {
+    width: 38px;
+    min-width: 38px;
+    height: 40px;
+    padding: 0;
+  }
+  .bento-tile {
+    padding: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bento-tile {
     animation-name: fadeOnly !important;
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   Browser Surfaces & Form Controls (Nocturne Glacial System)
+   ========================================================================== */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  .bible-modal-body,
+  .search-palette-body,
+  .image-viewer-content {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--teal);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+input, textarea, select {
+  caret-color: var(--teal);
+  accent-color: var(--teal);
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+}
+:root[data-theme="light"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23556377' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@keyframes modalEnter {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.doc-viewer-modal[open],
+.bible-modal[open],
+.search-palette[open],
+.image-viewer[open] {
+  animation: modalEnter 170ms var(--ease-out);
 }

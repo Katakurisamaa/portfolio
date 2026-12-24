@@ -105,7 +105,36 @@ function lock(value) {
 }
 
 function approveDiscard() {
-  return !dirty || window.confirm('Abandonner les modifications non enregistrées ?');
+  if (!dirty) return Promise.resolve(true);
+  const dlg = $('discard-dialog');
+  if (!dlg || typeof dlg.showModal !== 'function') {
+    return Promise.resolve(true);
+  }
+  return new Promise(resolve => {
+    let settled = false;
+    const stayBtn = $('discard-stay');
+    const okBtn = $('discard-confirm');
+    const finish = val => {
+      if (settled) return;
+      settled = true;
+      stayBtn.removeEventListener('click', onStay);
+      okBtn.removeEventListener('click', onOk);
+      dlg.removeEventListener('cancel', onCancel);
+      dlg.removeEventListener('click', onBackdrop);
+      if (dlg.open) dlg.close();
+      resolve(val);
+    };
+    const onStay = () => finish(false);
+    const onOk = () => finish(true);
+    const onCancel = e => { e.preventDefault(); finish(false); };
+    const onBackdrop = e => { if (e.target === dlg) finish(false); };
+    stayBtn.addEventListener('click', onStay);
+    okBtn.addEventListener('click', onOk);
+    dlg.addEventListener('cancel', onCancel);
+    dlg.addEventListener('click', onBackdrop);
+    dlg.showModal();
+    stayBtn.focus();
+  });
 }
 
 function markDirty() {
@@ -221,7 +250,7 @@ $('toggle-password').addEventListener('click', () => {
 });
 
 $('logout-btn').addEventListener('click', async () => {
-  if (!approveDiscard()) return;
+  if (!(await approveDiscard())) return;
   try { await apiRequest('/api/auth/logout', { method: 'POST' }); } catch {}
   localStorage.removeItem('bm_admin_token');
   sessionStorage.removeItem('bm_admin_token');
@@ -636,18 +665,18 @@ function renderList() {
     editBtn.type = 'button';
     editBtn.className = 'btn-card-action';
     editBtn.innerHTML = `${adminIcon('edit')}<span>Modifier</span>`;
-    editBtn.addEventListener('click', (e) => {
+    editBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      if (!busy && approveDiscard()) edit(item, true);
+      if (!busy && await approveDiscard()) edit(item, true);
     });
 
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'btn-card-action delete';
     delBtn.innerHTML = `${adminIcon('trash')}<span>Supprimer</span>`;
-    delBtn.addEventListener('click', (e) => {
+    delBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      if (busy || !approveDiscard()) return;
+      if (busy || !(await approveDiscard())) return;
       pendingDelete = item.id;
       $('delete-description').textContent = `« ${item.title} » sera retiré du portfolio.`;
       $('delete-dialog').showModal();
@@ -657,8 +686,8 @@ function renderList() {
     actions.append(editBtn, delBtn);
 
     article.append(top, body, actions);
-    article.addEventListener('click', () => {
-      if (!busy && approveDiscard() && item.id !== current) {
+    article.addEventListener('click', async () => {
+      if (!busy && item.id !== current && await approveDiscard()) {
         edit(item, false);
       }
     });
@@ -687,8 +716,8 @@ function renderSections() {
   const allCount = document.createElement('span');
   allCount.textContent = String(projects.length);
   allBtn.append(allTitle, allCount);
-  allBtn.addEventListener('click', () => {
-    if (busy || !approveDiscard()) return;
+  allBtn.addEventListener('click', async () => {
+    if (busy || !(await approveDiscard())) return;
     selectedSection = '__all__';
     edit();
     message(`Toutes les publications affichées (${projects.length}).`);
@@ -708,8 +737,8 @@ function renderSections() {
     count.textContent = String(projects.filter(p => p.category === section.key).length);
 
     button.append(title, count);
-    button.addEventListener('click', () => {
-      if (busy || !approveDiscard()) return;
+    button.addEventListener('click', async () => {
+      if (busy || !(await approveDiscard())) return;
       selectedSection = section.key;
       edit();
       message(`Rubrique « ${section.title} ». Sélectionne une publication ou ajoutes-en une.`);
@@ -1034,19 +1063,19 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-$('new-project').addEventListener('click', () => {
-  if (approveDiscard()) {
+$('new-project').addEventListener('click', async () => {
+  if (await approveDiscard()) {
     edit(null, true);
     setMobileView('editor');
   }
 });
 
-$('cancel').addEventListener('click', () => {
-  if (approveDiscard()) edit(projects.find(p => p.id === current));
+$('cancel').addEventListener('click', async () => {
+  if (await approveDiscard()) edit(projects.find(p => p.id === current));
 });
 
-$('reload').addEventListener('click', () => {
-  if (approveDiscard()) fetchProjectsFromSources();
+$('reload').addEventListener('click', async () => {
+  if (await approveDiscard()) fetchProjectsFromSources();
 });
 
 // Suppression et annulation
@@ -1081,7 +1110,7 @@ $('keep-project').addEventListener('click', () => {
 });
 
 $('undo').addEventListener('click', async () => {
-  if (!undo || busy || !approveDiscard()) return;
+  if (!undo || busy || !(await approveDiscard())) return;
   lock(true);
   message('Restauration en cours...');
   try {

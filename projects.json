@@ -106,6 +106,27 @@
       "created_at": "2026-10-14T13:30:00+00:00"
     },
     {
+      "id": "b625b239-952f-46a9-9680-2d13de70d40c",
+      "title": "Mon budget — Répartir ses revenus",
+      "category": "Actuariat & data",
+      "type": "projet",
+      "description": "Répartissez vos revenus entre épargne, crédits, provisions et dépenses courantes. Essayez un budget étudiant, solo ou familial et voyez ce qu’il reste pour le quotidien.",
+      "details": "Je dédie cette application au Pasteur Christian Saboukoulou, dont le classeur Excel Budget Gold a inspiré ce projet.\n\nComparez vos engagements au montant que vous avez attribué à chaque poste. Testez le paiement partiel d’une facture, puis vérifiez son effet sur la trésorerie et les prévisions. La méthode détaille les hypothèses de capitalisation et les règles de calcul.",
+      "technologies": "JavaScript · IndexedDB · Mathématiques financières",
+      "site": "./budget.html#methode",
+      "demo": "/budget.html",
+      "github": "https://github.com/Katakurisamaa/portfolio.git",
+      "image": "uploads/budget-hero.png",
+      "imagealt": "Exemple interactif de budget étudiant avec une bourse et un abonnement de bus",
+      "artwork": "",
+      "author": "Benjamin Minko",
+      "booktitle": "",
+      "quote": "",
+      "bibleref": "",
+      "versetext": "",
+      "created_at": "2026-12-24T12:00:00+00:00"
+    },
+    {
       "id": "d8f2b9a4-7c1e-4b3a-9f5d-2e6c8a1b4d7e",
       "title": "PipStudio — Le Forex, pas à pas",
       "category": "Actuariat & data",

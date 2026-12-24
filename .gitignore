@@ -28,3 +28,15 @@ desktop.ini
 .impeccable/review/
 .impeccable/reference/
 .impeccable/config.local.json
+
+*.xlsx
+*.xls
+/uploads/*GOLD*.xlsx
+/uploads/Budget-Gold*.md
+/mon-budget*.json
+/mon-budget*.csv
+
+/uploads/*.xlsx
+/uploads/*.md
+/budget-*.png
+/budget-check-*.tmp.html

@@ -307,15 +307,18 @@ function renderCard(p, n, total) {
       const actionLinks = [];
       if (siteUrl && demoUrl && siteUrl === demoUrl) {
         actionLinks.push({ url: siteUrl, label: 'Essayer l’application' });
+      } else if (siteUrl === './budget.html#methode' && demoUrl) {
+        actionLinks.push({ url: demoUrl, label: 'Essayer la démo' });
+        actionLinks.push({ url: siteUrl, label: 'Voir la méthode' });
       } else {
-        if (siteUrl) actionLinks.push({ url: siteUrl, label: 'Voir le site' });
+        if (siteUrl) actionLinks.push({ url: siteUrl, label: siteUrl === './budget.html#methode' ? 'Voir la méthode' : 'Voir le site' });
         if (demoUrl) actionLinks.push({ url: demoUrl, label: 'Essayer la démo' });
       }
       if (githubUrl) actionLinks.push({ url: githubUrl, label: 'Code source' });
 
       for (const item of actionLinks) {
         const prefix = document.body.dataset.rubrique ? '..' : '.';
-        const url = item.url.startsWith('/') && !item.url.startsWith('//') && item.url.endsWith('.html') ? prefix + item.url : item.url;
+        const url = item.url.startsWith('./budget.html') ? prefix + item.url.slice(1) : item.url.startsWith('/') && !item.url.startsWith('//') && item.url.endsWith('.html') ? prefix + item.url : item.url;
         const eUrl = escapeHTML(url);
         const eLabel = escapeHTML(item.label);
         if (isInternal(item.url)) {

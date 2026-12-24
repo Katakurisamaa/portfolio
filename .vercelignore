@@ -1,0 +1,13 @@
+
+*.xlsx
+*.xls
+/uploads/*GOLD*.xlsx
+/uploads/Budget-Gold*.md
+/mon-budget*.json
+/mon-budget*.csv
+
+/uploads/*.xlsx
+/uploads/*.md
+/budget-*.cjs
+/budget-*.png
+/budget-check-*.tmp.html
