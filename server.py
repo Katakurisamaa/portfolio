@@ -396,8 +396,61 @@ def get_local_ip():
     return ip
 
 class Handler(SimpleHTTPRequestHandler):
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        '.mp4': 'video/mp4',
+        '.webm': 'video/webm',
+        '.mp3': 'audio/mpeg',
+        '.vtt': 'text/vtt; charset=utf-8',
+        '.woff2': 'font/woff2',
+        '.json': 'application/json; charset=utf-8',
+        '.jpg': 'image/jpeg',
+    }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def serve_range_file(self, resolved):
+        if not resolved.is_file():
+            return self.send_error(404)
+        size = resolved.stat().st_size
+        ctype = self.guess_type(str(resolved))
+        range_hdr = self.headers.get('Range')
+        start, end = 0, size - 1
+        status = 200
+        if range_hdr:
+            m = re.match(r'bytes=(\d*)-(\d*)', range_hdr.strip())
+            if m:
+                if m.group(1):
+                    start = int(m.group(1))
+                if m.group(2):
+                    end = min(int(m.group(2)), size - 1)
+                if start >= size or start > end:
+                    self.send_response(416)
+                    self.send_header('Content-Range', f'bytes */{size}')
+                    self.end_headers()
+                    return
+                status = 206
+        length = end - start + 1
+        self.send_response(status)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Accept-Ranges', 'bytes')
+        self.send_header('Content-Length', str(length))
+        if status == 206:
+            self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        self.end_headers()
+        try:
+            with resolved.open('rb') as fp:
+                fp.seek(start)
+                remaining = length
+                while remaining > 0:
+                    chunk = fp.read(min(65536, remaining))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            pass
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
@@ -500,12 +553,13 @@ class Handler(SimpleHTTPRequestHandler):
             '/planificateur.html', '/planificateur.css', '/planificateur.js',
             '/lectio.html', '/lectio.css', '/lectio.js',
             '/verbum.html', '/verbum.css', '/verbum.js',
-            '/budget.html', '/budget.css', '/budget.js', '/budget-theme.js', '/budget-core.js', '/budget-store.js', '/budget-aide.js',
+            '/budget.html', '/budget.css', '/budget.js', '/budget-theme.js', '/budget-core.js', '/budget-store.js', '/budget-aide.js', '/budget-video.js',
             '/pipstudio.html', '/pipstudio.css', '/pipstudio.js',
             '/benjamin-portrait.jpg', '/benjamin-minko.jpg', '/artwork.json',
             '/robots.txt', '/sitemap.xml'
         ) or bool(re.fullmatch(r'/uploads/[a-zA-Z0-9_.-]+\.(png|jpg|webp|jpeg)', path)) \
-          or bool(re.fullmatch(r'/assets/fonts/[a-zA-Z0-9_.-]+\.woff2', path))
+          or bool(re.fullmatch(r'/assets/fonts/[a-zA-Z0-9_.-]+\.woff2', path)) \
+          or bool(re.fullmatch(r'/assets/video/[a-zA-Z0-9_.-]+\.(mp4|webm|mp3|vtt|json|jpg)', path))
 
         if re.fullmatch(r'/rubriques/[a-z0-9-]+\.html', path):
             data, _ = read_data()
@@ -515,6 +569,9 @@ class Handler(SimpleHTTPRequestHandler):
         resolved = (ROOT / unquote(path).lstrip('/')).resolve()
         if not allowed or not resolved.is_relative_to(ROOT):
             return self.send_error(404)
+
+        if path.startswith('/assets/video/'):
+            return self.serve_range_file(resolved)
 
         self.path = path
         super().do_GET()

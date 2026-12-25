@@ -11,3 +11,4 @@
 /budget-*.cjs
 /budget-*.png
 /budget-check-*.tmp.html
+/.budget-voice-*/

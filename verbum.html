@@ -647,8 +647,10 @@
               <label for="qcard-ref-input">RECTO · Référence biblique *</label>
               <input type="text" id="qcard-ref-input" class="vb-input" placeholder="Ex : Psaumes 16:8 ou Jean 15:7">
               <label for="qcard-list-input" style="margin-top:0.65rem;">Liste / Thématique :</label>
-              <input type="text" id="qcard-list-input" class="vb-input" placeholder="Ex : Mes versets du matin, Foi, Paix..." list="existing-lists-datalist">
-              <datalist id="existing-lists-datalist"></datalist>
+              <div class="vb-combo-wrap" data-vb-combo>
+                <input type="text" id="qcard-list-input" class="vb-input" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Ex : Mes versets du matin, Foi, Paix...">
+                <div class="vb-combo-panel" role="listbox" hidden></div>
+              </div>
             </div>
             <div class="vb-qcard-col">
               <label for="qcard-text-input">VERSO · Texte du verset à retenir *</label>
@@ -674,7 +676,10 @@
           </p>
           <div class="vb-bulk-row">
             <label for="qcard-bulk-list-input">Ranger dans la liste :</label>
-            <input type="text" id="qcard-bulk-list-input" class="vb-input vb-input-sm" placeholder="Ex : Mes versets favoris" list="existing-lists-datalist">
+            <div class="vb-combo-wrap" data-vb-combo>
+              <input type="text" id="qcard-bulk-list-input" class="vb-input vb-input-sm" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Ex : Mes versets favoris">
+              <div class="vb-combo-panel" role="listbox" hidden></div>
+            </div>
           </div>
           <textarea id="qcard-bulk-textarea" class="vb-textarea" rows="5" placeholder="Jean 11:35 - Jésus pleura.&#10;Romains 8:31 - Si Dieu est pour nous, qui sera contre nous ?&#10;Psaumes 119:11 - Je serre ta parole dans mon cœur, afin de ne pas pécher contre toi."></textarea>
           <div class="vb-qcard-form-actions">

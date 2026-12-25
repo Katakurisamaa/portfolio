@@ -1790,3 +1790,57 @@ dialog[open] {
 @media (prefers-reduced-motion: reduce) {
   dialog[open] { animation: none; }
 }
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Custom Nocturne Glacial Combobox Suggestions (Rubrique) */
+.combo-wrap {
+  position: relative;
+}
+.combo-panel {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto 0;
+  z-index: 45;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-line);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.5);
+  max-height: 210px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+}
+.combo-opt {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--admin-ink-sub);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.combo-opt.is-selected {
+  background: var(--admin-accent-tint);
+  border-color: var(--admin-accent);
+  color: var(--admin-accent);
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) {
+  .combo-opt:hover:not(.is-selected),
+  .combo-opt:focus-visible {
+    background: var(--admin-surface-soft);
+    color: var(--admin-ink);
+    outline: none;
+  }
+}

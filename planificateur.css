@@ -2508,3 +2508,90 @@ select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23556377' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 select option { background: var(--planner-card); color: var(--planner-ink); }
+
+/* Custom Nocturne Glacial Time Pickers */
+.time-field {
+  position: relative;
+}
+.time-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs, 8px);
+  border: 1px solid var(--planner-line);
+  background: var(--planner-bg);
+  color: var(--planner-ink);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+.time-trigger svg {
+  color: var(--planner-muted);
+  flex: none;
+}
+.time-trigger[aria-expanded="true"] {
+  border-color: var(--energy-deepwork);
+  box-shadow: 0 0 0 3px var(--energy-deepwork-bg);
+}
+.time-trigger[aria-expanded="true"] svg {
+  color: var(--energy-deepwork);
+}
+.time-panel {
+  margin-top: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--planner-card-subtle, var(--planner-card));
+  border: 1px solid var(--planner-line);
+  display: grid;
+  gap: 10px;
+}
+.time-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--planner-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.time-hours {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.time-mins {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.time-chip {
+  min-height: 34px;
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px solid var(--planner-line);
+  background: var(--planner-card);
+  color: var(--planner-ink-sub);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.time-chip.is-selected {
+  background: var(--energy-deepwork-bg);
+  border-color: var(--energy-deepwork);
+  color: var(--energy-deepwork);
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) {
+  .time-chip:hover:not(.is-selected) {
+    border-color: var(--energy-deepwork-line);
+    color: var(--planner-ink);
+  }
+}

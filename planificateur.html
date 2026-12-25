@@ -370,15 +370,25 @@
         <label for="slot-title">Intention ou Activité <span>*</span></label>
         <input type="text" id="slot-title" required maxlength="120" placeholder="Ex. Préparer un cours, avancer un projet, prendre une pause...">
 
-        <!-- Horaires (Début & Fin) -->
+        <!-- Horaires (Début & Fin — sélecteurs personnalisés Nocturne Glacial) -->
         <div class="dialog-two-fields">
-          <div>
-            <label for="slot-start">Heure de début <span>*</span></label>
-            <input type="time" id="slot-start" required value="09:00">
+          <div class="time-field" data-time-field="slot-start">
+            <label for="slot-start-trigger">Heure de début <span>*</span></label>
+            <input type="hidden" id="slot-start" value="09:00" required>
+            <button type="button" id="slot-start-trigger" class="time-trigger" aria-haspopup="dialog" aria-expanded="false">
+              <span class="time-val">09:00</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </button>
+            <div class="time-panel" hidden></div>
           </div>
-          <div>
-            <label for="slot-end">Heure de fin <span>*</span></label>
-            <input type="time" id="slot-end" required value="12:00">
+          <div class="time-field" data-time-field="slot-end">
+            <label for="slot-end-trigger">Heure de fin <span>*</span></label>
+            <input type="hidden" id="slot-end" value="12:00" required>
+            <button type="button" id="slot-end-trigger" class="time-trigger" aria-haspopup="dialog" aria-expanded="false">
+              <span class="time-val">12:00</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </button>
+            <div class="time-panel" hidden></div>
           </div>
         </div>
 

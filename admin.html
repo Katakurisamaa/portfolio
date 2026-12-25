@@ -185,10 +185,10 @@
                   <label for="title">Titre de la publication <span>*</span></label>
                   <input id="title" name="title" required maxlength="150" placeholder="Ex. Worship, Explorer l'incertitude...">
                 </div>
-                <div class="flex-1">
+                <div class="flex-1 combo-wrap" id="category-combo">
                   <label for="category">Rubrique <span>*</span></label>
-                  <input id="category" name="category" list="categories" required maxlength="50" placeholder="Ex. Foi, Actuariat & data...">
-                  <datalist id="categories"></datalist>
+                  <input id="category" name="category" required maxlength="50" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="categories-panel" placeholder="Ex. Foi, Actuariat & data...">
+                  <div id="categories-panel" class="combo-panel" role="listbox" hidden></div>
                 </div>
               </div>
 

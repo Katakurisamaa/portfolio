@@ -2526,3 +2526,9 @@ select option {
 .image-viewer[open] {
   animation: modalEnter 170ms var(--ease-out);
 }
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}

@@ -3471,3 +3471,65 @@ body.dark select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9bb3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 select option { background: var(--vb-card-bg); color: var(--vb-ink); }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Custom Nocturne Glacial Combobox Suggestions (Verbum Listes) */
+.vb-combo-wrap {
+  position: relative;
+  flex: 1 1 auto;
+}
+.vb-combo-panel {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto 0;
+  z-index: 45;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--vb-card-bg);
+  border: 1px solid var(--vb-card-border, var(--vb-line));
+  box-shadow: var(--vb-shadow-lg, 0 16px 32px -12px rgba(0, 0, 0, 0.45));
+  max-height: 200px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+}
+.vb-combo-opt {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--vb-ink-light, var(--vb-ink));
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.vb-combo-opt.is-selected {
+  background: var(--vb-accent-soft, rgba(45, 212, 191, 0.14));
+  border-color: var(--vb-accent);
+  color: var(--vb-accent);
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vb-combo-opt:hover:not(.is-selected),
+  .vb-combo-opt:focus-visible {
+    background: var(--vb-hover-bg, rgba(255, 255, 255, 0.06));
+    color: var(--vb-ink);
+    outline: none;
+  }
+}

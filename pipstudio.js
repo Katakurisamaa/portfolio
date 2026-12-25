@@ -2498,6 +2498,64 @@ const pipStudioMath = (function () {
     });
 
     // Module 4 : Money Management & Monte Carlo
+    const pairWrap = document.getElementById('calc-pair-wrap');
+    const pairNative = document.getElementById('calc-pair');
+    const pairTrigger = document.getElementById('calc-pair-trigger');
+    const pairMenu = document.getElementById('calc-pair-menu');
+    const syncPairSelect = () => {
+      if (!pairNative || !pairTrigger || !pairMenu) return;
+      const val = pairNative.value;
+      const activeOpt = pairNative.selectedOptions?.[0];
+      const lbl = pairTrigger.querySelector('.ps-select-label');
+      if (lbl && activeOpt) lbl.textContent = activeOpt.textContent;
+      pairMenu.querySelectorAll('.ps-select-opt').forEach(btn => {
+        const on = btn.dataset.value === val;
+        btn.classList.toggle('is-selected', on);
+        btn.setAttribute('aria-selected', String(on));
+      });
+    };
+    if (pairWrap && pairNative && pairTrigger && pairMenu) {
+      const togglePairMenu = open => {
+        const next = typeof open === 'boolean' ? open : pairMenu.hidden;
+        pairMenu.hidden = !next;
+        pairTrigger.setAttribute('aria-expanded', String(next));
+      };
+      pairTrigger.addEventListener('click', () => togglePairMenu());
+      pairTrigger.addEventListener('keydown', e => {
+        if (['ArrowDown', 'Enter', ' '].includes(e.key)) {
+          e.preventDefault();
+          togglePairMenu(true);
+          (pairMenu.querySelector('.ps-select-opt.is-selected') || pairMenu.querySelector('.ps-select-opt'))?.focus();
+        } else if (e.key === 'Escape') {
+          togglePairMenu(false);
+        }
+      });
+      pairMenu.addEventListener('click', e => {
+        const opt = e.target.closest('.ps-select-opt');
+        if (!opt) return;
+        pairNative.value = opt.dataset.value;
+        syncPairSelect();
+        togglePairMenu(false);
+        pairTrigger.focus();
+        updateRiskCalculator();
+      });
+      pairMenu.addEventListener('keydown', e => {
+        const opts = [...pairMenu.querySelectorAll('.ps-select-opt')];
+        const idx = opts.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, idx + 1)]?.focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(0, idx - 1)]?.focus(); }
+        else if (e.key === 'Escape' || e.key === 'Tab') {
+          if (e.key === 'Escape') e.preventDefault();
+          togglePairMenu(false);
+          pairTrigger.focus();
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!pairWrap.contains(e.target)) togglePairMenu(false);
+      });
+      syncPairSelect();
+    }
+
     ['calc-capital', 'calc-pair', 'calc-risk-slider', 'calc-sl-slider', 'calc-tp-slider'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', updateRiskCalculator);
     });
@@ -2505,6 +2563,7 @@ const pipStudioMath = (function () {
     document.getElementById('load-course-example-btn')?.addEventListener('click', () => {
       document.getElementById('calc-capital').value = '10000';
       document.getElementById('calc-pair').value = 'EURUSD';
+      syncPairSelect();
       document.getElementById('calc-risk-slider').value = '2';
       document.getElementById('calc-sl-slider').value = '100';
       document.getElementById('calc-tp-slider').value = '200';

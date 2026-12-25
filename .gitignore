@@ -40,3 +40,4 @@ desktop.ini
 /uploads/*.md
 /budget-*.png
 /budget-check-*.tmp.html
+/.budget-voice-*/

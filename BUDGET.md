@@ -8,7 +8,14 @@ Le serveur et `python build.py` régénèrent les pages du portfolio. La compila
 
 ## Première visite
 
-La démo commence par les quatre postes du classeur. Les boutons + et − déplacent 10 € entre épargne et dépenses courantes, sans modifier la trésorerie. « Explorer ce budget » conserve le choix et l’achat d’essai. Les montants des profils sont des exemples fictifs.
+L’accueil donne accès à trois façons de découvrir l’application.
+
+- **Comprendre en 30 s** ouvre un film animé disponible en **français, anglais et néerlandais** (`FR | EN | NL`), avec voix off neurale, barre de sous-titres synchronisée activable, pistes WebVTT et transcription texte. Nathan reçoit 700 € et paie sa chambre. Les 380 € sur son compte lui laissent 210 € pour le quotidien, puis 202 € après un repas de 8 €. « Essayer avec Nathan » ouvre directement l’exercice étudiant. Avec la préférence système de réduction des animations, la lecture est manuelle.
+- **Essayer avec un exemple guidé** propose cinq étapes sur le profil choisi (Étudiant, Solo ou Famille). On confirme le revenu fictif, on ajuste l’épargne, on distingue paiement et facture prévue, puis on teste un achat et on lit le bilan. L’exercice utilise le moteur de calcul de l’application et reste en mémoire. Le quitter ne modifie aucun budget personnel. « Explorer ce budget » reprend l’exercice en démo. Le bouton principal de la dernière étape ouvre la création ou la reprise du budget personnel sans y importer les montants d’exemple.
+- **Guide complet** (`budget-video.js` + `assets/video/*`) est accessible depuis l’accueil, sous le film de Nathan, en tête de l’onglet Aide, dans l’aide rapide des formulaires (avec saut automatique au chapitre vidéo correspondant), dans « Voir la méthode », dans le menu mobile et en pied de page : voix off et sous-titres synchronisés en **FR / EN / NL**, bascule **16:9 Bureau / 9:16 Mobile**, 9 chapitres formulés par question (avec raccourci vers la création à 3 min 17), options de lecture repliées et téléchargement direct en **MP4, WebM, MP3 et WebVTT**. Les médias sont chargés à la demande (`preload="none"`) pour préserver l’isolation stricte au démarrage (`connect-src 'none'`).
+- **Démarrage du budget personnel** : la modale « Créer mon budget » propose un profil de catégories de départ (*Polyvalent*, *Étudiant*, *Solo* ou *Famille*, sans aucun montant fictif). Sur un budget neuf, une checklist **« Vos 3 premières minutes »** suit l’ajout du premier revenu, la répartition et la première dépense, puis disparaît automatiquement une fois complétée (ou manuellement via « Masquer »).
+
+La carte interactive reste utilisable directement. Les boutons + et − déplacent 10 € entre épargne et dépenses courantes, sans modifier la trésorerie. « Explorer ce budget » conserve le choix et l’achat d’essai. Les montants des profils sont des exemples fictifs.
 
 ## Règles de contrôle
 
@@ -27,6 +34,10 @@ La démo commence par les quatre postes du classeur. Les boutons + et − dépla
 5. Pour un test novice, proposer la création d’un budget, un premier achat et une sauvegarde JSON sur téléphone avec l’aide intégrée seule. Relever les erreurs et refaire l’essai après correction.
 
 ## Résultats locaux
+
+- Les films `assets/video/intro-etudiant.mp4` (FR), `intro-etudiant-en.mp4` (EN) et `intro-etudiant-nl.mp4` (NL) contiennent chacun leur narration AAC, leurs sous-titres WebVTT (`intro-etudiant-{fr,en,nl}.vtt`) et leur miniature JPG. Pour régénérer les images et affiches, exécuter `node budget-intro.cjs [fr|en|nl|all]` depuis le dépôt avec Edge et Python équipé de `imageio_ffmpeg`, ou indiquer les exécutables via `EDGE_PATH` et `FFMPEG_PATH`. Le rendu conserve les pistes sonores et utilise les polices locales du portfolio.
+- `node budget-browser.cjs` couvre les trois bilans guidés, le retour arrière, la validation des montants, la reprise de la démo, les réglages vidéo et le retour au budget personnel.
+- Avec le serveur du portfolio actif, `node budget-browser.cjs --server=8080` vérifie aussi que la page et ses scripts correspondent aux fichiers locaux et que les médias sont bien servis. Adapter le numéro au port actif. Si un nouveau fichier renvoie 404 après une modification de la liste des fichiers autorisés, relancer le serveur sur le même port.
 
 - `python build.py` compile sept fiches (source locale si Supabase est inaccessible) et met à jour `sitemap.xml` (incluant `budget.html`).
 - `node budget-test.cjs` vérifie T01–T05, T07–T08, la séparation des réserves initiales dans le comparatif mensuel, les types de comptes, les séparateurs de milliers, la validation de sauvegardes en mémoire et l’export CSV signé protégé contre l’injection de formules. Indexation et filtrage de 10 000 opérations en ~10–25 ms hors rendu.

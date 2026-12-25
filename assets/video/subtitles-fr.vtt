@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:03.150 --> 00:00:10.040
+Bienvenue dans Mon budget : un outil gratuit et 100 % privé pour décider où va chaque euro avant de le dépenser.
+
+2
+00:00:10.320 --> 00:00:17.760
+Sur l’écran de découverte, testez un profil fictif — Étudiant, Solo ou Famille — sans inscription et sans rien casser.
+
+3
+00:00:18.040 --> 00:00:25.430
+Les boutons plus et moins déplacent dix euros entre l’épargne et le quotidien, et le bouton d’essai montre tout de suite l’impact d’un achat.
+
+4
+00:00:25.710 --> 00:00:30.320
+Cliquez ensuite sur Explorer ce budget pour ouvrir le tableau de bord complet.
+
+5
+00:00:32.080 --> 00:00:42.040
+En haut, la barre d’outils rassemble vos raccourcis : Recommencer la démo, Créer votre budget, Comptes, Réglages, Masquer les montants en public et changer de thème.
+
+6
+00:00:42.320 --> 00:00:47.140
+Cliquez sur le mois actif pour naviguer dans l’année grâce au sélecteur de mois intégré.
+
+7
+00:00:47.420 --> 00:00:55.080
+L’accueil sépare clairement ce que vous avez sur vos comptes, ce qui est libre hors réserves, et votre fin de mois estimée après les factures à venir.
+
+8
+00:00:56.480 --> 00:01:05.240
+Le cœur de la méthode consiste à répartir vos revenus en quatre postes : Épargne, Dettes et crédits, Réserves et provisions, et Dépenses courantes.
+
+9
+00:01:05.520 --> 00:01:11.420
+Dépliez n’importe quelle enveloppe pour vérifier en un coup d’œil ce qui est prévu, réalisé et engagé.
+
+10
+00:01:11.700 --> 00:01:19.120
+Le bouton Répartir mes revenus permet de combiner euros et pourcentages, d’affecter un reliquat ou d’activer l’option Dons et dîme.
+
+11
+00:01:21.480 --> 00:01:25.940
+Pour enregistrer une dépense du quotidien, cliquez sur Noter un achat.
+
+12
+00:01:26.220 --> 00:01:32.030
+Saisissez le montant : l’application calcule immédiatement votre nouveau solde avant même de valider.
+
+13
+00:01:32.310 --> 00:01:40.450
+Choisissez la date dans le calendrier intégré, puis cliquez sur Enregistrer : votre trésorerie et votre enveloppe se mettent à jour instantanément.
+
+14
+00:01:41.850 --> 00:01:49.190
+Dans l’onglet Budget, vous préparez vos échéances avec Nouvelle prévision, consultez la Synthèse annuelle ou copiez le mois précédent.
+
+15
+00:01:49.470 --> 00:01:57.890
+Quand une facture est réglée, cliquez sur Marquer comme payé : vous pouvez même enregistrer un paiement partiel, ici cent vingt euros sur trois cents.
+
+16
+00:01:58.170 --> 00:02:05.920
+Le solde baisse de cent vingt euros, les cent quatre-vingts euros restants demeurent prévus, et votre fin de mois reste exacte sans double comptage.
+
+17
+00:02:07.320 --> 00:02:11.540
+L’onglet Opérations réunit tout votre historique dans un seul journal.
+
+18
+00:02:11.820 --> 00:02:19.000
+Dépliez Rechercher et filtrer pour retrouver une ligne par mot-clé, compte, type, état, catégorie ou projet.
+
+19
+00:02:19.280 --> 00:02:27.200
+Cliquez sur n’importe quelle ligne pour la modifier, la dupliquer, lui associer un remboursement reçu ou la supprimer en toute sécurité.
+
+20
+00:02:28.740 --> 00:02:33.780
+Dans Projets, créez un objectif d’épargne ou une provision pour facture annuelle.
+
+21
+00:02:34.060 --> 00:02:41.720
+Chaque carte propose quatre actions claires : Réserver sur ce compte, Virer et réserver, Libérer, ou Payer avec la réserve.
+
+22
+00:02:42.000 --> 00:02:50.280
+Le bouton Simuler ouvre le simulateur d’épargne : sa double courbe compare le capital acquis au total versé en capitalisation mensuelle exacte.
+
+23
+00:02:53.360 --> 00:03:01.230
+L’écran Comptes distingue comptes courants, espèces et livrets d’épargne, avec les entrées, les sorties et le disponible libre de chacun.
+
+24
+00:03:01.510 --> 00:03:10.560
+Dans Réglages, sauvegardez votre budget complet en JSON pour changer d’appareil, exportez vos opérations en CSV pour Excel, ou personnalisez vos catégories.
+
+25
+00:03:10.840 --> 00:03:16.620
+Aucune donnée financière ne quitte votre appareil : tout reste stocké localement dans votre navigateur.
+
+26
+00:03:18.100 --> 00:03:25.850
+En cas de doute, l’onglet Aide offre un sommaire, un lexique et une recherche sans accents, accessible même au milieu d’un formulaire.
+
+27
+00:03:26.130 --> 00:03:34.120
+Prêt à commencer ? Cliquez sur Créer mon budget, indiquez votre solde actuel et prenez le contrôle de vos finances dès aujourd’hui.

@@ -3318,7 +3318,6 @@
   // ==========================================================================
   function renderMySetsPanel() {
     const chipsContainer = document.getElementById('my-lists-chips');
-    const datalist = document.getElementById('existing-lists-datalist');
     const activeTitle = document.getElementById('active-list-title');
     const activeCountSub = document.getElementById('active-list-count-sub');
     const cardsContainer = document.getElementById('mycards-list-container');
@@ -3326,9 +3325,52 @@
 
     const listNames = getAllPersonalListNames();
 
-    if (datalist) {
-      datalist.innerHTML = listNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
-    }
+    // Suggestions personnalisées Nocturne Glacial (sans <datalist> OS natif)
+    document.querySelectorAll('[data-vb-combo]').forEach(wrap => {
+      const input = wrap.querySelector('input');
+      const panel = wrap.querySelector('.vb-combo-panel');
+      if (!input || !panel) return;
+      wrap._vbListNames = listNames;
+      if (!wrap._vbComboBound) {
+        wrap._vbComboBound = true;
+        const populate = () => {
+          const names = wrap._vbListNames || [];
+          const q = input.value.trim().toLowerCase();
+          const filtered = names.filter(n => !q || n.toLowerCase().includes(q));
+          panel.innerHTML = filtered.map(n =>
+            `<button type="button" class="vb-combo-opt${n.toLowerCase() === q ? ' is-selected' : ''}" role="option" data-val="${escapeHtml(n)}">${escapeHtml(n)}</button>`
+          ).join('');
+          const open = filtered.length > 0;
+          panel.hidden = !open;
+          input.setAttribute('aria-expanded', String(open));
+        };
+        input.addEventListener('focus', populate);
+        input.addEventListener('input', populate);
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Escape') { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+          else if (e.key === 'ArrowDown' && !panel.hidden) { e.preventDefault(); panel.querySelector('.vb-combo-opt')?.focus(); }
+        });
+        panel.addEventListener('mousedown', e => {
+          const btn = e.target.closest('.vb-combo-opt');
+          if (!btn) return;
+          e.preventDefault();
+          input.value = btn.dataset.val;
+          panel.hidden = true;
+          input.setAttribute('aria-expanded', 'false');
+        });
+        panel.addEventListener('keydown', e => {
+          const opts = [...panel.querySelectorAll('.vb-combo-opt')];
+          const idx = opts.indexOf(document.activeElement);
+          if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, idx + 1)]?.focus(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); (idx > 0 ? opts[idx - 1] : input).focus(); }
+          else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); input.value = opts[idx].dataset.val; panel.hidden = true; input.setAttribute('aria-expanded', 'false'); input.focus(); }
+          else if (e.key === 'Escape') { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); input.focus(); }
+        });
+        document.addEventListener('click', e => {
+          if (!wrap.contains(e.target)) { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+    });
 
     if (chipsContainer) {
       const allChip = `

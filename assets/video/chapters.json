@@ -1,0 +1,106 @@
+{
+  "intro_duration": 2.6,
+  "outro_duration": 3,
+  "chapters": [
+    {
+      "id": "discover",
+      "title": {
+        "fr": "Comment essayer sans créer de compte ?",
+        "en": "How can I try a sample budget?",
+        "nl": "Hoe probeer ik een voorbeeldbudget?"
+      },
+      "start": 2.6,
+      "end": 31.53,
+      "duration": 28.93
+    },
+    {
+      "id": "overview",
+      "title": {
+        "fr": "Combien me reste-t-il ce mois-ci ?",
+        "en": "How much is left this month?",
+        "nl": "Hoeveel heb ik deze maand nog over?"
+      },
+      "start": 31.53,
+      "end": 55.93,
+      "duration": 24.4
+    },
+    {
+      "id": "envelopes",
+      "title": {
+        "fr": "Comment répartir mes revenus ?",
+        "en": "How do I split my income?",
+        "nl": "Hoe verdeel ik mijn inkomsten?"
+      },
+      "start": 55.93,
+      "end": 80.93,
+      "duration": 25
+    },
+    {
+      "id": "purchase",
+      "title": {
+        "fr": "Comment enregistrer un achat ?",
+        "en": "How do I log a purchase?",
+        "nl": "Hoe registreer ik een aankoop?"
+      },
+      "start": 80.93,
+      "end": 101.3,
+      "duration": 20.37
+    },
+    {
+      "id": "budget",
+      "title": {
+        "fr": "Comment prévoir et payer une facture ?",
+        "en": "How do I plan and pay a bill?",
+        "nl": "Hoe plan en betaal ik een factuur?"
+      },
+      "start": 101.3,
+      "end": 126.77,
+      "duration": 25.47
+    },
+    {
+      "id": "operations",
+      "title": {
+        "fr": "Comment corriger une opération ?",
+        "en": "How do I correct a transaction?",
+        "nl": "Hoe verbeter ik een verrichting?"
+      },
+      "start": 126.77,
+      "end": 148.19,
+      "duration": 21.42
+    },
+    {
+      "id": "projects",
+      "title": {
+        "fr": "Comment épargner pour un projet ?",
+        "en": "How do I save for a goal?",
+        "nl": "Hoe spaar ik voor een doel?"
+      },
+      "start": 148.19,
+      "end": 172.81,
+      "duration": 24.62
+    },
+    {
+      "id": "accounts_settings",
+      "title": {
+        "fr": "Comment sauvegarder mon budget ?",
+        "en": "How do I back up my budget?",
+        "nl": "Hoe maak ik een back-up?"
+      },
+      "start": 172.81,
+      "end": 197.55,
+      "duration": 24.74
+    },
+    {
+      "id": "start",
+      "title": {
+        "fr": "Comment créer mon premier budget ?",
+        "en": "How do I start my own budget?",
+        "nl": "Hoe maak ik mijn eerste budget?"
+      },
+      "start": 197.55,
+      "end": 214.97,
+      "duration": 17.42
+    }
+  ],
+  "total_duration": 217.97
+}

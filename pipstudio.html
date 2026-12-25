@@ -808,14 +808,27 @@
               <input type="number" id="calc-capital" class="ps-input" value="10000" min="100" max="10000000" step="100">
             </div>
             <div class="ps-field">
-              <label for="calc-pair">Paire de devises</label>
-              <select id="calc-pair" class="ps-input">
-                <option value="EURUSD" data-pipval="10">EUR / USD</option>
-                <option value="GBPUSD" data-pipval="10">GBP / USD</option>
-                <option value="AUDUSD" data-pipval="10">AUD / USD</option>
-                <option value="USDJPY" data-pipval="6.7">USD / JPY</option>
-                <option value="USDCHF" data-pipval="11.2">USD / CHF</option>
-              </select>
+              <label for="calc-pair-trigger">Paire de devises</label>
+              <div class="ps-select-wrap" id="calc-pair-wrap">
+                <select id="calc-pair" class="ps-input" hidden aria-hidden="true" tabindex="-1">
+                  <option value="EURUSD" data-pipval="10">EUR / USD</option>
+                  <option value="GBPUSD" data-pipval="10">GBP / USD</option>
+                  <option value="AUDUSD" data-pipval="10">AUD / USD</option>
+                  <option value="USDJPY" data-pipval="6.7">USD / JPY</option>
+                  <option value="USDCHF" data-pipval="11.2">USD / CHF</option>
+                </select>
+                <button type="button" id="calc-pair-trigger" class="ps-input ps-select-trigger" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="calc-pair-menu">
+                  <span class="ps-select-label">EUR / USD</span>
+                  <svg class="ps-select-chev" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div id="calc-pair-menu" class="ps-select-menu" role="listbox" hidden>
+                  <button type="button" class="ps-select-opt is-selected" role="option" aria-selected="true" data-value="EURUSD"><span>EUR / USD</span><span class="ps-select-meta">10 $ / pip</span></button>
+                  <button type="button" class="ps-select-opt" role="option" aria-selected="false" data-value="GBPUSD"><span>GBP / USD</span><span class="ps-select-meta">10 $ / pip</span></button>
+                  <button type="button" class="ps-select-opt" role="option" aria-selected="false" data-value="AUDUSD"><span>AUD / USD</span><span class="ps-select-meta">10 $ / pip</span></button>
+                  <button type="button" class="ps-select-opt" role="option" aria-selected="false" data-value="USDJPY"><span>USD / JPY</span><span class="ps-select-meta">6,7 $ / pip</span></button>
+                  <button type="button" class="ps-select-opt" role="option" aria-selected="false" data-value="USDCHF"><span>USD / CHF</span><span class="ps-select-meta">11,2 $ / pip</span></button>
+                </div>
+              </div>
               <p id="calc-pip-hint">10 $ par pip pour un lot</p>
             </div>
           </div>

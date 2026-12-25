@@ -695,13 +695,73 @@ function renderList() {
     $('project-list').append(article);
   }
 
-  const categories = [...new Set([...sections.map(s => s.key), ...projects.map(p => p.category)])];
-  $('categories').replaceChildren(...categories.map(c => {
-    const opt = document.createElement('option');
-    opt.value = c;
-    return opt;
-  }));
+  const categories = [...new Set([...sections.map(s => s.key), ...projects.map(p => p.category)])].filter(Boolean);
+  window.__adminCategories = categories;
+  renderCategorySuggestions();
 }
+
+function renderCategorySuggestions() {
+  const input = $('category');
+  const panel = $('categories-panel');
+  if (!input || !panel) return;
+  const all = window.__adminCategories || [];
+  const q = input.value.trim().toLowerCase();
+  const matches = all.filter(c => !q || c.toLowerCase().includes(q));
+  panel.replaceChildren(...matches.map(c => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'combo-opt' + (c.toLowerCase() === q ? ' is-selected' : '');
+    btn.setAttribute('role', 'option');
+    btn.textContent = c;
+    btn.addEventListener('mousedown', e => {
+      e.preventDefault();
+      input.value = c;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      panel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+    });
+    return btn;
+  }));
+  if (!matches.length) {
+    panel.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+  }
+}
+
+(() => {
+  const input = $('category');
+  const panel = $('categories-panel');
+  if (!input || !panel) return;
+  const open = () => {
+    renderCategorySuggestions();
+    if (panel.children.length) {
+      panel.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+  };
+  input.addEventListener('focus', open);
+  input.addEventListener('input', open);
+  input.addEventListener('keydown', e => {
+    if (panel.hidden) return;
+    const opts = [...panel.querySelectorAll('.combo-opt')];
+    if (e.key === 'Escape') { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+    else if (e.key === 'ArrowDown' && opts.length) { e.preventDefault(); opts[0].focus(); }
+  });
+  panel.addEventListener('keydown', e => {
+    const opts = [...panel.querySelectorAll('.combo-opt')];
+    const idx = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, idx + 1)]?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (idx > 0 ? opts[idx - 1] : input).focus(); }
+    else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); opts[idx].dispatchEvent(new MouseEvent('mousedown')); input.focus(); }
+    else if (e.key === 'Escape') { panel.hidden = true; input.setAttribute('aria-expanded', 'false'); input.focus(); }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#category-combo')) {
+      panel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
 
 function renderSections() {
   $('section-tabs').replaceChildren();

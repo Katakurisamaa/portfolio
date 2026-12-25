@@ -1,7 +1,7 @@
 'use strict';
 const {types,accountTypes,groups,check,id,month,shift,end,sum,cents,empty,demo,flow,reserve,index,report,validate,simulate}=Gold
 const $=s=>document.querySelector(s)
-const modal=$('#modal'),guide=$('#guide'),confirmDialog=$('#confirm-dialog'),mobileMenu=$('#mobile-menu'),main=$('#main-content')
+const modal=$('#modal'),guide=$('#guide'),confirmDialog=$('#confirm-dialog'),mobileMenu=$('#mobile-menu'),videoDialog=$('#video-dialog'),main=$('#main-content')
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const labels={
@@ -38,12 +38,30 @@ const ICONS={
   close:'<path d="M6 6l12 12M18 6 6 18"/>',
   question:'<path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.6"/><circle cx="12" cy="17.2" r=".75" fill="currentColor" stroke="none"/>',
   reset:'<path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/><path d="M4 4v4.5h4.5"/>',
-  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+  play:'<path d="M8 5.5 19 12 8 18.5z"/>',
+  learn:'<path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  upload:'<path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>'
 }
 const ico=(k,cls='')=>`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]||''}</svg>`
 
 let ledger,b=demo(),m=b.start,personal=false,masked=false,last='',r,page,draft,busy=false,limit=60,showArchivedProjects=false
 let simPreset={c:0,v:100,rate:4,n:120,when:'end',label:''}
+let inlineVideo=null,dialogVideo=null
+function closeVideoDialog(){
+  if(dialogVideo){dialogVideo.destroy();dialogVideo=null}
+  if(videoDialog){if(videoDialog.open)videoDialog.close();videoDialog.innerHTML=''}
+}
+function openVideoDialog(chapterId=''){
+  if(!window.BudgetVideo||!videoDialog)return
+  if(mobileMenu.open)mobileMenu.close()
+  if(guide.open)guide.close()
+  BudgetVideo.stopAll()
+  if(dialogVideo){dialogVideo.destroy();dialogVideo=null}
+  dialogVideo=BudgetVideo.mount(videoDialog,{inDialog:true,startChapter:chapterId,autoplay:true,onClose:closeVideoDialog})
+  if(!videoDialog.open)videoDialog.showModal()
+}
 
 const realDate=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
 const now=()=>personal?realDate():'2027-03-15'
@@ -70,10 +88,23 @@ function field(n,l,v='',type='text',extra='required'){
       <div class="cal-panel" hidden></div>
     </div>`
   }
+  if(type==='file'){
+    const isReq=/\brequired\b/.test(extra)
+    const acceptMatch=extra.match(/accept="([^"]+)"/)
+    const acceptAttr=acceptMatch?`accept="${esc(acceptMatch[1])}"`:''
+    return `<div class="file-field" data-req="${isReq?1:0}">
+      <span class="field-label">${l}</span>
+      <input name="${esc(n)}" type="file" class="sr-file" ${acceptAttr}>
+      <button type="button" class="file-trigger">
+        ${ico('upload','ico-sm')}
+        <span class="file-text">Choisir un fichier…</span>
+      </button>
+    </div>`
+  }
   return `<label>${l}<input name="${n}" type="${type}" value="${esc(v)}" ${extra}></label>`
 }
 const amt=(n,l,v='')=>field(n,l,v,'text','required inputmode="decimal" autocomplete="off"')
-const pick=(n,l,opts,v)=>`<label>${l}<select name="${n}">${Object.entries(opts).map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`
+const pick=(n,l,opts,v)=>`<div class="select-field" data-select-name="${esc(n)}"><span class="field-label">${l}</span><select name="${esc(n)}" class="sr-select" tabindex="-1" aria-hidden="true">${Object.entries(opts).map(([k,t])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(t)}</option>`).join('')}</select><button type="button" class="select-trigger" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="select-text"></span>${ico('chevron','ico-sm select-chev')}</button><div class="select-panel" role="listbox" hidden></div></div>`
 const opts=a=>Object.fromEntries(a.map(x=>[x.id,x.name]))
 const allAccountsMap=()=>opts(b.accounts)
 const accounts=()=>opts(b.accounts.filter(a=>!a.archived))
@@ -242,12 +273,121 @@ function openMonthPicker(){
   }
   if(!modal.open)modal.showModal()
 }
+function syncSelect(wrap){
+  const sel=wrap?.querySelector('select')
+  const trigger=wrap?.querySelector('.select-trigger')
+  const txt=wrap?.querySelector('.select-text')
+  const panelEl=wrap?.querySelector('.select-panel')
+  if(!sel||!trigger||!txt||!panelEl)return
+  const visible=[...sel.options].filter(o=>!o.hidden)
+  const active=visible.find(o=>o.value===sel.value)||visible[0]
+  txt.textContent=active?active.textContent:''
+  const locked=visible.length<=1
+  trigger.classList.toggle('is-locked',locked)
+  panelEl.innerHTML=visible.map(o=>{
+    const on=o.value===sel.value
+    return `<button type="button" class="select-opt${on?' is-selected':''}" role="option" aria-selected="${on}" data-opt-val="${esc(o.value)}"><span>${esc(o.textContent)}</span>${on?ico('check','ico-xs select-check'):''}</button>`
+  }).join('')
+}
+function syncSelects(root){
+  root?.querySelectorAll('.select-field').forEach(syncSelect)
+}
+function closeOpenPopovers(except){
+  document.querySelectorAll('.select-panel:not([hidden]), .cal-panel:not([hidden])').forEach(p=>{
+    if(p===except)return
+    p.hidden=true
+    p.previousElementSibling?.setAttribute('aria-expanded','false')
+  })
+}
+function bindCustomSelects(root){
+  root?.querySelectorAll('.select-field').forEach(wrap=>{
+    const sel=wrap.querySelector('select')
+    const trigger=wrap.querySelector('.select-trigger')
+    const panelEl=wrap.querySelector('.select-panel')
+    if(!sel||!trigger||!panelEl)return
+    syncSelect(wrap)
+    sel.addEventListener('input',()=>syncSelect(wrap))
+    sel.addEventListener('change',()=>syncSelect(wrap))
+    const openPanel=()=>{
+      syncSelect(wrap)
+      if(trigger.classList.contains('is-locked'))return
+      const opening=panelEl.hidden
+      closeOpenPopovers(opening?panelEl:null)
+      if(opening){
+        panelEl.hidden=false
+        trigger.setAttribute('aria-expanded','true')
+        const cur=panelEl.querySelector('.select-opt.is-selected')||panelEl.querySelector('.select-opt')
+        panelEl.scrollIntoView({block:'nearest'})
+        cur?.scrollIntoView({block:'nearest'})
+      }else{
+        panelEl.hidden=true
+        trigger.setAttribute('aria-expanded','false')
+      }
+    }
+    const pickValue=val=>{
+      const changed=sel.value!==val
+      sel.value=val
+      panelEl.hidden=true
+      trigger.setAttribute('aria-expanded','false')
+      syncSelect(wrap)
+      if(changed){
+        sel.dispatchEvent(new Event('input',{bubbles:true}))
+        sel.dispatchEvent(new Event('change',{bubbles:true}))
+      }
+      syncSelects(root)
+      trigger.focus()
+    }
+    trigger.onclick=openPanel
+    trigger.onkeydown=e=>{
+      if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)){
+        e.preventDefault()
+        if(panelEl.hidden)openPanel()
+        const cur=panelEl.querySelector('.select-opt.is-selected')||panelEl.querySelector('.select-opt')
+        cur?.focus()
+      }else if(e.key==='Escape'&&!panelEl.hidden){
+        e.preventDefault();panelEl.hidden=true;trigger.setAttribute('aria-expanded','false')
+      }
+    }
+    panelEl.onclick=e=>{
+      const opt=e.target.closest('.select-opt')
+      if(opt)pickValue(opt.dataset.optVal)
+    }
+    panelEl.onkeydown=e=>{
+      const opts=[...panelEl.querySelectorAll('.select-opt')]
+      const idx=opts.indexOf(document.activeElement)
+      if(e.key==='ArrowDown'){e.preventDefault();opts[Math.min(opts.length-1,idx+1)]?.focus()}
+      else if(e.key==='ArrowUp'){e.preventDefault();opts[Math.max(0,idx-1)]?.focus()}
+      else if(e.key==='Home'){e.preventDefault();opts[0]?.focus()}
+      else if(e.key==='End'){e.preventDefault();opts.at(-1)?.focus()}
+      else if(e.key==='Escape'||e.key==='Tab'){
+        if(e.key==='Escape')e.preventDefault()
+        panelEl.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus()
+      }
+    }
+  })
+}
+function bindFilePickers(root){
+  root?.querySelectorAll('.file-field').forEach(wrap=>{
+    const inp=wrap.querySelector('input[type="file"]')
+    const trigger=wrap.querySelector('.file-trigger')
+    const txt=wrap.querySelector('.file-text')
+    if(!inp||!trigger||!txt)return
+    trigger.onclick=()=>inp.click()
+    inp.onchange=()=>{
+      const f=inp.files?.[0]
+      txt.textContent=f?`${f.name} (${Math.max(1,Math.round(f.size/1024))} Ko)`:'Choisir un fichier…'
+      trigger.classList.toggle('has-file',!!f)
+    }
+  })
+}
 function form(t,html,save,label='Enregistrer'){
   modal.onclick=null
   modal.innerHTML=`<form><div class="dialog-head"><h2>${t}</h2><div class="dialog-tools">${btn('help','Aide','ghost-btn')}<button type="button" class="icon-btn" data-action="cancel" aria-label="Fermer">${ico('close')}</button></div></div><div class="dialog-body">${html}</div><p class="form-alert" role="alert"></p><div class="actions dialog-actions"><button class="primary" type="submit">${label}</button>${btn('cancel','Annuler')}</div></form>`
   $('#modal h2').id='form-title'
   modal.setAttribute('aria-labelledby','form-title')
   bindDatePickers(modal)
+  bindCustomSelects(modal)
+  bindFilePickers(modal)
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
   $('#modal form').onsubmit=async e=>{
@@ -257,6 +397,14 @@ function form(t,html,save,label='Enregistrer'){
       if(!Gold.valid(inp.value)){
         fail(Error('Choisissez une date valide.'))
         df.querySelector('.date-trigger')?.click()
+        return
+      }
+    }
+    for(const ff of modal.querySelectorAll('.file-field[data-req="1"]')){
+      const inp=ff.querySelector('input[type="file"]')
+      if(!inp.files?.length){
+        fail(Error('Choisissez un fichier JSON à restaurer.'))
+        ff.querySelector('.file-trigger')?.focus()
         return
       }
     }
@@ -407,12 +555,373 @@ const scenarios={
   family:{name:'Famille',purchase:'Courses',amount:4250,cat:'Courses',description:'Le loyer de 900 € est payé. Le crédit de 300 € a sa propre enveloppe.'}
 }
 let previewProfile='student',demoProfile='family',trial=Gold.example('student')
+const trialMoney=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:v%100?2:0}).format(v/100)
+const trialReport=d=>report(d,d.start,'2027-03-15')
+function adjustSavings(d,diff){
+  const {shares}=trialReport(d)
+  if(shares[0]+diff<0||shares[3]-diff<0)return
+  const values=d.plans[d.start].values
+  values[0]=[shares[0]+diff,'€']
+  values[3]=[shares[3]-diff,'€']
+}
+function samplePurchase(profile,amount){
+  const item=scenarios[profile]
+  return {id:'sample',date:'2027-03-15',account:'a',type:'out',amount,cat:item.cat,g:3,label:item.purchase}
+}
+function trialAllocation(s){
+  return `<div class="alloc-strip" aria-hidden="true">${s.shares.map((v,i)=>`<i class="dot-${i}" style="width:${100*v/s.base}%"></i>`).join('')}</div>
+    <div class="trial-lines">${groups.map((g,i)=>`<div><span><i class="plan-dot dot-${i}"></i>${g}</span><b>${trialMoney(s.shares[i])}</b></div>`).join('')}</div>`
+}
+function personalButtonLabel(){
+  return personal?'Revenir à mon budget':hasSavedBudget()?'Reprendre mon budget':'Créer mon budget'
+}
+// Le parcours ne possède que sa copie fictive. L'application la récupère uniquement
+// si la personne décide de poursuivre en mode démo.
+const BudgetTour=(()=>{
+  const dialog=document.querySelector('#discovery')
+  const find=s=>dialog.querySelector(s)
+  const fmt=v=>trialMoney(v)
+  const control=(key,label,cls='',attrs='')=>
+    `<button type="button" class="${cls}" data-tour="${key}" ${attrs}>${label}</button>`
+  const closeButton=()=>control('close',ico('close'),'icon-btn','aria-label="Fermer"')
+  const summary=(label,v)=>`<div class="tour-total"><span>${label}</span><strong class="num">${fmt(v)}</strong></div>`
+
+  function stopIntro(){
+    const video=find('video')
+    if(video){
+      video.onerror=null
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+    }
+  }
+  function close(){
+    stopIntro()
+    dialog.onclick=dialog.oninput=dialog.onsubmit=null
+    dialog.close()
+    dialog.replaceChildren()
+  }
+  dialog.oncancel=e=>{e.preventDefault();close()}
+
+  const INTRO_STORY={
+    fr:{
+      title:'Le mois de Nathan',
+      src:'assets/video/intro-etudiant.mp4',
+      poster:'assets/video/intro-etudiant.jpg',
+      vtt:'assets/video/intro-etudiant-fr.vtt',
+      vttLabel:'Français',
+      aria:'Le budget étudiant de Nathan en 30 secondes, narration en français',
+      langLabel:'Langue de la vidéo',
+      subToggle:'Sous-titres',
+      readLabel:'Lire l’exemple en texte',
+      practice:'Essayer avec Nathan ',
+      full:'Guide complet · 3 min 38',
+      cues:[
+        [0.15,4.85,'Nathan est étudiant. Ce mois-ci, il reçoit une bourse de 700 €.'],
+        [5.30,9.79,'Il garde 70 € pour son épargne, et autant pour les imprévus.'],
+        [11.15,15.67,'Une fois son loyer payé, il voit 380 € sur son compte.'],
+        [16.10,22.67,'Mais il faut encore payer le bus. Avec ce qu’il a mis de côté, il reste 210 € pour le quotidien.'],
+        [23.15,28.93,'Après un repas à 8 €, il lui reste 202 €. À vous de jouer !']
+      ],
+      transcript:[
+        'Nathan reçoit une bourse de 700 €. Il prévoit 70 € d’épargne, 0 € pour les dettes et 70 € pour les imprévus. Il destine les 560 € restants aux dépenses courantes.',
+        'Après le loyer de 320 €, il voit 380 € sur son compte. En tenant compte du bus à payer (30 €), de son épargne et des imprévus, il peut encore dépenser 210 €. Un repas de 8 € ramène ce montant à 202 €.'
+      ]
+    },
+    en:{
+      title:'Nathan’s month',
+      src:'assets/video/intro-etudiant-en.mp4',
+      poster:'assets/video/intro-etudiant-en.jpg',
+      vtt:'assets/video/intro-etudiant-en.vtt',
+      vttLabel:'English',
+      aria:'Nathan’s student budget in 30 seconds, narrated in English',
+      langLabel:'Video language',
+      subToggle:'Subtitles',
+      readLabel:'Read the example as text',
+      practice:'Try with Nathan ',
+      full:'Full guide · 3m 38s',
+      cues:[
+        [0.15,4.90,'Nathan is a student. This month, he gets a 700 € grant.'],
+        [5.30,10.75,'He sets aside 70 € for savings, and another 70 € for emergencies.'],
+        [11.15,15.75,'Once his rent is paid, he sees 380 € in his account.'],
+        [16.10,22.75,'But the bus pass is still due. With what he set aside, 210 € remain for daily life.'],
+        [23.15,29.80,'After an 8 € meal, 202 € are left. Your turn to try!']
+      ],
+      transcript:[
+        'Nathan receives a 700 € grant. He allocates 70 € to savings, 0 € to debts, and 70 € for emergencies, leaving 560 € for daily expenses.',
+        'After paying 320 € in rent, he sees 380 € in his account. Counting the 30 € bus pass still due, plus his savings and emergency envelopes, 210 € remain for daily life. An 8 € meal brings it to 202 €.'
+      ]
+    },
+    nl:{
+      title:'Nathans maand',
+      src:'assets/video/intro-etudiant-nl.mp4',
+      poster:'assets/video/intro-etudiant-nl.jpg',
+      vtt:'assets/video/intro-etudiant-nl.vtt',
+      vttLabel:'Nederlands',
+      aria:'Het studentenbudget van Nathan in 30 seconden, ingesproken in het Nederlands',
+      langLabel:'Videotaal',
+      subToggle:'Ondertitels',
+      readLabel:'Lees het voorbeeld als tekst',
+      practice:'Probeer met Nathan ',
+      full:'Volledige gids · 3m 38s',
+      cues:[
+        [0.15,4.90,'Nathan is student. Deze maand krijgt hij een beurs van 700 €.'],
+        [5.30,10.75,'Hij zet 70 € opzij om te sparen, en evenveel voor onvoorziene kosten.'],
+        [11.15,15.75,'Zodra zijn huur betaald is, ziet hij 380 € op zijn rekening.'],
+        [16.10,22.75,'Maar de bus moet nog betaald worden. Na wat hij opzijzette, blijft er 210 € over voor elke dag.'],
+        [23.15,29.80,'Na een maaltijd van 8 € blijft er 202 € over. Nu is het aan jou!']
+      ],
+      transcript:[
+        'Nathan ontvangt een studiebeurs van 700 €. Hij voorziet 70 € om te sparen, 0 € voor schulden en 70 € voor onvoorzien. De overige 560 € gaan naar dagelijkse uitgaven.',
+        'Na de huur van 320 € ziet hij 380 € op zijn rekening. Rekening houdend met de bus (30 €), zijn spaardoel en onvoorzien blijft er 210 € over voor elke dag. Na een maaltijd van 8 € blijft er 202 € over.'
+      ]
+    }
+  }
+
+  function intro(initialLang){
+    let lang=(initialLang&&Object.hasOwn(INTRO_STORY,initialLang))?initialLang:(window.BudgetVideo?.getLang?.()||'fr')
+    if(!Object.hasOwn(INTRO_STORY,lang))lang='fr'
+    let showSubs=true
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    function renderIntro(seekSec=0,autoPlay=!reduced){
+      const S=INTRO_STORY[lang]
+      dialog.className='short-story'
+      dialog.innerHTML=`
+        <div class="dialog-head"><h2 id="discovery-title">${esc(S.title)}</h2>${closeButton()}</div>
+        <div class="dialog-body">
+          <div class="intro-lang-bar">
+            <div class="bv-seg" role="group" aria-label="${esc(S.langLabel)}">
+              ${['fr','en','nl'].map(k=>control('lang:'+k,k.toUpperCase(),'bv-seg-btn','aria-pressed="'+(k===lang)+'"')).join('')}
+            </div>
+            ${control('subs',S.subToggle+' · '+(showSubs?'ON':'OFF'),'chip-btn','aria-pressed="'+showSubs+'"')}
+          </div>
+          <video playsinline controls aria-label="${esc(S.aria)}"
+            src="${S.src}" poster="${S.poster}">
+            <track kind="captions" srclang="${lang}" label="${esc(S.vttLabel)}" src="${S.vtt}">
+          </video>
+          <div class="intro-caption${showSubs?'':' is-hidden'}" role="region" aria-label="${esc(S.subToggle)}">
+            <p class="intro-caption-text">${esc(S.cues[0][2])}</p>
+          </div>
+          <details class="tour-text"><summary>${esc(S.readLabel)}</summary>
+            ${S.transcript.map(p=>`<p>${esc(p)}</p>`).join('')}
+          </details>
+        </div>
+        <div class="dialog-actions">
+          ${control('practice',esc(S.practice)+ico('arrow','ico-sm'),'primary')}
+          ${control('full',ico('play','ico-sm')+esc(S.full),'btn-video')}
+        </div>`
+      if(!dialog.open)dialog.showModal()
+      const video=find('video')
+      const capEl=find('.intro-caption-text')
+      const syncCue=()=>{
+        if(!capEl)return
+        const t=video.currentTime
+        const hit=S.cues.find(c=>t>=c[0]&&t<=c[1])
+        capEl.textContent=hit?hit[2]:(t<0.15?S.cues[0][2]:'…')
+      }
+      video.addEventListener('timeupdate',syncCue)
+      video.addEventListener('seeked',syncCue)
+      video.onerror=()=>{find('details').open=true;video.hidden=true;const cap=find('.intro-caption');if(cap)cap.hidden=true}
+      const startPlayback=()=>{
+        if(seekSec>0&&seekSec<(video.duration||29.5))try{video.currentTime=seekSec}catch{}
+        syncCue()
+        if(autoPlay)video.play().catch(()=>{})
+      }
+      if(seekSec>0)video.addEventListener('loadedmetadata',startPlayback,{once:true})
+      else startPlayback()
+    }
+    renderIntro(0,!reduced)
+    return {
+      switchLang(next){
+        if(!Object.hasOwn(INTRO_STORY,next)||next===lang)return
+        const v=find('video')
+        const pos=v?v.currentTime:0
+        const wasPlaying=v?!v.paused:!reduced
+        stopIntro()
+        lang=next
+        window.BudgetVideo?.setLang?.(next)
+        renderIntro(pos,wasPlaying)
+      },
+      toggleSubs(){
+        showSubs=!showSubs
+        const cap=find('.intro-caption')
+        const btnEl=find('[data-tour="subs"]')
+        if(cap)cap.classList.toggle('is-hidden',!showSubs)
+        if(btnEl){
+          btnEl.setAttribute('aria-pressed',String(showSubs))
+          btnEl.textContent=INTRO_STORY[lang].subToggle+' · '+(showSubs?'ON':'OFF')
+        }
+      }
+    }
+  }
+
+  function open(mode,initial,callbacks){
+    let profile,model,step,confirmed,amount,introCtrl=null
+    function start(key){
+      profile=key
+      model=Gold.example(key)
+      amount=scenarios[key].amount
+      step=1
+      confirmed=0
+      draw()
+    }
+
+    // Dans chaque exemple, le logement est payé et la seconde échéance reste prévue.
+    // Filtrer ensemble la prévision et son règlement évite tout double comptage.
+    function charges(){
+      return model.ops.filter(o=>o.plan&&o.type==='out')
+    }
+    function withPurchase(v){
+      return {...model,ops:[...model.ops,samplePurchase(profile,v)]}
+    }
+    function purchaseEffect(v){
+      const after=trialReport(withPurchase(v)).breakdown[3].remaining
+      return summary(after<0?'Dépassement après l’achat':'Après l’achat',Math.abs(after))
+    }
+    function draw(focusKey){
+      const scenario=scenarios[profile]
+      const s=trialReport(model)
+      const everyday=s.breakdown[3]
+      const student=profile==='student'
+      const income=student?'Bourse':'Salaire'
+      let title,body,next,tip=''
+      if(step===1){
+        title='Enregistrez un revenu'
+        body=`<div class="scenarios" role="group" aria-label="Choisir un profil fictif">
+          ${Object.entries(scenarios).map(([k,item])=>control(k,item.name,'','aria-pressed="'+(k===profile)+'"')).join('')}
+        </div>
+        <p>${student?'La bourse de Nathan vient d’arriver sur son compte étudiant.':'Le salaire vient d’arriver sur le compte courant.'} C’est le revenu à répartir ce mois-ci.</p>
+          <div class="tour-focus">${summary(income+' reçu'+(student?'e':''),s.received)}</div>`
+        tip='Exemple fictif. Vous pouvez quitter cet essai à tout moment. Votre budget personnel reste intact.'
+        next='Enregistrer les '+fmt(s.received)
+      }else if(step===2){
+        title='Répartissez les '+fmt(s.base)
+        body=`<p>Essayez les boutons − et +. Chaque tranche de 10 € ajoutée à l’épargne réduit d’autant le budget du quotidien.</p>
+          <div class="rebalance tour-focus"><span>Épargne</span>
+            ${control('less','−','icon-btn','aria-label="Réduire l’épargne de 10 €"'+(s.shares[0]<1000?' disabled':''))}
+            <b class="num">${fmt(s.shares[0])}</b>
+            ${control('more','+','icon-btn','aria-label="Augmenter l’épargne de 10 €"'+(s.shares[3]<1000?' disabled':''))}
+          </div>${trialAllocation(s)}`
+        tip='Dans « Mon mois », le bouton « Modifier la répartition » permet aussi de choisir des pourcentages. Répartir vos revenus ne déplace pas l’argent de vos comptes.'
+        next='Valider la répartition'
+      }else if(step===3){
+        title='Prévoyez les dépenses'
+        const bills=charges()
+        const pending=bills.slice(confirmed).map(o=>o.id)
+        const snapshot=trialReport({...model,ops:model.ops.filter(o=>!pending.includes(o.link||o.id))})
+        const remaining=snapshot.breakdown[3].remaining
+        body=`<p>Le loyer est déjà payé. La prochaine facture reste à régler. Ajoutez les deux au budget.</p>
+          <div class="tour-bills">${bills.map((o,i)=>{
+            const label=o.label||o.cat
+            const state=i<confirmed?(i===0?'Payé':'Prévu'):(i===0?'Noter le paiement':'Prévoir')
+            return control('bill',`<span>${label}<small>${state}</small></span><b>${fmt(o.amount)}</b>${ico(i<confirmed?'check':'plus','ico-sm')}`,
+              i===confirmed?'tour-focus':i<confirmed?'is-done':'',i!==confirmed?'disabled':'')
+          }).join('')}</div>
+          ${row('Sur les comptes',fmt(snapshot.total))}
+          ${summary(remaining<0?'Dépassement':'Reste pour le quotidien',Math.abs(remaining))}`
+        tip=profile==='family'?'Le crédit a sa propre enveloppe. Il ne réduit pas une deuxième fois le budget du quotidien.':
+          'Regardez les deux montants. Prévoir une facture réduit le budget du quotidien. Le solde du compte change au paiement.'
+        next='Passer à l’achat'
+      }else if(step===4){
+        title='Notez un achat'
+        body=`<p>${student?'Nathan paie son repas de midi.':'Vous venez de faire les courses.'} Essayez un autre montant pour voir son effet avant de valider.</p>
+          ${summary(everyday.remaining<0?'Dépassement avant l’achat':'Avant l’achat',Math.abs(everyday.remaining))}
+          <div class="tour-purchase">${amt('purchase',scenario.purchase+' (€)',String(amount/100).replace('.',','))}</div>
+          <div id="tour-effect" aria-live="polite">${purchaseEffect(amount)}</div>`
+        next='Enregistrer cet achat'
+      }else{
+        const after=trialReport(withPurchase(amount))
+        const day=after.breakdown[3]
+        title=day.remaining<0?'Le budget est dépassé':'Votre mois en un coup d’œil'
+        body=`<div class="tour-focus">${summary(day.remaining<0?'Dépassement du quotidien':'Reste pour le quotidien',Math.abs(day.remaining))}</div>
+          <div class="tour-calc">
+            ${row('Dépenses courantes prévues',fmt(day.share))}
+            ${row('Déjà payé, achat inclus','− '+fmt(day.realized))}
+            ${day.outstanding?row('Encore à payer','− '+fmt(day.outstanding)):''}
+          </div>
+          <p>Les comptes affichent <strong>${fmt(after.total)}</strong>. Après les échéances prévues, le solde estimé sera de <strong>${fmt(after.forecast)}</strong>.</p>
+          <p>${day.remaining<0?'Revenez en arrière pour ajuster l’achat ou la répartition.':'Votre budget du quotidien tient aussi compte de la part prévue pour l’épargne et les imprévus.'}</p>
+          <div class="tour-options">${control('explore','Explorer ce budget '+ico('arrow','ico-sm'),'btn-video')}${control('restart',ico('reset','ico-sm')+'Recommencer','ghost-btn')}</div>`
+        next=personalButtonLabel()
+      }
+      const blocked=step===3&&confirmed<charges().length
+      dialog.className='tour-dialog'
+      dialog.innerHTML=`<div class="dialog-head">
+          <div><small>Exemple ${scenario.name.toLowerCase()} · Étape ${step} sur 5</small>
+          <h2 tabindex="-1" id="discovery-title">${title}</h2></div>${closeButton()}
+        </div>
+        <div class="tour-track" aria-hidden="true">${[1,2,3,4,5].map(i=>'<i class="'+(i<=step?'filled':'')+'"></i>').join('')}</div>
+        <form><div class="dialog-body">${body}${tip?'<p class="tour-tip">'+tip+'</p>':''}</div>
+          <div class="dialog-actions">
+            ${step>1?control('back',ico('back','ico-sm'),'icon-btn','aria-label="Étape précédente"'):''}
+            <button type="submit" class="primary" ${blocked?'disabled':''}>${next}</button>
+          </div>
+        </form>`
+      if(!dialog.open)dialog.showModal()
+      const target=focusKey&&find('[data-tour="'+focusKey+'"]:not(:disabled)')
+      ;(target||find('#discovery-title')).focus({preventScroll:true})
+      if(focusKey)target?.scrollIntoView({block:'nearest'})
+    }
+    dialog.onclick=e=>{
+      const key=e.target.closest('[data-tour]')?.dataset.tour
+      if(e.target===dialog||key==='close')return close()
+      if(!key)return
+      if(key==='practice'){stopIntro();start('student')}
+      else if(key==='full'){close();openVideoDialog()}
+      else if(key==='subs'){introCtrl?.toggleSubs()}
+      else if(key.startsWith('lang:')){introCtrl?.switchLang(key.slice(5))}
+      else if(key==='restart')start(profile)
+      else if(Object.hasOwn(scenarios,key)){start(key);find('[data-tour="'+key+'"]').focus()}
+      else if(key==='back'){step--;draw()}
+      else if(key==='less'||key==='more'){
+        adjustSavings(model,key==='more'?1000:-1000)
+        draw(key)
+      }else if(key==='bill'&&confirmed<charges().length){
+        confirmed++
+        draw('bill')
+        if(confirmed===charges().length)find('[type="submit"]').focus()
+      }else if(key==='explore'){
+        const result=Gold.validate(withPurchase(amount))
+        close()
+        callbacks.explore(profile,result)
+      }
+    }
+    function readPurchase(){
+      const v=cents(find('input').value)
+      check(v>0,'Entrez un montant supérieur à zéro.')
+      return v
+    }
+    dialog.oninput=()=>{
+      if(step!==4)return
+      try{
+        find('#tour-effect').innerHTML=purchaseEffect(readPurchase())
+        find('[type="submit"]').disabled=false
+      }catch(err){
+        find('#tour-effect').textContent=err.message
+        find('[type="submit"]').disabled=true
+      }
+    }
+    dialog.onsubmit=e=>{
+      e.preventDefault()
+      if(step===3&&confirmed<charges().length)return
+      if(step===4)amount=readPurchase()
+      if(step===5){close();callbacks.personal();return}
+      step++
+      draw()
+    }
+    if(mode==='intro')introCtrl=intro()
+    else start(initial)
+  }
+  return {open,close}
+})()
+
 function exampleCard(){
   const profile=scenarios[previewProfile]
-  const seen=trial.ops.some(o=>o.id==='sample')
-  const s=report(trial,trial.start,'2027-03-15')
-  const fmt=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:v%100?2:0}).format(v/100)
-  const cost=fmt(profile.amount)
+  const seen=trial.ops.find(o=>o.id==='sample')
+  const s=trialReport(trial)
+  const fmt=trialMoney
+  const cost=fmt(seen?.amount??profile.amount)
   const everyday=s.breakdown[3]
   return `<div class="try-head">
       <h2>Un mois, quatre postes</h2>
@@ -422,8 +931,7 @@ function exampleCard(){
       ${Object.entries(scenarios).map(([k,v])=>btn('scenario:'+k,v.name,'','aria-pressed="'+(k===previewProfile)+'"')).join('')}
     </div>
     <div class="example-revenue">Revenus du mois <b class="num">${fmt(s.base)}</b></div>
-    <div class="alloc-strip" aria-hidden="true">${s.shares.map((v,i)=>`<i class="dot-${i}" style="width:${100*v/s.base}%"></i>`).join('')}</div>
-    <div class="trial-lines">${groups.map((g,i)=>`<div><span><i class="plan-dot dot-${i}"></i>${g}</span><b>${fmt(s.shares[i])}</b></div>`).join('')}</div>
+    ${trialAllocation(s)}
     <div class="rebalance">
       <span>Objectif d’épargne</span>
       ${btn('adjust:less','−','icon-btn','aria-label="Transférer 10 € de l’épargne aux dépenses courantes"'+(s.shares[0]<1000?' disabled':''))}
@@ -447,16 +955,18 @@ function welcome(){
     ${btn('theme',ico(dark?'sun':'moon'),'icon-btn','aria-label="Passer au thème '+(dark?'clair':'sombre')+'"')}</div>`
   main.innerHTML=`<div class="first-look">
     <div class="intro">
-      <h1>Répartissez <em>vos revenus.</em></h1>
-      <p>Décidez où ira votre argent avant de le dépenser. Réservez une part pour vos projets, prévoyez vos factures et suivez ce qu’il reste pour le quotidien.</p>
-      <ul class="intro-points">
-        <li>${ico('check','ico-sm')}<span>Indiquez vos revenus reçus ou attendus.</span></li>
-        <li>${ico('check','ico-sm')}<span>Répartissez-les en euros ou en pourcentages.</span></li>
-        <li>${ico('check','ico-sm')}<span>Comparez vos dépenses à votre plan chaque mois.</span></li>
-      </ul>
+      <h1>Où va votre argent <em>chaque mois ?</em></h1>
+      <p>Répartissez vos revenus entre quatre postes. Une fois vos factures et vos projets pris en compte, voyez combien vous pouvez dépenser au quotidien.</p>
       <div class="intro-cta">
-        ${btn('switch',personal?'Revenir à mon budget':hasSavedBudget()?'Reprendre mon budget':'Créer mon budget','primary')}
-        <small>Sans inscription. Vos données restent dans ce navigateur.</small>
+        <div class="intro-cta-row">
+          ${btn('switch',personalButtonLabel(),'primary')}
+          ${btn('tour',ico('learn')+'Essayer avec un exemple guidé','tour-link')}
+        </div>
+        <div class="video-choices" role="group" aria-label="Vidéos">
+          ${btn('intro',ico('play')+'<span>Comprendre en 30 s<small>Le mois de Nathan · FR, EN, NL</small></span>','btn-video')}
+          ${btn('video',ico('play')+'<span>Guide complet<small>3 min 38 · FR, EN, NL</small></span>','btn-video')}
+        </div>
+        <small>Gratuit, sans inscription. Vos données restent dans ce navigateur.</small>
       </div>
       <div class="budget-dedication">
         <strong>Au Pasteur Christian Saboukoulou</strong>
@@ -466,7 +976,7 @@ function welcome(){
     <section class="try-card" aria-label="Exemple interactif">${exampleCard()}</section>
     <div class="sr-budget" id="trial-feedback" role="status"></div>
   </div>
-  <footer class="app-footer">${link('methode','Comprendre les calculs')}<span aria-hidden="true">·</span><a href="./index.html#projets">Retour au portfolio</a></footer>`
+  <footer class="app-footer">${btn('video','Guide complet · 3 min 38 · FR, EN, NL','footer-btn')}<span aria-hidden="true">·</span>${link('methode','Comprendre les calculs')}<span aria-hidden="true">·</span><a href="./index.html#projets">Retour au portfolio</a></footer>`
 }
 // Cet indicateur de navigation ne contient ni montant ni identifiant de compte.
 function hasSavedBudget(){
@@ -506,6 +1016,88 @@ function openingForm(x){
     }))
 }
 
+const CATEGORY_PRESETS={
+  general:{
+    label:'Polyvalent · toutes les situations',
+    cats:['Salaire','Bourse','Aide familiale','Job étudiant','Logement','Courses','Transport','Études','Repas','Crédit','Loisirs','Santé','Don','Autre']
+  },
+  student:{
+    label:'Étudiant · bourse, études, repas',
+    cats:['Bourse','Aide familiale','Job étudiant','Logement','Études','Repas','Courses','Transport','Loisirs','Santé','Autre']
+  },
+  solo:{
+    label:'Solo · salarié ou indépendant',
+    cats:['Salaire','Revenus annexes','Logement','Énergie & Internet','Courses','Transport','Crédit','Loisirs','Santé','Don','Autre']
+  },
+  family:{
+    label:'Famille · foyer, enfants, factures',
+    cats:['Salaire','Allocations familiales','Logement','Factures & Énergie','Courses','Enfants & École','Transport','Crédit','Santé','Loisirs','Don','Autre']
+  }
+}
+function checklistDismissed(){
+  try{return localStorage.getItem('bm_checklist_done')==='yes'}catch{return false}
+}
+function setChecklistDismissed(done){
+  try{
+    if(done)localStorage.setItem('bm_checklist_done','yes')
+    else localStorage.removeItem('bm_checklist_done')
+  }catch{}
+}
+function helpVideoChapter(){
+  if(modal.open){
+    const heading=norm($('#modal #form-title')?.textContent||'')
+    if(/repartir|dons/.test(heading))return 'envelopes'
+    if(/achat|depense/.test(heading))return 'purchase'
+    if(/paiement|prevision|facture|mensualite|reliquat|copier/.test(heading))return 'budget'
+    if(/modifier/.test(heading))return 'operations'
+    if(/projet|provision/.test(heading))return 'projects'
+    if(/compte|categories|sauvegarde|remplacer/.test(heading))return 'accounts_settings'
+    if(/premier budget|reprendre/.test(heading))return 'start'
+  }
+  const map={
+    decouvrir:'discover',
+    accueil:'overview',
+    budget:'budget',
+    annee:'budget',
+    operations:'operations',
+    projets:'projects',
+    simulateur:'projects',
+    comptes:'accounts_settings',
+    reglages:'accounts_settings'
+  }
+  return map[page]||''
+}
+function starterChecklist(){
+  if(!personal||m<month(now())||checklistDismissed())return ''
+  const hasIncome=r.base>0
+  const hasSplit=r.hasPlan
+  const hasOut=b.ops.some(o=>['out','pay'].includes(o.type))
+  if(hasIncome&&hasSplit&&hasOut)return ''
+  const doneCount=[hasIncome,hasSplit,hasOut].filter(Boolean).length
+  const stepRow=(done,titleTxt,hintTxt,act,actLabel)=>`<li class="starter-item${done?' is-done':''}">
+    <span class="starter-mark" aria-hidden="true">${done?ico('check','ico-xs'):''}</span>
+    <div class="starter-text">
+      <strong>${titleTxt}</strong>
+      <small>${hintTxt}</small>
+    </div>
+    ${done?'<span class="starter-badge">Fait</span>':btn(act,actLabel,'chip-btn')}
+  </li>`
+  return `<section class="panel starter-checklist" aria-label="Démarrage rapide">
+    <div class="panel-head">
+      <div>
+        <h2>Vos 3 premières minutes</h2>
+        <p class="starter-sub">${doneCount} étape${doneCount>1?'s':''} sur 3 complétée${doneCount>1?'s':''} · cette aide disparaît automatiquement ensuite.</p>
+      </div>
+      ${btn('dismiss-checklist','Masquer','ghost-btn')}
+    </div>
+    <ol class="starter-list">
+      ${stepRow(hasIncome,'Indiquer un revenu du mois','Salaire, bourse ou part déjà sur votre compte.','received','Ajouter un revenu')}
+      ${stepRow(hasSplit,'Répartir en 4 enveloppes','Attribuez un rôle à chaque euro avant de dépenser.','split','Répartir')}
+      ${stepRow(hasOut,'Noter un achat ou prévoir une facture','Suivez aussitôt ce qu’il reste pour le quotidien.','expense','Noter un achat')}
+    </ol>
+  </section>`
+}
+
 async function startPersonal(){
   let data
   try{data=await Vault.access()}catch{
@@ -523,7 +1115,8 @@ async function startPersonal(){
      ${amt('initial','Combien avez-vous sur votre compte aujourd’hui (€) ?')}
      <p class="starter-tip">Vous pouvez commencer à zéro. Si vous avez déjà reçu votre salaire ou votre bourse, indiquez ci-dessous la part du solde à répartir.</p>
      ${field('included','Revenu de ce mois déjà compris dans le solde (€)','','text','inputmode="decimal" placeholder="Facultatif · ex. 700"')}
-     <small>Ce montant ne sera pas ajouté une deuxième fois au compte.</small>
+     <small>Exemple avec une bourse de 700 € tout juste reçue sur un compte vide. Indiquez 700 € dans les deux champs. Le solde restera de 700 €.</small>
+     ${pick('preset','Profil de catégories (aucun montant fictif)',Object.fromEntries(Object.entries(CATEGORY_PRESETS).map(([k,v])=>[k,v.label])),'general')}
      <details class="extra-fields"><summary>Nom du compte et date de départ</summary>
        ${field('name','Nom du compte','Compte courant')}
        ${pick('kind','Type de compte',accountTypes,'checking')}
@@ -532,9 +1125,10 @@ async function startPersonal(){
      </details>`,
     async f=>{
       const d=empty(month(f.date))
-      d.categories.push('Bourse','Aide familiale','Job étudiant','Études','Repas')
+      const preset=CATEGORY_PRESETS[f.preset]||CATEGORY_PRESETS.general
+      d.categories=[...preset.cats]
       d.accounts.push({id:id(),name:f.name.trim(),kind:f.kind,date:f.date,initial:cents(f.initial)})
-      if(f.included?.trim()&&cents(f.included)!==0)includedIncome(d,d.accounts[0],cents(f.included),'Autre')
+      if(f.included?.trim()&&cents(f.included)!==0)includedIncome(d,d.accounts[0],cents(f.included),d.categories.includes('Autre')?'Autre':d.categories[0])
       validate(d)
       try{await Vault.access(d)}catch(e){
         draft=d
@@ -542,6 +1136,7 @@ async function startPersonal(){
         throw e
       }
       markSaved(true)
+      setChecklistDismissed(false)
       personalHome(d,true)
     },'Créer mon budget')
   $('#modal [name=initial]').placeholder='Ex. 250,00'
@@ -589,8 +1184,9 @@ function home(){
         :forecastDelta>0
           ?`Après +${money(forecastDelta)} nets attendus`
           :'Avec les opérations prévues'
-  const quick=(!personal&&m===b.start)?`<div class="sample-note">${ico('aide','ico-sm')}<span>Exemple ${scenarios[demoProfile].name} du 15 mars 2027. ${link('decouvrir','Changer d’exemple','inline-link')}</span></div>`:''
+  const quick=(!personal&&m===b.start)?`<div class="sample-note">${ico('aide','ico-sm')}<span>Exemple ${scenarios[demoProfile].name} du 15 mars 2027. ${link('decouvrir','Changer d’exemple','inline-link')} · ${btn('tour','Exemple guidé','inline-link')}</span></div>`:''
   return `${quick}
+  ${starterChecklist()}
   ${planBoard()}
   <div class="metrics two-totals">
     ${card(past?'Solde en fin de mois':'Sur mes comptes',r.total,'comptes',balanceSub,9,'metric-hero')}
@@ -727,7 +1323,7 @@ function method(){
       <li><strong>Capitalisation mensuelle exacte</strong> : pour un taux annuel effectif <em>r</em>, le taux mensuel équivalent vaut <code>(1 + r)^(1/12) − 1</code>. À 4 %, douze versements de 100 € en fin de mois donnent <strong>1 221,84 €</strong> (et <strong>14 669,59 €</strong> sur 10 ans), corrigeant la surestimation du tableur initial (1 248 € / 14 984 €) qui capitalisait l’année entière dès le premier jour.</li>
       <li><strong>Confidentialité stricte</strong> : politique CSP <code>connect-src 'none'</code>, stockage local IndexedDB, démo isolée en mémoire et export CSV protégé contre l’injection de formules.</li>
     </ul>
-    <div class="actions">${link('accueil','Ouvrir le tableau de bord '+ico('arrow','ico-xs'),'btn-link primary-link')}${link('simulateur','Vérifier le simulateur','btn-link')}</div>
+    <div class="actions">${link('accueil','Ouvrir le tableau de bord '+ico('arrow','ico-xs'),'btn-link primary-link')}${btn('video',ico('play','ico-sm')+'Voir le guide vidéo','btn-link')}${link('simulateur','Vérifier le simulateur','btn-link')}</div>
   `)
 }
 function accountSummary(a){
@@ -789,6 +1385,7 @@ function renderSimChart(rows,nTotal){
   </div>`
 }
 function render(){
+  if(inlineVideo){inlineVideo.destroy();inlineVideo=null}
   page=location.hash.slice(1)||'decouvrir'
   document.body.classList.toggle('discover',page==='decouvrir')
   if(page==='decouvrir'){welcome();return}
@@ -821,7 +1418,8 @@ function render(){
     budget,
     operations,
     projets:projects,
-    aide:help,
+    aide:()=>`<div class="learn-actions">${btn('intro',ico('play','ico-sm')+'Comprendre en 30 s','btn-video')}${btn('tour',ico('learn')+'Essayer avec un exemple guidé','tour-link')}</div>
+      <section class="panel bv-panel" id="aide-video-mount" aria-label="Guide vidéo interactif"></section>`+help(),
     methode:method,
     annee:()=>`<p class="page-hint">Comparez vos entrées et vos dépenses nettes réalisées mois par mois sur douze mois glissants.</p>`+annual(),
     comptes:()=>`<p class="page-hint">Gérez vos comptes courants, espèces et livrets d’épargne, et vérifiez la part réellement libre de chacun.</p>`+panel('Mes comptes',
@@ -850,9 +1448,10 @@ function render(){
       ${simple?'':`<div class="actions month-bar">${btn('prev',ico('prev','ico-sm'),'icon-btn','aria-label="Mois précédent"')}${btn('month',`<span class="cap">${title(m)}</span>`,'month-btn')}${btn('next',ico('next','ico-sm'),'icon-btn','aria-label="Mois suivant"')}${page==='accueil'&&m>=month(now())?btn('expense',ico('plus','ico-sm')+' Achat','chip-btn'):btn('op',ico('plus','ico-sm')+' Ajouter','primary')}</div>`}
     </div>
     ${onboarding}${alerts}${onboarding&&page==='accueil'?'':views[page]()}
-    <footer class="app-footer">${link('decouvrir','Exemples guidés')} <span aria-hidden="true">·</span> ${link('methode','Voir la méthode')} <span aria-hidden="true">·</span> <a href="./index.html#projets">Retour au portfolio</a></footer>`
-  if(page==='operations'){limit=60;$('#filters').oninput=filter;$('#filters').onsubmit=e=>e.preventDefault();filter()}
-  if(page==='simulateur'){$('#sim').onsubmit=e=>{e.preventDefault();calc()};calc()}
+    <footer class="app-footer">${link('decouvrir','Exemples guidés')} <span aria-hidden="true">·</span> ${btn('video','Démo vidéo (FR · EN · NL)','footer-btn')} <span aria-hidden="true">·</span> ${link('methode','Voir la méthode')} <span aria-hidden="true">·</span> <a href="./index.html#projets">Retour au portfolio</a></footer>`
+  if(page==='aide'&&window.BudgetVideo&&$('#aide-video-mount')){inlineVideo=BudgetVideo.mount($('#aide-video-mount'),{inDialog:false,autoplay:false})}
+  if(page==='operations'){limit=60;bindCustomSelects($('#filters'));$('#filters').oninput=filter;$('#filters').onsubmit=e=>e.preventDefault();filter()}
+  if(page==='simulateur'){bindCustomSelects($('#sim'));$('#sim').onsubmit=e=>{e.preventDefault();calc()};calc()}
 }
 function calc(){
   try{
@@ -1129,11 +1728,13 @@ function operation(x={},planning=false,existing=false,paying=false,quick=false){
     catSel.parentElement.hidden=v==='refund'||paying
     groupSel.parentElement.hidden=['refund','in','release','pay'].includes(v)
     updateTiming()
+    syncSelects(modal)
   }
   catSel.onchange=()=>{
     if(t.value==='out'&&!x.link&&!linkSel?.value){
       if(catSel.value==='Crédit')groupSel.value='1'
       else if(groupSel.value==='1'&&!existing&&x.g!==1)groupSel.value='3'
+      syncSelects(modal)
     }
   }
   t.onchange=()=>{
@@ -1156,6 +1757,7 @@ function operation(x={},planning=false,existing=false,paying=false,quick=false){
       if(match.dest)destSel.value=match.dest
     }
     updateTiming()
+    syncSelects(modal)
   }
   projSel.onchange=()=>{
     const p=b.projects.find(i=>i.id===projSel.value)
@@ -1163,6 +1765,7 @@ function operation(x={},planning=false,existing=false,paying=false,quick=false){
     if(['move','hold'].includes(t.value))groupSel.value=p.provision?2:0
     if(t.value==='move')destSel.value=p.account
     else accSel.value=p.account
+    syncSelects(modal)
   }
   syncVisibility()
 }
@@ -1178,6 +1781,9 @@ function openMobileMenu(){
       <a href="#reglages" class="sheet-item"><span>Réglages &amp; sauvegardes</span>${ico('arrow','ico-sm')}</a>
       <a href="#simulateur" class="sheet-item"><span>Simulateur d’épargne</span>${ico('arrow','ico-sm')}</a>
       <a href="#methode" class="sheet-item"><span>Voir la méthode</span>${ico('arrow','ico-sm')}</a>
+      ${btn('intro',`<span>Comprendre en 30 s</span>${ico('play','ico-sm')}`,'sheet-item')}
+      ${btn('tour',`<span>Exemple guidé (5 étapes)</span>${ico('learn','ico-sm')}`,'sheet-item')}
+      ${btn('video',`<span>Guide vidéo (FR · EN · NL)</span>${ico('play','ico-sm')}`,'sheet-item')}
       ${btn('mask',`<span>${masked?'Afficher les montants':'Masquer les montants'}</span>${ico(masked?'eye':'eyeOff','ico-sm')}`,'sheet-item')}
       ${btn('theme',`<span>${currentTheme==='dark'?'Passer en mode clair':'Passer en mode sombre'}</span>${ico(currentTheme==='dark'?'sun':'moon','ico-sm')}`,'sheet-item')}
       ${personal?'':btn('reset',`<span>Recommencer la démo</span>${ico('reset','ico-sm')}`,'sheet-item')}
@@ -1189,14 +1795,34 @@ async function action(key){
   const x=k&&page!=='decouvrir'?(allPlans().find(o=>o.id===k)||b.ops.find(o=>o.id===k)):undefined
   const p=b.projects.find(pr=>pr.id===k)
   switch(a){
-    case 'help':
-      guide.innerHTML=`<div class="dialog-head"><h2>Aide</h2>${btn('close',modal.open?'Retour à la saisie':'Fermer','primary')}</div>${help()}`
+    case 'help':{
+      const ctxCh=helpVideoChapter()
+      guide.innerHTML=`<div class="dialog-head"><h2>Aide</h2><div class="dialog-tools">${btn('video'+(ctxCh?':'+ctxCh:''),ico('play','ico-sm')+(ctxCh?'Extrait vidéo':'Vidéo'),'chip-btn')}${btn('close',modal.open?'Retour à la saisie':'Fermer','primary')}</div></div>${help()}`
       guide.showModal()
       if(k){
         const d=guide.querySelector('[data-index="'+k+'"]')
         if(d){d.open=true;d.scrollIntoView({block:'nearest'})}
       }
       break
+    }
+    case 'dismiss-checklist':
+      setChecklistDismissed(true);render();break
+    case 'intro':case 'tour':
+      if(mobileMenu.open)mobileMenu.close()
+      window.BudgetVideo?.stopAll()
+      BudgetTour.open(a,previewProfile,{
+        explore(profile,model){
+          previewProfile=profile
+          trial=model
+          action('explore').catch(fail)
+        },
+        personal(){
+          if(personal)location.hash='accueil'
+          else action('switch').catch(fail)
+        }
+      })
+      break
+    case 'video':openVideoDialog(k||'');break
     case 'close':guide.close();break
     case 'cancel':modal.close();break
     case 'open-menu':openMobileMenu();break
@@ -1228,12 +1854,7 @@ async function action(key){
       $('#trial-feedback').textContent=scenarios[k].description+' '+$('.trial-total').textContent
       break
     case 'adjust':{
-      const s=report(trial,trial.start,'2027-03-15')
-      const diff=k==='more'?1000:-1000
-      if(s.shares[0]+diff<0||s.shares[3]-diff<0)break
-      const values=trial.plans[trial.start].values
-      values[0]=[s.shares[0]+diff,'€']
-      values[3]=[s.shares[3]-diff,'€']
+      adjustSavings(trial,k==='more'?1000:-1000)
       $('.try-card').innerHTML=exampleCard()
       const trigger=$('[data-action="adjust:'+k+'"]')
       const focus=trigger.disabled?$('.rebalance button:not(:disabled)'):trigger
@@ -1244,7 +1865,7 @@ async function action(key){
     case 'trial':{
       const item=scenarios[previewProfile]
       if(trial.ops.some(o=>o.id==='sample'))trial.ops=trial.ops.filter(o=>o.id!=='sample')
-      else trial.ops.push({id:'sample',date:'2027-03-15',account:'a',type:'out',amount:item.amount,cat:item.cat,g:3,label:item.purchase})
+      else trial.ops.push(samplePurchase(previewProfile,item.amount))
       $('.try-card').innerHTML=exampleCard()
       $('[data-action="trial"]').focus({preventScroll:true})
       $('#trial-feedback').textContent=$('.trial-total').textContent
@@ -1274,7 +1895,7 @@ async function action(key){
       break
     case 'erase':{
       const ok=await askConfirm('Effacer mon budget local ?','Cette action supprime définitivement votre budget de ce navigateur. Exportez une sauvegarde JSON avant de continuer si vous souhaitez le conserver.','Effacer définitivement',true)
-      if(ok){await Vault.access(null);markSaved(false);await action('switch');notify('Budget local effacé.')}
+      if(ok){await Vault.access(null);markSaved(false);setChecklistDismissed(false);await action('switch');notify('Budget local effacé.')}
       break
     }
     case 'json':case 'csv':Vault.download(b,a==='csv');break
@@ -1399,6 +2020,7 @@ async function action(key){
   }
 }
 document.addEventListener('click',e=>{
+  if(!e.target.closest('.select-field')&&!e.target.closest('.date-field'))closeOpenPopovers()
   const tocBtn=e.target.closest('[data-open-help]')
   if(tocBtn){
     const root=tocBtn.closest('.help-wrap')
@@ -1413,7 +2035,9 @@ document.addEventListener('click',e=>{
   else if(e.target===modal)modal.close()
   else if(e.target===guide)guide.close()
   else if(e.target===mobileMenu)mobileMenu.close()
+  else if(e.target===videoDialog)closeVideoDialog()
 })
+if(videoDialog)videoDialog.addEventListener('close',()=>{if(dialogVideo){dialogVideo.destroy();dialogVideo=null}})
 document.addEventListener('input',e=>{if(e.target.name==='search')search(e.target)})
-window.onhashchange=()=>{modal.close();guide.close();confirmDialog.close();mobileMenu.close();render();main.focus();scrollTo(0,0)}
+window.onhashchange=()=>{modal.close();guide.close();confirmDialog.close();mobileMenu.close();closeVideoDialog();BudgetTour.close();render();main.focus();scrollTo(0,0)}
 render()

@@ -900,6 +900,90 @@ function initCustomDaySelect() {
   });
 }
 
+// ============================================================================
+// Custom Time Pickers Nocturne Glacial (sans popup OS natif)
+// ============================================================================
+function setCustomTime(inputId, val) {
+  const safe = /^\d{2}:\d{2}$/.test(val || '') ? val : '09:00';
+  const hidden = document.getElementById(inputId);
+  const wrap = document.querySelector(`.time-field[data-time-field="${inputId}"]`);
+  if (hidden) hidden.value = safe;
+  const display = wrap?.querySelector('.time-val');
+  if (display) display.textContent = safe;
+}
+
+function initCustomTimePickers() {
+  const fields = [...document.querySelectorAll('.time-field')];
+  if (!fields.length) return;
+  const closeAll = (except) => {
+    fields.forEach(w => {
+      const p = w.querySelector('.time-panel');
+      const t = w.querySelector('.time-trigger');
+      if (p && p !== except) {
+        p.hidden = true;
+        t?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  };
+  fields.forEach(wrap => {
+    const id = wrap.dataset.timeField;
+    const hidden = document.getElementById(id);
+    const trigger = wrap.querySelector('.time-trigger');
+    const panel = wrap.querySelector('.time-panel');
+    if (!hidden || !trigger || !panel) return;
+
+    const renderPanel = () => {
+      const [curH, curM] = (hidden.value || '09:00').split(':');
+      const hours = Array.from({ length: 19 }, (_, i) => String(i + 5).padStart(2, '0'));
+      const mins = ['00', '15', '30', '45'];
+      panel.innerHTML = `
+        <div class="time-section">
+          <span class="time-sub">Heure</span>
+          <div class="time-hours">${hours.map(h => `<button type="button" class="time-chip${h === curH ? ' is-selected' : ''}" data-th="${h}">${h}h</button>`).join('')}</div>
+        </div>
+        <div class="time-section">
+          <span class="time-sub">Minutes</span>
+          <div class="time-mins">${mins.map(m => `<button type="button" class="time-chip${m === curM ? ' is-selected' : ''}" data-tm="${m}">:${m}</button>`).join('')}</div>
+        </div>`;
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const opening = panel.hidden;
+      closeAll(opening ? panel : null);
+      if (opening) {
+        renderPanel();
+        panel.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.scrollIntoView({ block: 'nearest' });
+      } else {
+        panel.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    panel.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const hBtn = e.target.closest('[data-th]');
+      const mBtn = e.target.closest('[data-tm]');
+      const [curH, curM] = (hidden.value || '09:00').split(':');
+      if (hBtn) {
+        setCustomTime(id, `${hBtn.dataset.th}:${curM || '00'}`);
+        renderPanel();
+      } else if (mBtn) {
+        setCustomTime(id, `${curH || '09'}:${mBtn.dataset.tm}`);
+        panel.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.time-field')) closeAll();
+  });
+}
+
 function openSlotModal(slot = null, defaultDay = 1) {
   if (!dialog || !slotForm) return;
 
@@ -911,8 +995,8 @@ function openSlotModal(slot = null, defaultDay = 1) {
   setCustomDaySelect(targetDay);
 
   document.getElementById('slot-title').value = slot ? slot.title : '';
-  document.getElementById('slot-start').value = slot ? slot.start : '09:00';
-  document.getElementById('slot-end').value = slot ? slot.end : '12:00';
+  setCustomTime('slot-start', slot ? slot.start : '09:00');
+  setCustomTime('slot-end', slot ? slot.end : '12:00');
   document.getElementById('slot-notes').value = slot ? (slot.notes || '') : '';
 
   // Sélection du type d'énergie
@@ -1372,10 +1456,12 @@ function initEvents() {
     shortcutsDialog?.close();
   });
 
-  // Fermer les modales au clic sur le backdrop
+  // Fermer les modales au clic sur le backdrop (sans interférer avec les clics clavier/internes)
   [dialog, shortcutsDialog, resetConfirmDialog, deleteSlotConfirmDialog].forEach(d => {
     if (!d) return;
     d.addEventListener('click', (e) => {
+      if (e.target !== d) return;
+      if (e.clientX === 0 && e.clientY === 0) return;
       const rect = d.getBoundingClientRect();
       const inDialog = (
         rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
@@ -1464,6 +1550,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   loadState();
   initCustomDaySelect();
+  initCustomTimePickers();
   initEvents();
   renderAll();
 });

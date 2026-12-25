@@ -1,5 +1,25 @@
 const fs=require('node:fs'),path=require('node:path')
-const source=fs.readFileSync('budget.html','utf8').replaceAll('&','&amp;').replaceAll('"','&quot;')
+const html=fs.readFileSync('budget.html','utf8')
+const source=html.replaceAll('&','&amp;').replaceAll('"','&quot;')
+// Un serveur Python déjà lancé peut encore utiliser son ancienne liste de
+// fichiers autorisés. Le test d'interface sur disque ne détecte pas ses 404.
+async function checkServer(port){
+  if(!/^\d+$/.test(port)||+port<1||+port>65535)throw Error('Port local invalide')
+  const base='http://127.0.0.1:'+port+'/'
+  const files=['budget.html',...Array.from(html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css))"/g),m=>m[1])]
+  for(const name of fs.readdirSync('assets/video')){
+    if(/\.(mp4|webm|mp3|jpg|vtt|json)$/.test(name))files.push('assets/video/'+name)
+  }
+  for(const file of files){
+    const media=/\.(mp4|webm|mp3)$/.test(file)
+    const res=await fetch(base+file,{redirect:'error',headers:media?{Range:'bytes=0-63'}:{},signal:AbortSignal.timeout(8000)})
+    if(res.status!==(media?206:200))throw Error(file+' · HTTP '+res.status+' sur '+base)
+    const bytes=Buffer.from(await res.arrayBuffer())
+    const expected=fs.readFileSync(file)
+    if(!bytes.equals(media?expected.subarray(0,64):expected))throw Error('Version différente sur le serveur · '+file)
+  }
+  console.log('Serveur local OK · '+files.length+' ressources · '+base)
+}
 const test=async()=>{
   const frame=document.querySelector('iframe'),w=frame.contentWindow,d=frame.contentDocument
   const find=s=>d.querySelector(s)
@@ -15,7 +35,73 @@ const test=async()=>{
     check(!find('dialog[open]'),'form '+find('dialog').innerText)
   }
   try{
-    check(find('h1').textContent.includes('vos revenus'),'question de départ')
+    check(find('h1').textContent.includes('Où va votre argent'),'question de départ')
+    check(!find('video')&&!w.performance.getEntriesByType('resource').some(e=>e.name.includes('/assets/video/')),'vidéos à la demande')
+    const tour=k=>{const el=find('#discovery [data-tour="'+k+'"]:not(:disabled)');check(el,'étape '+k);el.click()}
+    const nextTour=()=>{const el=find('#discovery [type="submit"]');check(el&&!el.disabled,'avance du parcours');el.click()}
+    const tourResult=()=>find('#discovery .tour-focus strong').textContent.replace(/\D/g,'')
+    check(find('.video-choices [data-action="video"]').textContent.includes('3 min 38'),'guide complet visible dans l’accueil')
+    click('intro');tour('full')
+    check(!find('#discovery[open]')&&find('#video-dialog[open] video'),'accès au guide depuis le film')
+    find('[data-bv-close]').click()
+    click('intro')
+    check(find('#discovery[open] video').src.endsWith('intro-etudiant.mp4'),'film de Nathan')
+    check(!find('#discovery video').muted&&find('#discovery track[srclang="fr"]'),'lecture avec son et sous-titres disponibles')
+    tour('lang:en')
+    check(find('#discovery[open] video').src.endsWith('intro-etudiant-en.mp4')&&find('#discovery #discovery-title').textContent.includes('Nathan'),'film Nathan EN')
+    tour('lang:nl')
+    check(find('#discovery[open] video').src.endsWith('intro-etudiant-nl.mp4')&&find('#discovery #discovery-title').textContent.includes('Nathans'),'film Nathan NL')
+    tour('subs')
+    check(find('#discovery .intro-caption').classList.contains('is-hidden'),'masquer sous-titres Nathan')
+    tour('subs')
+    tour('lang:fr')
+    tour('practice')
+    check(!find('video')&&tourResult()==='700','introduction vers exemple')
+    nextTour();tour('more')
+    check(find('.tour-dialog .rebalance b').textContent.includes('80'),'épargne de Nathan')
+    tour('less');nextTour()
+    check(find('#discovery [type="submit"]').disabled,'factures à confirmer')
+    tour('bill');tour('bill')
+    check(find('#discovery .tour-total').textContent.includes('210'),'reste après le bus')
+    nextTour();set('purchase','0')
+    check(find('#discovery [type="submit"]').disabled,'achat nul refusé')
+    set('purchase','8,50');nextTour()
+    check(tourResult()==='20150','achat personnalisé')
+    tour('back');set('purchase','8');nextTour()
+    check(tourResult()==='202'&&find('#discovery').innerText.includes('372')&&find('#discovery').innerText.includes('342'),'budget et trésorerie')
+    tour('restart');tour('close')
+    for(const [profile,value] of [['solo','440'],['family','55750'],['student','202']]){
+      click('scenario:'+profile);click('tour')
+      check(find('[data-tour="'+profile+'"]').getAttribute('aria-pressed')==='true','profil actif')
+      nextTour();nextTour();tour('bill');tour('bill');nextTour();nextTour()
+      check(tourResult()===value,'bilan '+profile)
+      if(profile==='student'){
+        tour('explore');await waitFor(()=>find('.daily-room'))
+        check(find('.daily-room').textContent.includes('202,00'),'continuer dans le budget guidé')
+        w.location.hash='decouvrir';await waitFor(()=>find('.trial-total'))
+        click('trial')
+      }else tour('close')
+    }
+    for(const width of [320,390,768,1440]){
+      frame.width=width
+      click('tour')
+      const noOverflow=()=>{
+        for(const el of d.querySelectorAll('#discovery, #discovery .dialog-body, .bv-body'))
+          check(el.scrollWidth<=el.clientWidth+1,'débordement du guide '+width+' '+el.className)
+      }
+      noOverflow();nextTour();noOverflow();nextTour();noOverflow();tour('bill');tour('bill');nextTour();noOverflow();nextTour();noOverflow()
+      tour('close')
+      click('video')
+      check(find('#video-dialog[open] .bv-settings:not([open])')&&d.querySelectorAll('.bv-ch-btn').length===9,'lecteur compact')
+      noOverflow()
+      find('.bv-settings summary').click()
+      find('[data-bv-audio="nl"]').click()
+      check(find('.bv-ch-title').textContent.includes('Hoe'),'chapitres traduits')
+      find('[data-bv-audio="fr"]').click()
+      noOverflow()
+      find('[data-bv-close]').click()
+    }
+    frame.width=390
     click('help:0');check(find('#guide[open] details[open]'),'aide dès la première visite');click('close')
     click('theme');check(d.documentElement.dataset.theme==='light','découverte claire')
     click('theme')
@@ -92,14 +178,18 @@ const test=async()=>{
     check(d.documentElement.getAttribute('data-theme')!==initialTheme,'theme toggle')
     click('theme');await new Promise(r=>setTimeout(r,15))
 
-    // Vérifier menu mobile à 390px
+    // Vérifier menu mobile à 390px (inclut Comprendre en 30 s et Exemple guidé)
     frame.width=390;await new Promise(r=>setTimeout(r,15))
     click('open-menu');await waitFor(()=>find('#mobile-menu[open]'))
+    check(find('#mobile-menu [data-action="intro"]')&&find('#mobile-menu [data-action="tour"]'),'raccourcis decouverte mobile')
     click('close-menu');await waitFor(()=>!find('#mobile-menu[open]'))
 
-    // Répartition
+    // Répartition + saut vidéo contextuel depuis l'aide du formulaire
     w.location.hash='budget';await new Promise(r=>setTimeout(r,25))
-    click('split');set('v1','350');check(find('output').innerText.includes('50'),'répartition');click('cancel')
+    click('split');set('v1','350');check(find('output').innerText.includes('50'),'répartition')
+    find('#modal [data-action="help"]').click()
+    check(find('#guide [data-action="video:envelopes"]'),'aide video contextuelle repartition')
+    click('close');click('cancel')
 
     // Achat + recherche d'aide sans accents + synonyme "transfert"
     w.location.hash='accueil';await new Promise(r=>setTimeout(r,25))
@@ -128,11 +218,13 @@ const test=async()=>{
     simBtns.at(-1).click();await new Promise(r=>setTimeout(r,25))
     check(w.location.hash==='#simulateur'&&find('.sim-svg'),'sim-project')
 
-    // Passage en budget personnel, IndexedDB, retour démo et reprise
+    // Passage en budget personnel, checklist démarrage, profils de catégories, IndexedDB, retour démo et reprise
     click('switch');await waitFor(()=>find('dialog[open] [name=initial]'))
+    check(find('dialog[open] [name=preset]'),'profil de categories creation')
     set('initial','88');await submit()
     await waitFor(()=>find('.metrics'));await new Promise(r=>setTimeout(r,60))
     await waitFor(()=>total()==='8800');check(total()==='8800','compte '+find('main').innerText.slice(0,200))
+    check(find('.starter-checklist'),'checklist premieres minutes affichee')
     click('bill');set('amount','20');await submit()
     check(total()==='8800'&&find('main').innerText.includes('68,00'),'facture sans double comptage')
     click('expense');set('amount','8');await submit()
@@ -145,6 +237,7 @@ const test=async()=>{
     click('split');set('v0','10');set('u0','%');set('v2','7');set('v3','56')
     check(find('#modal output').innerText.includes('0,00'),'affectation complète')
     await submit()
+    check(!find('.starter-checklist'),'checklist disparait une fois completee')
     check(find('.plan-board').innerText.includes('28,00'),'enveloppe courante après engagements')
     click('income');set('amount','30');set('cat','Job étudiant');await submit()
     check(total()==='13000'&&find('.base-amount').innerText.includes('100,00'),'revenu futur sans encaissement')
@@ -153,6 +246,10 @@ const test=async()=>{
     check(opt,'rattacher un revenu au plan')
     set('link',opt.value);await submit()
     check(total()==='16000'&&find('.base-amount').innerText.includes('100,00'),'encaisser sans double compte')
+    w.location.hash='aide';await waitFor(()=>find('#aide-video-mount'))
+    click('tour');nextTour();nextTour();tour('bill');tour('bill');nextTour();nextTour();nextTour()
+    await waitFor(()=>find('.metric-hero strong'))
+    check(total()==='16000','retour au budget personnel intact')
     click('switch');check(total()==='260000','démo')
     click('switch');await new Promise(r=>setTimeout(r,100));await submit()
     check(total()==='16000','reprise')
@@ -180,3 +277,5 @@ try{
     if(!width&&!r.stdout?.toString().includes('<body>TEST OK'))process.exitCode=1
   }
 }finally{try{fs.unlinkSync(file)}catch{}}
+const portArg=process.argv.find(arg=>arg.startsWith('--server='))
+if(portArg)checkServer(portArg.slice(9)).catch(err=>{console.error(err.message);process.exitCode=1})

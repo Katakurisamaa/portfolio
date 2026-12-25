@@ -2298,3 +2298,124 @@ input[type="range"]::-moz-range-thumb {
   border: 2px solid var(--ps-card-bg);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Custom Nocturne Glacial Select (PipStudio) */
+.ps-select-wrap {
+  position: relative;
+}
+.ps-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+}
+.ps-select-chev {
+  color: var(--ps-muted);
+  flex: none;
+  transition: transform 150ms ease, color 150ms ease;
+}
+.ps-select-trigger[aria-expanded="true"] {
+  border-color: var(--ps-accent);
+  box-shadow: 0 0 0 3px var(--ps-accent-soft, rgba(45, 212, 191, 0.14));
+}
+.ps-select-trigger[aria-expanded="true"] .ps-select-chev {
+  transform: rotate(180deg);
+  color: var(--ps-accent);
+}
+.ps-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: max(100%, 215px);
+  z-index: 40;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--ps-card-bg);
+  border: 1px solid var(--ps-line-strong, var(--ps-line));
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
+  display: grid;
+  gap: 3px;
+}
+.ps-select-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ps-ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+.ps-select-opt.is-selected {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: var(--ps-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ps-select-opt:hover:not(.is-selected) {
+    background: var(--ps-surface-hi, rgba(255, 255, 255, 0.05));
+  }
+}
+.ps-select-meta {
+  font-family: var(--ps-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--ps-muted);
+}
+.ps-select-opt.is-selected .ps-select-meta {
+  color: var(--ps-accent);
+}
+details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.8px solid var(--ps-accent);
+  border-bottom: 1.8px solid var(--ps-accent);
+  transform: rotate(45deg);
+  margin-right: 4px;
+  transition: transform 150ms ease;
+}
+details[open] > summary::after {
+  transform: rotate(225deg);
+}
